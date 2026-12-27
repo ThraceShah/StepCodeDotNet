@@ -19,11 +19,11 @@ dotnet test tests/Corpus/Corpus.csproj -c Release --filter Category=Boundary
 
 `Full` 包含 [清单](data/manifest.json) 全部条目。标有 `smoke: true` 的 5 项同时属于
 `Smoke`，覆盖三个 AP、三种来源、装配、有理样条及 `\X2\`，共 20,800 个实体。
-两组模型数据互斥分配给两个 Theory，无筛选时每个文件只跑一次。
+两组模型数据互斥分配给两个 Theory，无筛选时每个文件对应一个测试用例。
 
 每例先校验原始字节的 SHA-256，再从物理行首提取赋值编号，核对清单实体数。
-逐条比较 `StepParser.Resolve` 传给 `IStepObjCreator` 的编号和顺序，按顶层
-`ListExpress` 核对复杂实例数量。所有固定样本的赋值均从独立行开始，新增文件时须复核这个条件。
+逐条比较 `StepParser.Parse` 返回的编号和顺序，按 `ComplexExpress` 核对复杂实例数量，
+同时用 `StepParser.Validate` 校验两项计数。所有固定样本的赋值均从独立行开始，新增文件时须复核这个条件。
 测试范围不含复杂子项语义、引用解析、生成类构造或几何正确性。
 
 ## 公开模型覆盖
