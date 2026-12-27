@@ -1,0 +1,277 @@
+using System.Buffers;
+using System.Buffers.Text;
+using System.Text;
+
+namespace StepCodeDotNet.Base;
+
+// One cursor shared by the syntax visitor and generated field decoders.
+public ref struct StepReader
+{
+    internal ReadOnlySpan<byte> rest;
+    internal int id;
+    internal StepReader(ReadOnlySpan<byte> input, int number = 0) { id = number; rest = input; }
+
+    public FormatException Expected(string what) => new($"Expected {what} in instance #{id}.");
+
+    internal static void Skip(ref ReadOnlySpan<byte> input)
+    {
+        while (!input.IsEmpty)
+        {
+            if (input[0] is 32 or 9 or 10 or 13) { input = input[1..]; continue; }
+            if (input.StartsWith(@"\N\"u8) || input.StartsWith(@"\F\"u8))
+            {
+                input = input[3..];
+                continue;
+            }
+            if (!input.StartsWith("/*"u8)) break;
+            int end = input[2..].IndexOf("*/"u8);
+            if (end < 0) throw new FormatException("Unterminated STEP comment.");
+            input = input[(end + 4)..];
+        }
+    }
+
+    public char Peek()
+    {
+        if (!rest.IsEmpty && rest[0] is <= 32 or 47 or 92) Skip(ref rest);
+        return rest.IsEmpty ? '\0' : (char)rest[0];
+    }
+
+    public bool Take(char c)
+    {
+        if (Peek() != c || rest.IsEmpty) return false;
+        rest = rest[1..];
+        return true;
+    }
+
+    public void Require(char c)
+    {
+        if (!Take(c)) throw Expected($"'{c}'");
+    }
+
+    public bool Missing() => Take('$') || Take('*');
+
+    internal bool Section(ReadOnlySpan<byte> name)
+    {
+        if (!rest.StartsWith(name)) return false;
+        rest = rest[name.Length..];
+        return Take(';') || (name.SequenceEqual("DATA"u8) && Take('('));
+    }
+
+    internal int Header()
+    {
+        Require('#');
+        id = ReadId();
+        Require('=');
+        return id;
+    }
+
+    private int ReadId()
+    {
+        if (rest.IsEmpty || !char.IsAsciiDigit((char)rest[0]) ||
+            !Utf8Parser.TryParse(rest, out int value, out int length)) throw Expected("instance number");
+        rest = rest[length..];
+        return value;
+    }
+
+    public int Reference()
+    {
+        Require('#');
+        return ReadId();
+    }
+
+    public ReadOnlySpan<byte> Name()
+    {
+        Peek();
+        return Keyword();
+    }
+
+    private ReadOnlySpan<byte> Keyword()
+    {
+        int i = rest.StartsWith("!"u8) ? 1 : 0;
+        if (i >= rest.Length || !(char.IsAsciiLetter((char)rest[i]) || rest[i] == '_'))
+            throw Expected("keyword");
+        while (i < rest.Length && (char.IsAsciiLetterOrDigit((char)rest[i]) || rest[i] == '_')) i++;
+        var name = rest[..i];
+        rest = rest[i..];
+        return name;
+    }
+
+    public ReadOnlySpan<byte> EnumName()
+    {
+        Require('.');
+        var name = Keyword();
+        if (!rest.StartsWith("."u8)) throw Expected("closing enumeration dot");
+        rest = rest[1..];
+        return name;
+    }
+
+    public bool Boolean()
+    {
+        var name = EnumName();
+        if (name.SequenceEqual("T"u8)) return true;
+        if (name.SequenceEqual("F"u8)) return false;
+        throw Expected("boolean");
+    }
+
+    public LOGICAL Logical()
+    {
+        var name = EnumName();
+        if (name.SequenceEqual("T"u8)) return LOGICAL.TRUE;
+        if (name.SequenceEqual("F"u8)) return LOGICAL.FALSE;
+        if (name.SequenceEqual("U"u8)) return LOGICAL.UNKNOWN;
+        throw Expected("logical");
+    }
+
+    public int Integer()
+    {
+        Peek();
+        if (!Utf8Parser.TryParse(rest, out int n, out int length)) throw Expected("integer");
+        rest = rest[length..];
+        return n;
+    }
+
+    public double Real() => Number(out _);
+
+    private double Number(out bool real)
+    {
+        Peek();
+        int i = !rest.IsEmpty && rest[0] is 43 or 45 ? 1 : 0;
+        int start = i;
+        while (i < rest.Length && char.IsAsciiDigit((char)rest[i])) i++;
+        if (i == start) throw Expected("number");
+        real = i < rest.Length && rest[i] == '.';
+        if (!real) return Integer();
+        // Utf8Parser consumes a decimal fraction and exponent. The enclosing
+        // delimiter check rejects trailing garbage and incomplete exponents.
+        if (!Utf8Parser.TryParse(rest, out double value, out int length) || !double.IsFinite(value))
+            throw Expected("finite real");
+        rest = rest[length..];
+        return value;
+    }
+
+    private ReadOnlySpan<byte> Quoted()
+    {
+        Require('\'');
+        int i = 0;
+        while (true)
+        {
+            int end = rest[i..].IndexOf((byte)'\'');
+            if (end < 0) throw Expected("closing apostrophe");
+            i += end + 1;
+            if (i == rest.Length || rest[i] != '\'') break;
+            i++;
+        }
+        var text = rest[..(i-1)];
+        rest = rest[i..];
+        return text;
+    }
+
+    public string Text() => ReadText(true);
+
+    private string ReadText(bool capture)
+    {
+        var text = Quoted();
+        if (text.Contains((byte)'\\')) return StepString.Decode(Encoding.UTF8.GetString(text), id);
+        return capture ? Encoding.UTF8.GetString(text).Replace("''", "'") : null;
+    }
+
+    public string Binary()
+    {
+        Require('"');
+        int end = rest.IndexOf((byte)'"');
+        if (end < 0) throw Expected("closing binary quote");
+        string digits = Encoding.UTF8.GetString(rest[..end]).Replace(@"\N\", "").Replace(@"\F\", "");
+        if (digits.Length == 0 || digits[0] is < '0' or > '3') throw Expected("binary literal");
+        foreach (char digit in digits.AsSpan(1))
+            if (!char.IsAsciiHexDigitUpper(digit)) throw Expected("hexadecimal digit");
+        int padding = digits[0] - '0';
+        if (padding != 0 && (digits.Length == 1 || digits[1] >= '0' + (16 >> padding)))
+            throw Expected("zero-filled binary padding");
+        rest = rest[(end+1)..];
+        return digits;
+    }
+
+    internal LineExpress Visit(ReadOnlySpan<byte> original, bool capture, out bool complex)
+    {
+        Header();
+        IExpress body = null;
+        complex = Take('(');
+        if (complex)
+        {
+            List<EntityExpress> parts = capture ? [] : null;
+            var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            do
+            {
+                string name = Encoding.UTF8.GetString(Name());
+                if (!names.Add(name)) throw Expected($"unique partial record {name}");
+                var args = Arguments(capture);
+                parts?.Add(new(name, args));
+            } while (!Take(')'));
+            if (capture) body = new ComplexExpress(parts.AsReadOnly(), Encoding.UTF8.GetString(original));
+        }
+        else
+        {
+            var name = Name();
+            var args = Arguments(capture);
+            if (capture) body = new EntityExpress(Encoding.UTF8.GetString(name), args);
+        }
+        Require(';');
+        return capture ? new(id, body) : null;
+    }
+
+    private List<IExpress> Arguments(bool capture)
+    {
+        Require('(');
+        List<IExpress> args = capture ? [] : null;
+        if (Take(')')) return args;
+        do
+        {
+            var value = Parameter(capture);
+            args?.Add(value);
+        } while (Take(','));
+        Require(')');
+        return args;
+    }
+
+    private static readonly DollarExpress Dollar = new();
+    private static readonly AsteriskExpress Asterisk = new();
+    private static readonly BooleanExpress True = new(true), False = new(false);
+
+    private IExpress Parameter(bool capture)
+    {
+        System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
+        switch (Peek())
+        {
+            case '$': rest = rest[1..]; return Dollar;
+            case '*': rest = rest[1..]; return Asterisk;
+            case '#':
+                int reference = Reference();
+                return capture ? new RefExpress(reference) : null;
+            case '(':
+                var args = Arguments(capture);
+                return capture ? new ListExpress(args) : null;
+            case '\'':
+                var text = ReadText(capture);
+                return capture ? new StringExpress(text) : null;
+            case '"':
+                var digits = Binary();
+                return capture ? new BinaryExpress(digits) : null;
+            case '.':
+                var name = EnumName();
+                if (!capture) return null;
+                if (name.SequenceEqual("T"u8)) return True;
+                if (name.SequenceEqual("F"u8)) return False;
+                return new EnumExpress(Encoding.UTF8.GetString(name));
+            case '+' or '-' or >= '0' and <= '9':
+                double n = Number(out bool real);
+                if (!capture) return null;
+                return real ? new RealExpress(n) : new IntegerExpress((int)n);
+            default:
+                var type = Name();
+                Require('(');
+                var value = Parameter(capture);
+                Require(')');
+                return capture ? new EntityExpress(Encoding.UTF8.GetString(type), [value]) : null;
+        }
+    }
+}

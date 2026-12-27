@@ -47,6 +47,7 @@ public class StepCorpusTests
         Assert.True(entities > 0);
         Assert.Equal(entities, expected.Count);
         var lines = CapturedModel.Parse(path);
+        Assert.Equal(new StepCounts(entities, complex), StepParser.Validate(bytes));
         Assert.Equal(entities, lines.Count);
         for (int i = 0; i < lines.Count; i++)
             Assert.Equal(expected[i], lines[i].LineNumber);
