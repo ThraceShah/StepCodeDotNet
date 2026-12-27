@@ -155,6 +155,11 @@ public static class Consumer
         ((ICartesian_point)missing[0]).name = "edited";
         ((IProbe)missing[1]).amount = new length_measure(0);
         Check(Encoding.UTF8.GetString(Write(missing)).Contains("CARTESIAN_POINT('edited',($,*,0.));\n#2=PROBE((),0.);"));
+        var coordinates = ((ICartesian_point)missing[0]).coordinates;
+        coordinates[0] = 0;
+        StepBuffer<REAL>.ClearMarker(coordinates, 0);
+        Check(Encoding.UTF8.GetString(Write(missing)).Contains("CARTESIAN_POINT('edited',(0.,*,0.))"));
+        Check(((IProbe)Resolve("#1=PROBE((SI_PREFIX(.kilo.)),$);")[0]).samples[0].As_si_prefix == si_prefix.kilo);
         var scalar = RoundTrip("DATA;#1=VALUES(.U.,.F.,*,.T.,((1.,$),(*)),.KILO.);ENDSEC;"u8.ToArray());
         ((IValues)scalar[0]).quantity = 0;
         Check(Encoding.UTF8.GetString(Write(scalar)).Contains("VALUES(.U.,.F.,0,.T.,"));

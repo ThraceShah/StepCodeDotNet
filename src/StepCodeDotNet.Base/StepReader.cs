@@ -163,6 +163,16 @@ public ref struct StepReader
         if (i == start) throw Expected("number");
         real = i < rest.Length && rest[i] == '.';
         if (!real) return Integer();
+        // The writer emits integral REALs with a trailing dot. At a parameter
+        // delimiter up to nine digits fit exactly, including signed zero.
+        if (i - start <= 9 && i + 1 < rest.Length && (char)rest[i + 1] is ',' or ')')
+        {
+            int magnitude = 0;
+            for (int j = start; j < i; j++) magnitude = magnitude * 10 + (rest[j] - '0');
+            double result = rest[0] == '-' ? -(double)magnitude : magnitude;
+            rest = rest[(i + 1)..];
+            return result;
+        }
         // Utf8Parser consumes a decimal fraction and exponent. The enclosing
         // delimiter check rejects trailing garbage and incomplete exponents.
         if (!Utf8Parser.TryParse(rest, out double value, out int length) || !double.IsFinite(value))

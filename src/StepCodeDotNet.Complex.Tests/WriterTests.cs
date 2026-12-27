@@ -40,7 +40,7 @@ public class WriterTests
     [Fact]
     public void RetainsRealBitsAcrossBufferBoundaries()
     {
-        double[] numbers = [-0d, 1e100, double.MaxValue, double.Epsilon, Math.PI, -123, 1e-200];
+        double[] numbers = [-0d, 1e100, double.MaxValue, double.Epsilon, Math.PI, -123, 1e-200, -999999999, 1000000000, int.MinValue, int.MaxValue];
         var args = Enumerable.Range(0, 20000).Select(i => (IExpress)new RealExpress(numbers[i % numbers.Length])).ToArray();
         using var stream = new MemoryStream();
         StepWriter.Write(stream, new StepDocument([new(1, new EntityExpress("VALUES", args))]));

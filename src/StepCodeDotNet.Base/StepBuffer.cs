@@ -47,9 +47,12 @@ public ref struct StepBuffer<T>
     {
         var result = rented == null
             ? ((ReadOnlySpan<T>)small)[..count].ToArray() : rented.AsSpan(0, count).ToArray();
-        if (markers != null) LazyInitializer.EnsureInitialized(ref missing).Add(result, markers);
+        if (markers != null) AttachMarkers(result, markers);
         return result;
     }
+
+    private static void AttachMarkers(T[] array, Dictionary<int, char> markers) =>
+        LazyInitializer.EnsureInitialized(ref missing, static () => new()).Add(array, markers);
 
     public static IReadOnlyDictionary<int, char> GetMarkers(T[] array) =>
         Volatile.Read(ref missing)?.TryGetValue(array, out var m) == true ? m : null;
