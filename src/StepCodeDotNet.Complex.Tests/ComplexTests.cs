@@ -96,6 +96,17 @@ public sealed class ComplexTests : IDisposable
         Assert.Equal(["a'b\\\nπ中😀", "Њ", "Ä"], body.Parts[0].Args.Cast<StringExpress>().Select(x => x.Value));
     }
 
+    [Fact]
+    public void PrintControlsDoNotContributeToValues()
+    {
+        const string record = """#8=(A('a\N\b\F\c',"2\N\3B")\F\B('a\\N\\b'));""";
+        var body = Assert.IsType<ComplexExpress>(StepParser.Parse(Write(record))[8].Body);
+        Assert.Equal(record, body.SourceText);
+        Assert.Equal(new StringExpress("abc"), body.Parts[0].Args[0]);
+        Assert.Equal(new BinaryExpress("23B"), body.Parts[0].Args[1]);
+        Assert.Equal(new StringExpress(@"a\N\b"), body.Parts[1].Args[0]);
+    }
+
     [Theory]
     [InlineData(@"#8=(A('\X2\123\X0\'));")]
     [InlineData(@"#8=(A('\X4\00110000\X0\'));")]

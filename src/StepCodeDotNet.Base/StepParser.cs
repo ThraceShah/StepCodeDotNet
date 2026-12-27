@@ -47,6 +47,11 @@ public class StepParser(IStepObjCreator creater)
         while (true)
         {
             input = input.TrimStart();
+            if (input.StartsWith(@"\N\") || input.StartsWith(@"\F\"))
+            {
+                input = input[3..];
+                continue;
+            }
             if (!input.StartsWith("/*")) return;
             int end = input[2..].IndexOf("*/");
             if (end < 0) throw new FormatException("Unterminated STEP comment.");
@@ -233,16 +238,19 @@ public class StepParser(IStepObjCreator creater)
         private BinaryExpress ReadBinary()
         {
             int end = rest[1..].IndexOf('"') + 1;
-            if (end < 2 || rest[1] is < '0' or > '3') throw Expected("binary literal");
-            for (int i = 2; i < end; i++)
-                if (!char.IsAsciiHexDigitUpper(rest[i])) throw Expected("hexadecimal digit");
-            // ISO 10303-21 binary encoding: padding occupies the high bits of the first nibble.
-            int padding = rest[1] - '0';
-            if (padding != 0 && (end == 2 || rest[2] >= '0' + (16 >> padding)))
+            if (end == 0) throw Expected("closing binary quote");
+            var digits = rest[1..end];
+            if (digits.Contains('\\'))
+                digits = digits.ToString().Replace(@"\N\", "").Replace(@"\F\", "");
+            if (digits.IsEmpty || digits[0] is < '0' or > '3') throw Expected("binary literal");
+            foreach (char digit in digits[1..])
+                if (!char.IsAsciiHexDigitUpper(digit)) throw Expected("hexadecimal digit");
+            // Padding occupies the high bits of the first nibble.
+            int padding = digits[0] - '0';
+            if (padding != 0 && (digits.Length == 1 || digits[1] >= '0' + (16 >> padding)))
                 throw Expected("zero-filled binary padding");
-            var value = rest[1..end].ToString();
             rest = rest[(end + 1)..];
-            return new(value);
+            return new(digits.ToString());
         }
 
         private readonly int Digits(int start = 0)

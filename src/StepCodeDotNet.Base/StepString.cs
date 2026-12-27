@@ -23,6 +23,10 @@ internal static class StepString
                 result.Append(text[0]);
                 text = text[1..];
             }
+            else if (text.StartsWith(@"\N\") || text.StartsWith(@"\F\"))
+            {
+                text = text[3..];
+            }
             else if (text.StartsWith(@"\X\"))
             {
                 result.Append((char)ReadHex(text[3..], 2, id));
