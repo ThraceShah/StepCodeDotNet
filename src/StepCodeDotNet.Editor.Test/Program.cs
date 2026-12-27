@@ -1,8 +1,11 @@
-﻿// See https://aka.ms/new-console-template for more information
 using StepCodeDotNet.Base;
 
-var stepFile = @"D:\model\parasolid_part\cone2.stp";
-var creator = StepCodeDotNet.Gen.ap203.StepObjCreator.Instance;
-var parser = new StepCodeDotNet.Base.StepParser(creator);
-var results = parser.Resolve(stepFile);
-Console.WriteLine(results.Length);
+if (args.Length != 1)
+{
+    Console.Error.WriteLine("Usage: StepCodeDotNet.Editor.Test <file.step>");
+    return 1;
+}
+
+var document = StepParser.Parse(args[0]);
+Console.WriteLine($"{document.Instances.Count} instances, {document.Instances.Count(x => x.IsComplex)} complex");
+return 0;

@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <ProjectReference Include="../StepCodeDotNet.Interop/StepCodeDotNet.Interop.csproj" />
+    <InternalsVisibleTo Include="StepCodeDotNet.Complex.Tests" />
     <ProjectReference Include="../StepCodeDotNet.Base/StepCodeDotNet.Base.csproj" />
   </ItemGroup>
 </Project>
