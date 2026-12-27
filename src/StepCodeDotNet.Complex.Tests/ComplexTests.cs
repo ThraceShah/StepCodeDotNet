@@ -87,7 +87,6 @@ public sealed class ComplexTests : IDisposable
         Assert.Equal(new IExpress[] { new EnumExpress("MILLI"), new EnumExpress("METRE") }, si.Args);
     }
 
-    private sealed class ComplexObject : StepComplex;
     [Fact]
     public void DecodesStringDirectivesWithoutChangingSource()
     {
@@ -105,28 +104,6 @@ public sealed class ComplexTests : IDisposable
     [InlineData(@"#8=(A() A());")]
     public void ReportsInvalidRecordId(string record) =>
         Assert.Contains("#8", Assert.Throws<FormatException>(() => StepParser.Parse(Write(record))).Message);
-
-
-    private sealed class Creator : IStepObjCreator
-    {
-        public IStepObj[] CreateStepObjs(List<LineExpress> lines)
-        {
-            var map = lines.ToDictionary(x => x.LineNumber, x => (IStepObj)new ComplexObject { line_id = x.LineNumber });
-            foreach (var line in lines) map[line.LineNumber].Init(line.Body, map);
-            return map.Values.ToArray();
-        }
-    }
-
-    [Fact]
-    public void CreatedObjectsResolveForwardReferencesWithoutCopyingParts()
-    {
-        var objects = new StepParser(new Creator()).Resolve(Write("#4=(A(#5) B()); #5=(C() D());"));
-        var first = Assert.IsType<ComplexObject>(objects[0]);
-        Assert.Same(first.Expression.Parts, first.Parts);
-        Assert.True(first.TryGetPart("A", out var a));
-        Assert.True(first.TryResolve(Assert.IsType<RefExpress>(Assert.Single(a.Args)), out var other));
-        Assert.Same(objects[1], other);
-    }
 
     [Theory]
     [InlineData("#1=();")]

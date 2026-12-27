@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <ProjectReference Include="../StepCodeDotNet.Interop/StepCodeDotNet.Interop.csproj" />
+    <InternalsVisibleTo Include="StepCodeDotNet.Complex.Tests" />
     <ProjectReference Include="../StepCodeDotNet.Base/StepCodeDotNet.Base.csproj" />
   </ItemGroup>
 </Project>
