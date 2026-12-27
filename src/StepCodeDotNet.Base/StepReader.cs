@@ -47,9 +47,10 @@ public ref struct StepReader
         if (!Take(c)) throw Expected($"'{c}'");
     }
 
-    public bool Missing()
+    public bool Missing(out char token)
     {
-        if (Peek() is not ('$' or '*')) return false;
+        token = Peek();
+        if (token is not ('$' or '*')) return false;
         rest = rest[1..];
         return true;
     }

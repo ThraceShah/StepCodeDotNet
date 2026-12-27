@@ -5,9 +5,9 @@ public interface IStepObj
     int line_id { get; }
 }
 
-public abstract class StepEntity(Type contract, int kind) : IStepObj
+public abstract class StepEntity(int kind) : IStepObj
 {
-    internal Type Contract { get; } = contract;
+    protected internal abstract Type Contract { get; }
     internal int Number;
     public int line_id { get => Number; init => Number = value; }
     public StepComplex Owner { get; internal set; }

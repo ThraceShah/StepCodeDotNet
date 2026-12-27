@@ -81,8 +81,9 @@ internal sealed class SchemaEmitter(Schema schema, TextWriter output)
             output.WriteLine($"    {PropertyType(attr)} {attr.Name} {{ get; set; }}");
         output.WriteLine("}");
 
-        output.WriteLine($"public sealed class {name}_imp() : StepEntity(typeof({Contract(name)}), {kind}), {Contract(name)}");
+        output.WriteLine($"public sealed class {name}_imp() : StepEntity({kind}), {Contract(name)}");
         output.WriteLine("{");
+        output.WriteLine($"    protected override Type Contract => typeof({Contract(name)});");
         var slots = Hierarchy(name).Distinct()
             .SelectMany(owner => schema.Entities[owner].Attributes.Select(attr => (owner, attr))).ToArray();
         for (int slot = 0; slot < slots.Length; slot++)
@@ -118,7 +119,7 @@ internal sealed class SchemaEmitter(Schema schema, TextWriter output)
             var attr = slots[i].attr;
             string indent = i < inherited ? "            " : "        ";
             if (i != 0 && i != inherited) output.WriteLine($"{indent}r.Require(',');");
-            output.WriteLine($"{indent}if (r.Peek() is '$' or '*') {{ MarkMissing({i}, {slots.Length}, r.Peek()); r.Missing(); }}");
+            output.WriteLine($"{indent}if (r.Missing(out char token{i})) MarkMissing({i}, {slots.Length}, token{i});");
             output.WriteLine($"{indent}else this.{attr.Name} = {Read(attr.Type)};");
             if (i + 1 == inherited)
             {
@@ -240,7 +241,7 @@ internal sealed class SchemaEmitter(Schema schema, TextWriter output)
                     {
                         do
                         {
-                            if (r.Peek() is '$' or '*') { items.AddMissing(r.Peek()); r.Missing(); }
+                            if (r.Missing(out char token)) items.AddMissing(token);
                             else items.Add({{Read(element)}});
                         } while (r.Take(','));
                         r.Require(')');

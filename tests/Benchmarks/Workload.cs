@@ -75,6 +75,39 @@ Measure("graph", bytes, pairs*2, () => Walk(StepMaterializer<StepObjCreator>.Res
 var graph = StepMaterializer<StepObjCreator>.Resolve(path);
 Measure("walk", bytes, graph.Length, () => Walk(graph));
 
+// Reuse output storage, count actual encoded bytes. Input preparation and
+// reparsing are outside the write-only timings.
+var output = new System.Buffers.ArrayBufferWriter<byte>();
+var header = new StepHeader { Schemas = ["PERF"] };
+long WriteGraph()
+{
+    output.ResetWrittenCount();
+    StepObjCreator.Write(output, graph, header);
+    return output.WrittenCount;
+}
+long encoded = WriteGraph();
+Walk(StepMaterializer<StepObjCreator>.Resolve(output.WrittenSpan));
+Measure("write-graph", encoded, graph.Length, () =>
+    WriteGraph() == encoded ? encoded : throw new Exception("Changed graph size"));
+
+var documents = files.Select(f => StepParser.Parse(f.path)).ToArray();
+long WriteCorpus(bool validate)
+{
+    long size = 0;
+    for (int i = 0; i < documents.Length; i++)
+    {
+        output.ResetWrittenCount();
+        StepWriter.Write(output, documents[i]);
+        size += output.WrittenCount;
+        if (validate && StepParser.Validate(output.WrittenSpan) != new StepCounts(files[i].count, files[i].complex))
+            throw new Exception(files[i].path);
+    }
+    return size;
+}
+long corpusBytes = WriteCorpus(true);
+Measure("write-corpus", corpusBytes, files.Sum(f => f.count), () =>
+    WriteCorpus(false) == corpusBytes ? corpusBytes : throw new Exception("Changed corpus size"));
+
 static void Measure(string name, long bytes, int count, Func<long> run)
 {
     run();

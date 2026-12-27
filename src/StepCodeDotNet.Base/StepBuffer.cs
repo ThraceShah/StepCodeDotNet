@@ -35,7 +35,7 @@ public ref struct StepBuffer<T>
     // Preserve holes without changing the generated T[] contract or retaining
     // arrays beyond their lifetime. Normal arrays need no side table entry.
     private Dictionary<int, char> markers;
-    private static readonly ConditionalWeakTable<T[], Dictionary<int, char>> Missing = new();
+    private static ConditionalWeakTable<T[], Dictionary<int, char>> missing;
 
     public void AddMissing(char marker)
     {
@@ -47,15 +47,16 @@ public ref struct StepBuffer<T>
     {
         var result = rented == null
             ? ((ReadOnlySpan<T>)small)[..count].ToArray() : rented.AsSpan(0, count).ToArray();
-        if (markers != null) Missing.Add(result, markers);
+        if (markers != null) LazyInitializer.EnsureInitialized(ref missing).Add(result, markers);
         return result;
     }
 
-    public static IReadOnlyDictionary<int, char> GetMarkers(T[] array) => Missing.TryGetValue(array, out var m) ? m : null;
+    public static IReadOnlyDictionary<int, char> GetMarkers(T[] array) =>
+        Volatile.Read(ref missing)?.TryGetValue(array, out var m) == true ? m : null;
 
     public static void ClearMarker(T[] array, int index)
     {
-        if (Missing.TryGetValue(array, out var m)) m.Remove(index);
+        if (Volatile.Read(ref missing)?.TryGetValue(array, out var m) == true) m.Remove(index);
     }
 
     private void Return() => ArrayPool<T>.Shared.Return(rented, RuntimeHelpers.IsReferenceOrContainsReferences<T>());

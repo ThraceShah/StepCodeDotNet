@@ -30,16 +30,15 @@ public sealed class StepComplex : IStepObj
         part = null;
         foreach (var candidate in parts)
         {
-            if (candidate.Contract == typeof(T))
-            {
-                part = (T)(object)candidate;
-                return true;
-            }
-            if (part == null && candidate is T match)
+            // A sealed implementation can only match itself. Avoid querying
+            // contract metadata on unrelated records in both cases.
+            if (candidate is not T match) continue;
+            if (typeof(T).IsSealed || candidate.Contract == typeof(T))
             {
                 part = match;
-                if (typeof(T).IsSealed) return true;
+                return true;
             }
+            part ??= match;
         }
         return part != null;
     }

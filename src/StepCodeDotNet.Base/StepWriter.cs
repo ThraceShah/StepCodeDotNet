@@ -56,6 +56,14 @@ public ref partial struct StepWriter
 
     public void Real(double value)
     {
+        // Keep the sign of -0.0 and retain REAL syntax for integral values.
+        int whole = unchecked((int)value);
+        if (value == whole && (whole != 0 || !double.IsNegative(value)))
+        {
+            Integer(whole);
+            Byte((byte)'.');
+            return;
+        }
         if (!double.IsFinite(value)) throw Invalid("Non-finite real");
         var target = Reserve(32);
         Utf8Formatter.TryFormat(value, target, out int length);
