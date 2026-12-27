@@ -23,7 +23,8 @@ internal static class StepInput
 internal ref struct Statements
 {
     private ReadOnlySpan<byte> file;
-    private bool inData, found;
+    private bool inData, found, inHeader;
+    internal StepHeader Header;
     private byte[] scratch;
     public ReadOnlySpan<byte> Original { get; private set; }
     public int Offset(int total) => total - file.Length - Original.Length;
@@ -64,6 +65,12 @@ internal ref struct Statements
             if (!inData)
             {
                 if (reader.Section("DATA"u8)) found = inData = true;
+                else if (Header != null)
+                {
+                    if (reader.Section("HEADER"u8)) inHeader = true;
+                    else if (reader.Section("ENDSEC"u8)) inHeader = false;
+                    else if (inHeader) Header = Header.Read(reader);
+                }
             }
             else if (reader.Section("ENDSEC"u8)) inData = false;
             else return true;

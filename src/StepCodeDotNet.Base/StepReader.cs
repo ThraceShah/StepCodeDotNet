@@ -10,7 +10,7 @@ public ref struct StepReader
     internal int id;
     internal StepReader(ReadOnlySpan<byte> input, int number = 0) { id = number; rest = input; }
 
-    public FormatException Expected(string what) => new($"Expected {what} in instance #{id}.");
+    public readonly FormatException Expected(string what) => new($"Expected {what} in instance #{id}.");
 
     internal static void Skip(ref ReadOnlySpan<byte> input)
     {
@@ -222,14 +222,19 @@ public ref struct StepReader
         int end = rest.IndexOf((byte)'"');
         if (end < 0) throw Expected("closing binary quote");
         string digits = Encoding.UTF8.GetString(rest[..end]).Replace(@"\N\", "").Replace(@"\F\", "");
-        if (digits.Length == 0 || digits[0] is < '0' or > '3') throw Expected("binary literal");
+        ValidateBinary(digits);
+        rest = rest[(end+1)..];
+        return digits;
+    }
+
+    internal readonly void ValidateBinary(string digits)
+    {
+        if (string.IsNullOrEmpty(digits) || digits[0] is < '0' or > '3') throw Expected("binary literal");
         foreach (char digit in digits.AsSpan(1))
             if (!char.IsAsciiHexDigitUpper(digit)) throw Expected("hexadecimal digit");
         int padding = digits[0] - '0';
         if (padding != 0 && (digits.Length == 1 || digits[1] >= '0' + (16 >> padding)))
             throw Expected("zero-filled binary padding");
-        rest = rest[(end+1)..];
-        return digits;
     }
 
     internal LineExpress Visit(ReadOnlySpan<byte> original, bool capture, SyntaxCache cache, out bool complex)
