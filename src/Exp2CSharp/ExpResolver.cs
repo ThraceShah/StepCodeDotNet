@@ -129,7 +129,7 @@ unsafe partial class ExpResolver
                         stepObjs[i] = r;
                         refMap.Add(lineExpress.LineNumber, r);
                         break;
-                    case ListExpress:
+                    case ComplexExpress:
                         var complex = new StepComplexImp() { line_id = lineExpress.LineNumber};
                         stepObjs[i] = complex;
                         refMap.Add(lineExpress.LineNumber, complex);
@@ -702,17 +702,6 @@ unsafe partial class ExpResolver
         {
             writer.WriteLine($"    {complexProperty}");
         }
-        writer.WriteLine("    public override void Init(IExpress expression, Dictionary<int, IStepObj> refMap)");
-        writer.WriteLine("    {");
-        writer.WriteLine("        switch (expression)");
-        writer.WriteLine("        {");
-        writer.WriteLine("            case ListExpress listExpress:");
-        writer.WriteLine("                this.complex = [..listExpress.ExpressList];");
-        writer.WriteLine("                break;");
-        writer.WriteLine("            default:");
-        writer.WriteLine("                throw new NotImplementedException();");
-        writer.WriteLine("        }");
-        writer.WriteLine("    }");
         writer.WriteLine("}");
     }
 
