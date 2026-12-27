@@ -123,9 +123,12 @@ public class StepParser(IStepObjCreator creater)
             if (Take('('))
             {
                 var parts = new List<EntityExpress>();
+                var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                 do
                 {
-                    parts.Add(ReadEntity());
+                    var part = ReadEntity();
+                    if (!names.Add(part.EntityName)) throw Expected($"unique partial record {part.EntityName}");
+                    parts.Add(part);
                 } while (!Take(')'));
                 body = new ComplexExpress(parts.AsReadOnly(), original.ToString());
             }
@@ -222,9 +225,9 @@ public class StepParser(IStepObjCreator creater)
                 if (i == rest.Length || rest[i] != '\'') break;
                 i++;
             }
-            string value = rest[1..(i - 1)].ToString();
+            string value = StepString.Decode(rest[1..(i - 1)], id);
             rest = rest[i..];
-            return new(value.Replace("''", "'"));
+            return new(value);
         }
 
         private BinaryExpress ReadBinary()

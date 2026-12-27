@@ -88,6 +88,24 @@ public sealed class ComplexTests : IDisposable
     }
 
     private sealed class ComplexObject : StepComplex;
+    [Fact]
+    public void DecodesStringDirectivesWithoutChangingSource()
+    {
+        const string record = """#8=(A('a''b\\\X\0A\X2\03C04E2D\X0\\X4\0001F600\X0\','\PE\\S\*','\S\D'));""";
+        var body = Assert.IsType<ComplexExpress>(StepParser.Parse(Write(record))[8].Body);
+        Assert.Equal(record, body.SourceText);
+        Assert.Equal(["a'b\\\nπ中😀", "Њ", "Ä"], body.Parts[0].Args.Cast<StringExpress>().Select(x => x.Value));
+    }
+
+    [Theory]
+    [InlineData(@"#8=(A('\X2\123\X0\'));")]
+    [InlineData(@"#8=(A('\X4\00110000\X0\'));")]
+    [InlineData(@"#8=(A('\X2\0041'));")]
+    [InlineData(@"#8=(A('\X\G0'));")]
+    [InlineData(@"#8=(A() A());")]
+    public void ReportsInvalidRecordId(string record) =>
+        Assert.Contains("#8", Assert.Throws<FormatException>(() => StepParser.Parse(Write(record))).Message);
+
 
     private sealed class Creator : IStepObjCreator
     {
