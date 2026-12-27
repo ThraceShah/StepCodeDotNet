@@ -17,7 +17,7 @@ unsafe partial class ExpResolver
     const string CSPROJ = """
     <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
-        <TargetFramework>net9.0</TargetFramework>
+        <TargetFramework>net10.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>disable</Nullable>
         <NoWarn>CS8981</NoWarn>
