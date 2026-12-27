@@ -119,7 +119,7 @@ public static class StepMaterializer<T> where T : struct, IStepSchema
     private static StepEntity Create(ref StepReader reader, int id)
     {
         var entity = T.Create(reader.Name());
-        entity.line_id = id;
+        entity.Number = id;
         return entity;
     }
 }

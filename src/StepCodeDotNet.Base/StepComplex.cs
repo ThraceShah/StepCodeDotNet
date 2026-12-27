@@ -6,6 +6,17 @@ public sealed class StepComplex : IStepObj
     private readonly StepEntity[] parts;
     public ReadOnlySpan<StepEntity> Parts => parts;
 
+    public static StepComplex Create(int id, params ReadOnlySpan<StepEntity> records)
+    {
+        if (id < 0 || records.IsEmpty) throw new ArgumentException("Expected nonnegative id and at least one part.");
+        var contracts = new HashSet<Type>();
+        foreach (var part in records)
+            if (part == null || part.Owner != null || part.line_id != 0 || !contracts.Add(part.Contract))
+                throw new ArgumentException("Expected distinct, unattached, unnumbered parts.");
+        foreach (var part in records) part.Number = id;
+        return new StepComplex(id, records.ToArray());
+    }
+
     internal StepComplex(int id, StepEntity[] records)
     {
         line_id = id;
@@ -19,16 +30,15 @@ public sealed class StepComplex : IStepObj
         part = null;
         foreach (var candidate in parts)
         {
-            if (candidate.Contract == typeof(T))
-            {
-                part = (T)(object)candidate;
-                return true;
-            }
-            if (part == null && candidate is T match)
+            // A sealed implementation can only match itself. Avoid querying
+            // contract metadata on unrelated records in both cases.
+            if (candidate is not T match) continue;
+            if (typeof(T).IsSealed || candidate.Contract == typeof(T))
             {
                 part = match;
-                if (typeof(T).IsSealed) return true;
+                return true;
             }
+            part ??= match;
         }
         return part != null;
     }

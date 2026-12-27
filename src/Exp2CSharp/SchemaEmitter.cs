@@ -60,7 +60,7 @@ internal sealed class SchemaEmitter(Schema schema, TextWriter output)
         foreach (var select in schema.Selects.Keys.Where(IsUnion)) WriteUnion(select);
         int kind = 0;
         foreach (var (entity, definition) in schema.Entities) WriteEntity(entity, definition, kind++);
-        WriteCreator();
+        WriteCreator(name);
     }
 
     // Simple records flatten inherited slots once in supertype order. Complex records
@@ -81,21 +81,23 @@ internal sealed class SchemaEmitter(Schema schema, TextWriter output)
             output.WriteLine($"    {PropertyType(attr)} {attr.Name} {{ get; set; }}");
         output.WriteLine("}");
 
-        output.WriteLine($"public sealed class {name}_imp() : StepEntity(typeof({Contract(name)}), {kind}), {Contract(name)}");
+        output.WriteLine($"public sealed class {name}_imp() : StepEntity({kind}), {Contract(name)}");
         output.WriteLine("{");
+        output.WriteLine($"    protected override Type Contract => typeof({Contract(name)});");
         var slots = Hierarchy(name).Distinct()
             .SelectMany(owner => schema.Entities[owner].Attributes.Select(attr => (owner, attr))).ToArray();
-        foreach (var (owner, attr) in slots)
+        for (int slot = 0; slot < slots.Length; slot++)
         {
+            var (owner, attr) = slots[slot];
             output.Write($"    public {PropertyType(attr)} {attr.Name}");
-            if (owner == name) output.WriteLine(" { get; set; }");
+            if (owner == name) output.WriteLine($" {{ get; set {{ ClearMissing({slot}); field = value; }} }}");
             else
             {
                 var forward = $"Owner.GetPart<{owner}_imp>().{attr.Name}";
                 output.WriteLine();
                 output.WriteLine("    {");
                 output.WriteLine($"        get => Owner is null ? field : {forward};");
-                output.WriteLine($"        set {{ if (Owner is null) field = value; else {forward} = value; }}");
+                output.WriteLine($"        set {{ if (Owner is null) {{ ClearMissing({slot}); field = value; }} else {forward} = value; }}");
                 output.WriteLine("    }");
             }
         }
@@ -117,7 +119,8 @@ internal sealed class SchemaEmitter(Schema schema, TextWriter output)
             var attr = slots[i].attr;
             string indent = i < inherited ? "            " : "        ";
             if (i != 0 && i != inherited) output.WriteLine($"{indent}r.Require(',');");
-            output.WriteLine($"{indent}this.{attr.Name} = r.Missing() ? default({PropertyType(attr)}) : {Read(attr.Type)};");
+            output.WriteLine($"{indent}if (r.Missing(out char token{i})) MarkMissing({i}, {slots.Length}, token{i});");
+            output.WriteLine($"{indent}else this.{attr.Name} = {Read(attr.Type)};");
             if (i + 1 == inherited)
             {
                 if (i + 1 < slots.Length) output.WriteLine("            r.Require(',');");
@@ -126,6 +129,37 @@ internal sealed class SchemaEmitter(Schema schema, TextWriter output)
         }
         output.WriteLine("        r.Require(')');");
         output.WriteLine("    }");
+        output.WriteLine("    public override void WriteRecord(ref StepWriter w)");
+        output.WriteLine("    {");
+        output.WriteLine($"        w.Raw(\"{Keyword(name)}(\"u8);");
+        if (entity.Parents.Length > 0)
+        {
+            foreach (var parent in entity.Parents)
+                output.WriteLine($"        if (Owner != null && !Owner.HasPart<{parent}_imp>()) throw new FormatException(\"Missing {parent}\");");
+        }
+        if (inherited > 0) output.WriteLine("        if (Owner is null)\n        {");
+        for (int i = 0; i < slots.Length; i++)
+        {
+            var attr = slots[i].attr;
+            string indent = i < inherited ? "            " : "        ";
+            if (i != 0 && i != inherited) output.WriteLine($"{indent}w.Raw(\",\"u8);");
+            string field = $"this.{attr.Name}";
+            output.WriteLine($"{indent}if (!WriteMissing(ref w, {i}))");
+            if (PropertyType(attr).EndsWith('?'))
+            {
+                output.WriteLine($"{indent}{{");
+                output.WriteLine($"{indent}    if ({field}.HasValue) {EmitValue(attr.Type, field + ".Value")}");
+                output.WriteLine($"{indent}    else w.Raw(\"$\"u8);");
+                output.WriteLine($"{indent}}}");
+            }
+            else output.WriteLine($"{indent}    {EmitValue(attr.Type, field)}");
+            if (i + 1 == inherited)
+            {
+                if (i + 1 < slots.Length) output.WriteLine("            w.Raw(\",\"u8);");
+                output.WriteLine("        }");
+            }
+        }
+        output.WriteLine("        w.Raw(\")\"u8);\n    }");
         output.WriteLine("}");
     }
 
@@ -139,7 +173,7 @@ internal sealed class SchemaEmitter(Schema schema, TextWriter output)
         return $"StepObjCreator.Read{id}(ref r, b)";
     }
 
-    private void WriteCreator()
+    private void WriteCreator(string schemaName)
     {
         output.WriteLine("public readonly struct StepObjCreator : IStepSchema");
         output.WriteLine("{");
@@ -163,6 +197,20 @@ internal sealed class SchemaEmitter(Schema schema, TextWriter output)
             output.WriteLine("    {");
             WriteReader(type);
             output.WriteLine("    }");
+        }
+        foreach (var type in schema.Enums.Keys.Concat(schema.Selects.Keys)) WriterId(type);
+        for (int i = 0; i < writers.Count; i++)
+        {
+            string type = writers.Keys.ElementAt(i);
+            output.WriteLine($"    internal static void Write{i}(ref StepWriter w, {TypeName(type)} value)");
+            output.WriteLine("    {");
+            WriteValue(type);
+            output.WriteLine("    }");
+        }
+        foreach (string target in new[] { "System.Buffers.IBufferWriter<byte>", "Stream", "string" })
+        {
+            output.WriteLine($"    public static void Write({target} target, IReadOnlyList<IStepObj> objects, StepHeader header = null, StepWriteOptions options = default) =>");
+            output.WriteLine($"        StepWriter.Write(target, objects, header ?? new StepHeader {{ Schemas = [\"{Keyword(schemaName)}\"] }}, options);");
         }
         output.WriteLine("}");
     }
@@ -191,7 +239,11 @@ internal sealed class SchemaEmitter(Schema schema, TextWriter output)
                     var items = new StepBuffer<{{TypeName(element)}}>();
                     try
                     {
-                        do { items.Add(r.Missing() ? default : {{Read(element)}}); } while (r.Take(','));
+                        do
+                        {
+                            if (r.Missing(out char token)) items.AddMissing(token);
+                            else items.Add({{Read(element)}});
+                        } while (r.Take(','));
                         r.Require(')');
                         return items.ToArray();
                     }
@@ -273,7 +325,7 @@ internal sealed class SchemaEmitter(Schema schema, TextWriter output)
         output.WriteLine($"    public {name} Reference => reference as {name};");
         output.WriteLine($"    public {name}Value({name} item) => reference = item;");
         var members = Members(name).Where(t => !schema.Entities.ContainsKey(t)).ToArray();
-        if (members.Any(t => schema.Enums.ContainsKey(t) ||
+        if (members.Any(t => t == "LOGICAL" || schema.Enums.ContainsKey(t) ||
             schema.Scalars.TryGetValue(t, out var p) && p is not ("STRING" or "BINARY")))
             output.WriteLine("    private readonly double number;");
         int tag = 0;
@@ -287,6 +339,7 @@ internal sealed class SchemaEmitter(Schema schema, TextWriter output)
                 "INTEGER" => ("number = item.Value", $"new {member}((int)number)"),
                 "LOGICAL" => ("number = (int)item.Value", $"new {member}((LOGICAL)(int)number)"),
                 "REAL" or "NUMBER" => ("number = item.Value", $"new {member}(number)"),
+                _ when member == "LOGICAL" => ("number = (int)item", "(LOGICAL)(int)number"),
                 _ when schema.Enums.ContainsKey(member) => ("number = (int)item", $"({member})(int)number"),
                 _ => ("reference = item", $"({member})reference")
             };
@@ -296,5 +349,84 @@ internal sealed class SchemaEmitter(Schema schema, TextWriter output)
             output.WriteLine($"    public {member} As_{suffix} => Is_{suffix} ? {load} : throw new InvalidOperationException();");
         }
         output.WriteLine("}");
+    }
+
+    private readonly Dictionary<string, int> writers = [];
+
+    private int WriterId(string type)
+    {
+        if (!writers.TryGetValue(type, out int id)) writers.Add(type, id = writers.Count);
+        return id;
+    }
+
+    private string EmitValue(string type, string value) => schema.Entities.ContainsKey(type)
+        ? $"w.Reference({value});"
+        : $"StepObjCreator.Write{WriterId(type)}(ref w, {value});";
+
+    private void WriteValue(string type)
+    {
+        if (type.StartsWith("List<", StringComparison.Ordinal))
+        {
+            string element = type[5..^1];
+            output.WriteLine($$"""
+                    if (value == null) { w.Raw("$"u8); return; }
+                    w.Raw("("u8);
+                    var markers = StepBuffer<{{TypeName(element)}}>.GetMarkers(value);
+                    for (int i = 0; i < value.Length; i++)
+                    {
+                        if (i != 0) w.Raw(","u8);
+                        if (markers != null && markers.TryGetValue(i, out char token) &&
+                            EqualityComparer<{{TypeName(element)}}>.Default.Equals(value[i], default))
+                            w.Raw(token == '*' ? "*"u8 : "$"u8);
+                        else {{EmitValue(element, "value[i]")}}
+                    }
+                    w.Raw(")"u8);
+            """);
+        }
+        else if (schema.Aggregates.TryGetValue(type, out var element))
+        {
+            output.WriteLine($"        {EmitValue($"List<{element}>", "value?.Items")}");
+        }
+        else if (schema.Selects.ContainsKey(type))
+        {
+            foreach (var member in Members(type).Where(t => !schema.Entities.ContainsKey(t)))
+            {
+                string suffix = member.TrimStart('@');
+                output.WriteLine($$"""
+                        if (value.Is_{{suffix}})
+                        {
+                            w.Raw("{{Keyword(member)}}("u8);
+                            {{EmitValue(member, $"value.As_{suffix}")}}
+                            w.Raw(")"u8);
+                            return;
+                        }
+                """);
+            }
+            string reference = IsUnion(type) ? "value.Reference" : "value";
+            output.WriteLine($"        w.Reference((IStepObj){reference});");
+        }
+        else if (schema.Enums.TryGetValue(type, out var values))
+        {
+            output.WriteLine("        if (w.Discovering) return;");
+            output.WriteLine("        switch (value)\n        {");
+            foreach (var member in values)
+                output.WriteLine($"            case {type}.{member}: w.Raw(\".{Keyword(member)}.\"u8); break;");
+            output.WriteLine($"            default: throw new FormatException(\"Invalid {type}\");\n        }}");
+        }
+        else
+        {
+            string method = (type == "LOGICAL" ? type : schema.Scalars[type]) switch
+            {
+                "REAL" or "NUMBER" => "Real",
+                "INTEGER" => "Integer",
+                "STRING" => "Text",
+                "BINARY" => "Binary",
+                "BOOLEAN" => "Boolean",
+                "LOGICAL" => "Logical",
+                _ => throw new NotSupportedException(type)
+            };
+            string arg = type == "LOGICAL" ? "value" : "value.Value";
+            output.WriteLine($"        if (!w.Discovering) w.{method}({arg});");
+        }
     }
 }

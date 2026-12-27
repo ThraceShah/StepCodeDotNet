@@ -6,18 +6,16 @@ public static class StepParser
 {
     public static StepDocument Parse(string path) => StepInput.Load<StepDocument>(path, Parse);
 
-    public static StepDocument Parse(ReadOnlySpan<byte> bytes) => new(ReadInstances(bytes));
-
-    private static List<LineExpress> ReadInstances(ReadOnlySpan<byte> bytes)
+    public static StepDocument Parse(ReadOnlySpan<byte> bytes)
     {
         var rows = new List<LineExpress>();
-        var statements = new Statements(bytes);
+        var statements = new Statements(bytes) { Header = new() };
         var cache = new SyntaxCache();
         try
         {
             while (statements.Next(out var reader))
                 rows.Add(reader.Visit(statements.Original, true, cache, out _));
-            return rows;
+            return new(rows, statements.Header);
         }
         finally { statements.Dispose(); }
     }

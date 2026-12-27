@@ -58,6 +58,8 @@ public sealed class GeneratedSchemaTests
         Entity("marker", []);
         schema.Selects["mixed"] = ["measure_value", "unit", "si_prefix", "curve_set", "STRING"];
         Entity("probe", [], new("samples", "List<mixed>"), new("amount", "length_measure", true));
+        Entity("values", [], new("state", "LOGICAL"), new("flag", "BOOLEAN"), new("quantity", "INTEGER"),
+            new("optional", "BOOLEAN", true), new("matrix", "List<List<NUMBER>>"), new("prefix", "si_prefix"));
         return schema;
     }
 

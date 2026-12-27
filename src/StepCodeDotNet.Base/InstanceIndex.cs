@@ -29,6 +29,8 @@ internal sealed class InstanceIndex : IDisposable
         throw new FormatException($"Duplicate instance #{id}.");
     }
 
+    public bool Contains(int id) => id < ordinals.Length ? ordinals[id] != 0 : sparse?.ContainsKey(id) == true;
+
     public int Find(int id)
     {
         int value = id < ordinals.Length ? ordinals[id] : sparse?.GetValueOrDefault(id) ?? 0;

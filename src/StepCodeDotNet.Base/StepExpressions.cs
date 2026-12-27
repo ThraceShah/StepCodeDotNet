@@ -43,13 +43,20 @@ public sealed class StepDocument
     private readonly LineExpress[] dense;
     private readonly Dictionary<int, LineExpress> sparse;
 
-    internal StepDocument(List<LineExpress> instances)
+    public StepHeader Header { get; }
+
+    public StepDocument(IEnumerable<LineExpress> lines, StepHeader header = null)
+        : this(lines.ToList(), header ?? new()) { }
+
+    internal StepDocument(List<LineExpress> instances, StepHeader header)
     {
+        Header = header;
         Instances = instances.AsReadOnly();
         dense = new LineExpress[instances.Count + 1];
         foreach (var line in instances)
         {
             int id = line.LineNumber;
+            if (id < 0) throw new FormatException($"Negative instance #{id}.");
             if (id < dense.Length)
             {
                 if (dense[id] == null)
