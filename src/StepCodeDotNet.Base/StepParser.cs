@@ -2,9 +2,8 @@ namespace StepCodeDotNet.Base;
 
 public readonly record struct StepCounts(int Instances, int Complex);
 
-public class StepParser(IStepObjCreator creator)
+public static class StepParser
 {
-    public IStepObj[] Resolve(string path) => creator.CreateStepObjs(StepInput.Load(path, ReadInstances));
 
     public static StepDocument Parse(string path) => StepInput.Load<StepDocument>(path, Parse);
 

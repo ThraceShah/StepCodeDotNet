@@ -26,6 +26,18 @@ foreach (var prefix in new[] { "", "adafruit_6536_", "nist_ftc_08_asme1_ap242-e2
         }
         return sum;
     });
+    Measure("validate-" + (prefix == "" ? "corpus" : prefix),
+        group.Sum(f => new FileInfo(f.path).Length), group.Sum(f => f.count), () =>
+    {
+        long sum = 0;
+        foreach (var f in group)
+        {
+            var stats = StepParser.Validate(f.path);
+            if (stats != new StepCounts(f.count, f.complex)) throw new Exception(f.path);
+            sum += stats.Instances;
+        }
+        return sum;
+    });
 }
 
 const int pairs = 32768;
@@ -41,7 +53,6 @@ using (var writer = File.CreateText(path))
     }
     writer.WriteLine("ENDSEC;");
 }
-var parser = new StepParser(StepObjCreator.Instance);
 long Walk(IStepObj[] graph)
 {
     if (graph.Length != pairs*2) throw new Exception();
@@ -52,16 +63,16 @@ long Walk(IStepObj[] graph)
         var c = (StepComplex)graph[i+1];
         var m = c.GetPart<IMesh>();
         if (!c.HasPart<IShape>() || !c.TryGetPart<ITag>(out var tag) ||
-            !ReferenceEquals(m.link,a) || !ReferenceEquals(tag.target,graph[(i+2)%graph.Length]) ||
+            !ReferenceEquals(m.link.Reference,a) || !ReferenceEquals(tag.target.Reference,graph[(i+2)%graph.Length]) ||
             !ReferenceEquals(a.next,c.GetPart<IItem>()) || m.shade != colour.green) throw new Exception();
-        sum += m.number.Value + m.next.number.Value + (long)(a.points[1][2].Value + m.points[0][1].Value + ((distance)a.link).Value);
+        sum += m.number.Value + m.next.number.Value + (long)(a.points[1][2].Value + m.points[0][1].Value + a.link.As_distance.Value);
     }
     if (sum != (long)pairs*(pairs-1+23)) throw new Exception();
     return sum;
 }
 long bytes = new FileInfo(path).Length;
-Measure("graph", bytes, pairs*2, () => Walk(parser.Resolve(path)));
-var graph = parser.Resolve(path);
+Measure("graph", bytes, pairs*2, () => Walk(StepMaterializer<StepObjCreator>.Resolve(path)));
+var graph = StepMaterializer<StepObjCreator>.Resolve(path);
 Measure("walk", bytes, graph.Length, () => Walk(graph));
 
 static void Measure(string name, long bytes, int count, Func<long> run)

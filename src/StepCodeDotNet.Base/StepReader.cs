@@ -79,6 +79,23 @@ public ref struct StepReader
         return ReadId();
     }
 
+    public bool OpenType(ReadOnlySpan<byte> expected)
+    {
+        char c = Peek();
+        if (!char.IsAsciiLetter(c) && c != '_') return false;
+        if (!Ascii.EqualsIgnoreCase(Name(), expected)) throw Expected(Encoding.ASCII.GetString(expected));
+        Require('(');
+        return true;
+    }
+
+    // Dispatch is followed by a full ASCII match, including on collisions.
+    public static uint Key(ReadOnlySpan<byte> name)
+    {
+        uint hash = 2166136261;
+        foreach (byte b in name) hash = unchecked((hash ^ (uint)(b | 32)) * 16777619);
+        return hash;
+    }
+
     public ReadOnlySpan<byte> Name()
     {
         Peek();
@@ -147,6 +164,26 @@ public ref struct StepReader
             throw Expected("finite real");
         rest = rest[length..];
         return value;
+    }
+
+    internal void SkipGroup()
+    {
+        Require('(');
+        int depth = 1;
+        while (depth > 0)
+        {
+            int next = rest.IndexOfAny("()'/"u8);
+            if (next < 0) throw Expected("closing parenthesis");
+            rest = rest[next..];
+            switch ((char)rest[0])
+            {
+                case '(' : depth++; break;
+                case ')' : depth--; break;
+                case (char)39: Quoted(); continue;
+                case '/' when rest.StartsWith("/*"u8): Skip(ref rest); continue;
+            }
+            rest = rest[1..];
+        }
     }
 
     private ReadOnlySpan<byte> Quoted()

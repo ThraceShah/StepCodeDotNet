@@ -46,30 +46,11 @@ public class StepCorpusTests
         }
         Assert.True(entities > 0);
         Assert.Equal(entities, expected.Count);
-        var lines = CapturedModel.Parse(path);
+        var lines = StepParser.Parse(path).Instances;
         Assert.Equal(new StepCounts(entities, complex), StepParser.Validate(bytes));
         Assert.Equal(entities, lines.Count);
         for (int i = 0; i < lines.Count; i++)
             Assert.Equal(expected[i], lines[i].LineNumber);
         Assert.Equal(complex, lines.Count(line => line.IsComplex));
-    }
-}
-
-// Observe Resolve's output before schema-specific object construction.
-internal sealed class CapturedModel : IStepObjCreator
-{
-    private List<LineExpress>? lines;
-
-    public static List<LineExpress> Parse(string path)
-    {
-        var model = new CapturedModel();
-        new StepParser(model).Resolve(path);
-        return model.lines ?? throw new InvalidOperationException("Parser did not invoke the creator.");
-    }
-
-    public IStepObj[] CreateStepObjs(List<LineExpress> expressions)
-    {
-        lines = expressions;
-        return [];
     }
 }

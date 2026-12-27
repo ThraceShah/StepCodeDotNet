@@ -26,6 +26,7 @@ internal ref struct Statements
     private bool inData, found;
     private byte[] scratch;
     public ReadOnlySpan<byte> Original { get; private set; }
+    public int Offset(int total) => total - file.Length - Original.Length;
 
     public Statements(ReadOnlySpan<byte> bytes) =>
         file = bytes.StartsWith(Encoding.UTF8.Preamble) ? bytes[3..] : bytes;

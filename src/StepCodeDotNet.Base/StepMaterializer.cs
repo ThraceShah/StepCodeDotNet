@@ -1,76 +1,125 @@
+using System.Buffers;
+
 namespace StepCodeDotNet.Base;
 
-public abstract class StepMaterializer : IStepObjCreator
+public interface IStepSchema
 {
-    public abstract StepEntity Create(string keyword);
-    public abstract object ReadScalar(Type target, IExpress value);
-    public abstract object ReadTyped(EntityExpress value, StepBinding binding);
+    static abstract StepEntity Create(ReadOnlySpan<byte> keyword);
+    static abstract void Bind(int kind, StepEntity entity, ref StepReader reader, scoped StepBinding binding);
+}
 
-    public IStepObj[] CreateStepObjs(List<LineExpress> lines)
+public readonly ref struct StepBinding
+{
+    private readonly IStepObj[] instances;
+    private readonly InstanceIndex index;
+
+    internal StepBinding(IStepObj[] objects, InstanceIndex ids)
     {
-        var map = new Dictionary<int, IStepObj>(lines.Count);
-        var result = new IStepObj[lines.Count];
-        // Allocate every part before binding any reference, including cycles.
-        for (int i = 0; i < lines.Count; i++)
-        {
-            var (id, body) = lines[i];
-            if (body is ComplexExpress complex)
-                result[i] = new StepComplex(id, complex, this);
-            else
-            {
-                var entity = Create(((EntityExpress)body).EntityName);
-                entity.line_id = id;
-                result[i] = entity;
-            }
-            if (!map.TryAdd(id, result[i])) throw new FormatException($"Duplicate instance #{id}.");
-        }
+        instances = objects;
+        index = ids;
+    }
 
-        var binding = new StepBinding(this, map);
-        for (int i = 0; i < lines.Count; i++)
-        {
-            if (result[i] is StepComplex complex)
-            {
-                for (int j = 0; j < complex.Parts.Count; j++)
-                    complex.Parts[j].Bind(complex.Expression.Parts[j], binding);
-            }
-            else ((StepEntity)result[i]).Bind((EntityExpress)lines[i].Body, binding);
-        }
-        return result;
+    public T Resolve<T>(int id) where T : class
+    {
+        var obj = instances[index.Find(id)];
+        if (obj is T direct) return direct;
+        if (obj is StepComplex complex && complex.TryGetPart<T>(out var part)) return part;
+        throw new FormatException($"#{id} does not match {typeof(T).Name}.");
     }
 }
 
-public sealed class StepBinding(StepMaterializer schema, IReadOnlyDictionary<int, IStepObj> instances)
+public static class StepMaterializer<T> where T : struct, IStepSchema
 {
-    public T Read<T>(IExpress value)
-    {
-        if (value is DollarExpress or AsteriskExpress) return default;
-        if (value is RefExpress reference)
-        {
-            int id = reference.RefLineNumber;
-            if (!instances.TryGetValue(id, out var obj))
-                throw new FormatException($"Unresolved reference #{id}.");
-            if (obj is T direct) return direct;
-            if (obj is StepComplex complex && complex.TryGetPart<T>(out var part)) return part;
-            throw new FormatException($"#{id} does not match {typeof(T).Name}.");
-        }
+    private readonly record struct Row(IStepObj Object, int Start, int Length, int Body);
 
-        var type = Nullable.GetUnderlyingType(typeof(T)) ?? typeof(T);
-        object result = value switch
+    public static IStepObj[] Resolve(string path) => StepInput.Load<IStepObj[]>(path, Resolve);
+
+    public static IStepObj[] Resolve(ReadOnlySpan<byte> bytes)
+    {
+        using var ids = new InstanceIndex(bytes.Length);
+        var statements = new Statements(bytes);
+        var pool = ArrayPool<Row>.Shared;
+        var rows = pool.Rent(Math.Clamp(bytes.Length / 64, 16, 262144));
+        int count = 0;
+        List<StepEntity> parts = null;
+        try
         {
-            EntityExpress typed => schema.ReadTyped(typed, this),
-            EnumExpress("U") when type == typeof(LOGICAL) => LOGICAL.UNKNOWN,
-            BooleanExpress b when type == typeof(LOGICAL) => b.Value ? LOGICAL.TRUE : LOGICAL.FALSE,
-            EnumExpress e when type.IsEnum && Enum.TryParse(type, e.Value, true, out var item) => item,
-            _ => schema.ReadScalar(type, value)
-        };
-        if (result is T match) return match;
-        throw new FormatException($"Cannot bind {value} to {typeof(T).Name}.");
+            // Only identify the records here. Argument decoding is deferred until
+            // every forward reference (including every partial record) exists.
+            while (statements.Next(out var reader))
+            {
+                int size = reader.rest.Length;
+                int id = reader.Header();
+                ids.Add(id, count);
+                int body = size - reader.rest.Length;
+                IStepObj obj;
+                if (reader.Take('('))
+                {
+                    parts ??= new(8);
+                    parts.Clear();
+                    do
+                    {
+                        var part = Create(ref reader, id);
+                        foreach (var other in parts)
+                            if (other.Kind == part.Kind) throw reader.Expected("unique partial record");
+                        parts.Add(part);
+                        reader.SkipGroup();
+                    } while (!reader.Take(')'));
+                    reader.Require(';');
+                    obj = new StepComplex(id, parts.ToArray());
+                }
+                else
+                {
+                    obj = Create(ref reader, id);
+                    body = size - reader.rest.Length;
+                }
+                if (count == rows.Length)
+                {
+                    var next = pool.Rent(checked(count * 2));
+                    rows.CopyTo(next, 0);
+                    pool.Return(rows, true);
+                    rows = next;
+                }
+                rows[count++] = new(obj, statements.Offset(bytes.Length), statements.Original.Length, body);
+            }
+
+            var result = new IStepObj[count];
+            for (int i = 0; i < count; i++) result[i] = rows[i].Object;
+            var binding = new StepBinding(result, ids);
+            foreach (ref readonly var row in rows.AsSpan(0, count))
+            {
+                var input = statements.Normalize(bytes.Slice(row.Start, row.Length));
+                var reader = new StepReader(input[row.Body..], row.Object.line_id);
+                if (row.Object is StepComplex complex)
+                {
+                    reader.Require('(');
+                    foreach (var part in complex.Parts)
+                    {
+                        reader.Name();
+                        T.Bind(part.Kind, part, ref reader, binding);
+                    }
+                    reader.Require(')');
+                }
+                else
+                {
+                    var entity = (StepEntity)row.Object;
+                    T.Bind(entity.Kind, entity, ref reader, binding);
+                }
+                reader.Require(';');
+            }
+            return result;
+        }
+        finally
+        {
+            pool.Return(rows, true);
+            statements.Dispose();
+        }
     }
 
-    public static List<T> ReadList<T>(IExpress value, Func<IExpress, T> read) => value switch
+    private static StepEntity Create(ref StepReader reader, int id)
     {
-        DollarExpress or AsteriskExpress => null,
-        ListExpress list => list.ExpressList.ConvertAll(x => read(x)),
-        _ => throw new FormatException($"Expected list of {typeof(T).Name}, got {value}.")
-    };
+        var entity = T.Create(reader.Name());
+        entity.line_id = id;
+        return entity;
+    }
 }
