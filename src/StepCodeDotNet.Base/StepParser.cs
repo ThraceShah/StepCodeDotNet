@@ -4,7 +4,6 @@ public readonly record struct StepCounts(int Instances, int Complex);
 
 public static class StepParser
 {
-
     public static StepDocument Parse(string path) => StepInput.Load<StepDocument>(path, Parse);
 
     public static StepDocument Parse(ReadOnlySpan<byte> bytes) => new(ReadInstances(bytes));
@@ -13,10 +12,11 @@ public static class StepParser
     {
         var rows = new List<LineExpress>();
         var statements = new Statements(bytes);
+        var cache = new SyntaxCache();
         try
         {
             while (statements.Next(out var reader))
-                rows.Add(reader.Visit(statements.Original, true, out _));
+                rows.Add(reader.Visit(statements.Original, true, cache, out _));
             return rows;
         }
         finally { statements.Dispose(); }
@@ -27,13 +27,14 @@ public static class StepParser
     public static StepCounts Validate(ReadOnlySpan<byte> bytes)
     {
         var statements = new Statements(bytes);
+        var cache = new SyntaxCache();
         int count = 0, complex = 0;
         using var ids = new InstanceIndex(bytes.Length);
         try
         {
             while (statements.Next(out var reader))
             {
-                reader.Visit(statements.Original, false, out bool composite);
+                reader.Visit(statements.Original, false, cache, out bool composite);
                 ids.Add(reader.id, count);
                 count++;
                 if (composite) complex++;

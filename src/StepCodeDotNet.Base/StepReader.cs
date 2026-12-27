@@ -1,4 +1,3 @@
-using System.Buffers;
 using System.Buffers.Text;
 using System.Text;
 
@@ -17,7 +16,7 @@ public ref struct StepReader
     {
         while (!input.IsEmpty)
         {
-            if (input[0] is 32 or 9 or 10 or 13) { input = input[1..]; continue; }
+            if ((char)input[0] is ' ' or '\t' or '\n' or '\r') { input = input[1..]; continue; }
             if (input.StartsWith(@"\N\"u8) || input.StartsWith(@"\F\"u8))
             {
                 input = input[3..];
@@ -32,7 +31,7 @@ public ref struct StepReader
 
     public char Peek()
     {
-        if (!rest.IsEmpty && rest[0] is <= 32 or 47 or 92) Skip(ref rest);
+        if (!rest.IsEmpty && (char)rest[0] is <= ' ' or '/' or '\\') Skip(ref rest);
         return rest.IsEmpty ? '\0' : (char)rest[0];
     }
 
@@ -48,7 +47,12 @@ public ref struct StepReader
         if (!Take(c)) throw Expected($"'{c}'");
     }
 
-    public bool Missing() => Take('$') || Take('*');
+    public bool Missing()
+    {
+        if (Peek() is not ('$' or '*')) return false;
+        rest = rest[1..];
+        return true;
+    }
 
     internal bool Section(ReadOnlySpan<byte> name)
     {
@@ -152,7 +156,7 @@ public ref struct StepReader
     private double Number(out bool real)
     {
         Peek();
-        int i = !rest.IsEmpty && rest[0] is 43 or 45 ? 1 : 0;
+        int i = !rest.IsEmpty && (char)rest[0] is '+' or '-' ? 1 : 0;
         int start = i;
         while (i < rest.Length && char.IsAsciiDigit((char)rest[i])) i++;
         if (i == start) throw Expected("number");
@@ -179,7 +183,7 @@ public ref struct StepReader
             {
                 case '(' : depth++; break;
                 case ')' : depth--; break;
-                case (char)39: Quoted(); continue;
+                case '\'': Quoted(); continue;
                 case '/' when rest.StartsWith("/*"u8): Skip(ref rest); continue;
             }
             rest = rest[1..];
@@ -228,7 +232,7 @@ public ref struct StepReader
         return digits;
     }
 
-    internal LineExpress Visit(ReadOnlySpan<byte> original, bool capture, out bool complex)
+    internal LineExpress Visit(ReadOnlySpan<byte> original, bool capture, SyntaxCache cache, out bool complex)
     {
         Header();
         IExpress body = null;
@@ -236,12 +240,12 @@ public ref struct StepReader
         if (complex)
         {
             List<EntityExpress> parts = capture ? [] : null;
-            var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var names = cache.BeginParts();
             do
             {
-                string name = Encoding.UTF8.GetString(Name());
+                string name = cache.Name(Name());
                 if (!names.Add(name)) throw Expected($"unique partial record {name}");
-                var args = Arguments(capture);
+                var args = Arguments(capture, cache);
                 parts?.Add(new(name, args));
             } while (!Take(')'));
             if (capture) body = new ComplexExpress(parts.AsReadOnly(), Encoding.UTF8.GetString(original));
@@ -249,47 +253,54 @@ public ref struct StepReader
         else
         {
             var name = Name();
-            var args = Arguments(capture);
-            if (capture) body = new EntityExpress(Encoding.UTF8.GetString(name), args);
+            var args = Arguments(capture, cache);
+            if (capture) body = new EntityExpress(cache.Name(name), args);
         }
         Require(';');
         return capture ? new(id, body) : null;
     }
 
-    private List<IExpress> Arguments(bool capture)
+    private IExpress[] Arguments(bool capture, SyntaxCache cache)
     {
         Require('(');
-        List<IExpress> args = capture ? [] : null;
-        if (Take(')')) return args;
-        do
+        if (Take(')')) return [];
+        if (!capture)
         {
-            var value = Parameter(capture);
-            args?.Add(value);
-        } while (Take(','));
-        Require(')');
-        return args;
+            do { Parameter(false, cache); } while (Take(','));
+            Require(')');
+            return null;
+        }
+        var args = new StepBuffer<IExpress>();
+        try
+        {
+            do { args.Add(Parameter(true, cache)); } while (Take(','));
+            Require(')');
+            return args.ToArray();
+        }
+        finally { args.Dispose(); }
     }
 
+    private static readonly StringExpress Empty = new("");
     private static readonly DollarExpress Dollar = new();
     private static readonly AsteriskExpress Asterisk = new();
     private static readonly BooleanExpress True = new(true), False = new(false);
 
-    private IExpress Parameter(bool capture)
+    private IExpress Parameter(bool capture, SyntaxCache cache)
     {
-        System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
         switch (Peek())
         {
             case '$': rest = rest[1..]; return Dollar;
             case '*': rest = rest[1..]; return Asterisk;
             case '#':
                 int reference = Reference();
-                return capture ? new RefExpress(reference) : null;
+                return capture ? cache.Reference(reference) : null;
             case '(':
-                var args = Arguments(capture);
+                System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
+                var args = Arguments(capture, cache);
                 return capture ? new ListExpress(args) : null;
             case '\'':
                 var text = ReadText(capture);
-                return capture ? new StringExpress(text) : null;
+                return !capture ? null : text.Length == 0 ? Empty : new StringExpress(text);
             case '"':
                 var digits = Binary();
                 return capture ? new BinaryExpress(digits) : null;
@@ -298,17 +309,18 @@ public ref struct StepReader
                 if (!capture) return null;
                 if (name.SequenceEqual("T"u8)) return True;
                 if (name.SequenceEqual("F"u8)) return False;
-                return new EnumExpress(Encoding.UTF8.GetString(name));
+                return new EnumExpress(cache.Name(name));
             case '+' or '-' or >= '0' and <= '9':
                 double n = Number(out bool real);
                 if (!capture) return null;
                 return real ? new RealExpress(n) : new IntegerExpress((int)n);
             default:
+                System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
                 var type = Name();
                 Require('(');
-                var value = Parameter(capture);
+                var value = Parameter(capture, cache);
                 Require(')');
-                return capture ? new EntityExpress(Encoding.UTF8.GetString(type), [value]) : null;
+                return capture ? new EntityExpress(cache.Name(type), [value]) : null;
         }
     }
 }
