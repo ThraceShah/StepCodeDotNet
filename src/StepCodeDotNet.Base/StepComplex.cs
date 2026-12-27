@@ -6,6 +6,17 @@ public sealed class StepComplex : IStepObj
     private readonly StepEntity[] parts;
     public ReadOnlySpan<StepEntity> Parts => parts;
 
+    public static StepComplex Create(int id, params ReadOnlySpan<StepEntity> records)
+    {
+        if (id < 0 || records.IsEmpty) throw new ArgumentException("Expected nonnegative id and at least one part.");
+        var contracts = new HashSet<Type>();
+        foreach (var part in records)
+            if (part == null || part.Owner != null || part.line_id != 0 || !contracts.Add(part.Contract))
+                throw new ArgumentException("Expected distinct, unattached, unnumbered parts.");
+        foreach (var part in records) part.Number = id;
+        return new StepComplex(id, records.ToArray());
+    }
+
     internal StepComplex(int id, StepEntity[] records)
     {
         line_id = id;

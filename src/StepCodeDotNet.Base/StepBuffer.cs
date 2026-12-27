@@ -32,8 +32,31 @@ public ref struct StepBuffer<T>
         rented[count++] = value;
     }
 
-    public readonly T[] ToArray() => rented == null
-        ? ((ReadOnlySpan<T>)small)[..count].ToArray() : rented.AsSpan(0, count).ToArray();
+    // Preserve holes without changing the generated T[] contract or retaining
+    // arrays beyond their lifetime. Normal arrays need no side table entry.
+    private Dictionary<int, char> markers;
+    private static readonly ConditionalWeakTable<T[], Dictionary<int, char>> Missing = new();
+
+    public void AddMissing(char marker)
+    {
+        (markers ??= []).Add(count, marker);
+        Add(default);
+    }
+
+    public readonly T[] ToArray()
+    {
+        var result = rented == null
+            ? ((ReadOnlySpan<T>)small)[..count].ToArray() : rented.AsSpan(0, count).ToArray();
+        if (markers != null) Missing.Add(result, markers);
+        return result;
+    }
+
+    public static IReadOnlyDictionary<int, char> GetMarkers(T[] array) => Missing.TryGetValue(array, out var m) ? m : null;
+
+    public static void ClearMarker(T[] array, int index)
+    {
+        if (Missing.TryGetValue(array, out var m)) m.Remove(index);
+    }
 
     private void Return() => ArrayPool<T>.Shared.Return(rented, RuntimeHelpers.IsReferenceOrContainsReferences<T>());
 

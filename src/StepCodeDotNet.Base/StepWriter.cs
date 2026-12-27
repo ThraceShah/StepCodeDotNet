@@ -11,6 +11,7 @@ public ref partial struct StepWriter
     private Span<byte> buffer;
     private int used;
     private StepDocument document;
+    private Graph graph;
     private int current;
 
     public StepWriter(IBufferWriter<byte> output) =>
@@ -36,6 +37,7 @@ public ref partial struct StepWriter
 
     public void Raw(scoped ReadOnlySpan<byte> token)
     {
+        if (Discovering) return;
         token.CopyTo(Reserve(token.Length));
         used += token.Length;
     }
