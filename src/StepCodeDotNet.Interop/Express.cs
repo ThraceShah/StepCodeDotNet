@@ -18,7 +18,7 @@ public static unsafe partial class IExpress
     static readonly nint* __EXPRESSbackend;
     static readonly nint* __EXPRESSsucceed;
     static readonly nint* __EXPRESSgetopt;
-    static readonly nint* __ERRORoccurred;
+    static readonly byte* __ERRORoccurred;
 
     static bool ErrorBufferErrors
     {
@@ -81,7 +81,7 @@ public static unsafe partial class IExpress
         __EXPRESSbackend = (nint*)NativeLibrary.GetExport(ExpressHandle, "EXPRESSbackend");
         __EXPRESSsucceed = (nint*)NativeLibrary.GetExport(ExpressHandle, "EXPRESSsucceed");
         __EXPRESSgetopt = (nint*)NativeLibrary.GetExport(ExpressHandle, "EXPRESSgetopt");
-        __ERRORoccurred = (nint*)NativeLibrary.GetExport(ExpressHandle, "ERRORoccurred");
+        __ERRORoccurred = (byte*)NativeLibrary.GetExport(ExpressHandle, "ERRORoccurred");
     }
 
     [DllImport("express", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]

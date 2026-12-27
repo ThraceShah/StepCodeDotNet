@@ -22,9 +22,9 @@ public static class Consumer
 
         string Input(string file) => Path.Combine(AppContext.BaseDirectory, file);
         var cube = StepParser.Parse(Input("cube.STEP"));
-        var curve = StepParser.Parse(Input("NistCurve.step"));
-        var records = new[] { 39, 52, 123, 134, 148 }.Select(id => cube[id]).Concat(curve.Instances);
-        var objects = StepObjCreator.Instance.CreateStepObjs(records.ToList()).ToDictionary(o => o.line_id);
+        var records = new[] { 39, 52, 123, 134, 148 }.Select(id => cube[id]);
+        var objects = StepObjCreator.Instance.CreateStepObjs(records.ToList())
+            .Concat(parser.Resolve(Input("NistCurve.step"))).ToDictionary(o => o.line_id);
         var length = (StepComplex)objects[148];
         Check(length.Parts.Count == 3 && length.Parts[0] is ILength_unit);
         Check(length.TryGetPart<ISi_unit>(out var si) && si.line_id == 148);

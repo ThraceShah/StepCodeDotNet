@@ -24,6 +24,8 @@ internal unsafe class ExpResolver(string schemaPath, string outputDir)
     </Project>
     """;
 
+    private readonly HashSet<nint> namedTypes = [];
+
     public void Resolve()
     {
         var schema = new Schema();
@@ -37,6 +39,10 @@ internal unsafe class ExpResolver(string schemaPath, string outputDir)
             EXPRESSresolve(model);
             if (ERRORoccurred) throw new FormatException($"Cannot resolve {schemaPath}.");
 
+            // A native built-in or anonymous aggregate may carry an internal symbol.
+            // Only declared types have a generated C# name.
+            Visit(model, OBJ_SCHEMA, scope =>
+                Visit(scope, (sbyte)'t', type => namedTypes.Add((nint)type)));
             Visit(model, OBJ_SCHEMA, scope =>
             {
                 Visit(scope, (sbyte)'t', type => ReadType(schema, type));
@@ -59,7 +65,7 @@ internal unsafe class ExpResolver(string schemaPath, string outputDir)
         while ((entry = (Scope_*)DICTdo(&cursor)) != null) visit(entry);
     }
 
-    private static void ReadEntity(Schema schema, Scope_* entity)
+    private void ReadEntity(Schema schema, Scope_* entity)
     {
         var parents = new List<string>();
         var attributes = new List<AttributeDef>();
@@ -76,7 +82,7 @@ internal unsafe class ExpResolver(string schemaPath, string outputDir)
         schema.Entities.Add(entity->symbol.Name, new([.. parents], [.. attributes]));
     }
 
-    private static void ReadType(Schema schema, Scope_* type)
+    private void ReadType(Schema schema, Scope_* type)
     {
         string name = type->symbol.Name;
         var body = TYPEget_body(type);
@@ -95,11 +101,11 @@ internal unsafe class ExpResolver(string schemaPath, string outputDir)
             schema.Scalars.Add(name, Primitive(body->type));
     }
 
-    private static string TypeOf(Scope_* type)
+    private string TypeOf(Scope_* type)
     {
         var body = TYPEget_body(type);
         if (body->type == type_enum.entity_) return body->entity->symbol.Name;
-        if (type->symbol.name != null && *type->symbol.name != 0) return type->symbol.Name;
+        if (namedTypes.Contains((nint)type) || TYPEis_select(type) || TYPEis_enumeration(type)) return type->symbol.Name;
         if (TYPEis_aggregate(type)) return $"List<{TypeOf(body->@base)}>";
         return Primitive(body->type);
     }
