@@ -26,10 +26,10 @@ public class Part21BoundaryTests
         try
         {
             File.WriteAllText(path, input);
-            var lines = CapturedModel.Parse(path);
+            var lines = StepParser.Parse(path).Instances;
             Assert.Equal(2, lines.Count);
             var first = Assert.IsType<EntityExpress>(lines[0].Body);
-            Assert.Equal(3, first.Args.Count);
+            Assert.Equal(3, first.Args.Length);
             Assert.Equal(new StringExpress("\u00C4"), first.Args[0]);
             Assert.Equal(new BinaryExpress("01234"), first.Args[1]);
             Assert.Equal(new RefExpress(2), first.Args[2]);

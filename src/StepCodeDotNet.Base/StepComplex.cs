@@ -3,45 +3,38 @@ namespace StepCodeDotNet.Base;
 public sealed class StepComplex : IStepObj
 {
     public int line_id { get; }
-    public ComplexExpress Expression { get; }
-    public IReadOnlyList<StepEntity> Parts { get; }
+    private readonly StepEntity[] parts;
+    public ReadOnlySpan<StepEntity> Parts => parts;
 
-    internal StepComplex(int id, ComplexExpress expression, StepMaterializer schema)
+    internal StepComplex(int id, StepEntity[] records)
     {
         line_id = id;
-        Expression = expression;
-        var parts = new StepEntity[expression.Parts.Count];
-        for (int i = 0; i < parts.Length; ++i)
-        {
-            var part = schema.Create(expression.Parts[i].EntityName);
-            part.line_id = id;
-            part.Owner = this;
-            parts[i] = part;
-        }
-        Parts = Array.AsReadOnly(parts);
+        parts = records;
+        foreach (var part in parts) part.Owner = this;
     }
 
-    // Prefer the declaring record over a subtype. SELECTs use first match in file order.
-    public bool TryGetPart<T>(out T part)
+    // Keep the first SELECT/subtype candidate unless an exact declaration wins.
+    public bool TryGetPart<T>(out T part) where T : class
     {
-        foreach (var candidate in Parts)
-            if (candidate.Contract == typeof(T) && candidate is T exact)
+        part = null;
+        foreach (var candidate in parts)
+        {
+            if (candidate.Contract == typeof(T))
             {
-                part = exact;
+                part = (T)(object)candidate;
                 return true;
             }
-        foreach (var candidate in Parts)
-            if (candidate is T match)
+            if (part == null && candidate is T match)
             {
                 part = match;
-                return true;
+                if (typeof(T).IsSealed) return true;
             }
-        part = default;
-        return false;
+        }
+        return part != null;
     }
 
-    public T GetPart<T>() => TryGetPart<T>(out var part) ? part :
+    public T GetPart<T>() where T : class => TryGetPart<T>(out var part) ? part :
         throw new KeyNotFoundException($"#{line_id} has no part matching {typeof(T).Name}.");
 
-    public bool HasPart<T>() => TryGetPart<T>(out _);
+    public bool HasPart<T>() where T : class => TryGetPart<T>(out _);
 }

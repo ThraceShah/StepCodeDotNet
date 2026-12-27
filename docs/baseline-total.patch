@@ -1,0 +1,26 @@
+--- a/tests/Benchmarks/Workload.cs
++++ b/tests/Benchmarks/Workload.cs
+@@ -10,7 +10,7 @@
+     path: Path.Combine(args[0], row.GetProperty("file").GetString()),
+     count: row.GetProperty("entities").GetInt32(),
+     complex: row.GetProperty("complex").GetInt32())).ToArray();
+-Console.WriteLine("case,run,ms,MB/s,entities/s,bytes,G0,G1,G2,checksum");
++Console.WriteLine("case,run,ms,MB/s,entities/s,bytes,G0,G1,G2,checksum,totalBytes");
+ foreach (var prefix in new[] { "", "adafruit_6536_", "nist_ftc_08_asme1_ap242-e2.stp" })
+ {
+     var group = files.Where(f => Path.GetFileName(f.path).StartsWith(prefix)).ToArray();
+@@ -72,11 +72,13 @@
+     for (int i = 1; i <= 5; i++)
+     {
+         int a = GC.CollectionCount(0), b = GC.CollectionCount(1), c = GC.CollectionCount(2);
++        long processBefore = GC.GetTotalAllocatedBytes(precise: true);
+         long before = GC.GetAllocatedBytesForCurrentThread();
+         long start = Stopwatch.GetTimestamp();
+         long checksum = run();
+         double ms = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
+         long alloc = GC.GetAllocatedBytesForCurrentThread() - before;
+-        Console.WriteLine($"{name},{i},{ms:F3},{bytes/ms/1000:F2},{count*1000/ms:F0},{alloc},{GC.CollectionCount(0)-a},{GC.CollectionCount(1)-b},{GC.CollectionCount(2)-c},{checksum}");
++        long total = GC.GetTotalAllocatedBytes(precise: true) - processBefore;
++        Console.WriteLine($"{name},{i},{ms:F3},{bytes/ms/1000:F2},{count*1000/ms:F0},{alloc},{GC.CollectionCount(0)-a},{GC.CollectionCount(1)-b},{GC.CollectionCount(2)-c},{checksum},{total}");
+     }
+ }

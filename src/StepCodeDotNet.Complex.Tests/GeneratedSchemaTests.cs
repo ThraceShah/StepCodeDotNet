@@ -56,6 +56,8 @@ public sealed class GeneratedSchemaTests
             new("bits", "BINARY"));
         Entity("node", [], new AttributeDef("next", "node"));
         Entity("marker", []);
+        schema.Selects["mixed"] = ["measure_value", "unit", "si_prefix", "curve_set", "STRING"];
+        Entity("probe", [], new("samples", "List<mixed>"), new("amount", "length_measure", true));
         return schema;
     }
 

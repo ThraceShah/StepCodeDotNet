@@ -6,9 +6,9 @@ public record IntegerExpress(int Value) : IExpress;
 public record RealExpress(double Value) : IExpress;
 public record BooleanExpress(bool Value) : IExpress;
 public record EnumExpress(string Value) : IExpress;
-public record EntityExpress(string EntityName, List<IExpress> Args) : IExpress;
+public record EntityExpress(string EntityName, IExpress[] Args) : IExpress;
 public record AsteriskExpress : IExpress;
-public record ListExpress(List<IExpress> ExpressList) : IExpress;
+public record ListExpress(IExpress[] ExpressList) : IExpress;
 public record RefExpress(int RefLineNumber) : IExpress;
 public record DollarExpress : IExpress;
 /// <summary>Hexadecimal content between the quotes, including the unused-bit count.</summary>
@@ -40,19 +40,32 @@ public sealed record ComplexExpress(IReadOnlyList<EntityExpress> Parts, string S
 
 public sealed class StepDocument
 {
-    private readonly Dictionary<int, LineExpress> byId;
+    private readonly LineExpress[] dense;
+    private readonly Dictionary<int, LineExpress> sparse;
 
     internal StepDocument(List<LineExpress> instances)
     {
         Instances = instances.AsReadOnly();
-        byId = new(instances.Count);
+        dense = new LineExpress[instances.Count + 1];
         foreach (var line in instances)
-            if (!byId.TryAdd(line.LineNumber, line))
-                throw new FormatException($"Duplicate instance #{line.LineNumber}.");
+        {
+            int id = line.LineNumber;
+            if (id < dense.Length)
+            {
+                if (dense[id] == null)
+                {
+                    dense[id] = line;
+                    continue;
+                }
+            }
+            else if ((sparse ??= []).TryAdd(id, line)) continue;
+            throw new FormatException($"Duplicate instance #{id}.");
+        }
     }
 
     public IReadOnlyList<LineExpress> Instances { get; }
-    public LineExpress this[int id] => byId[id];
+    public LineExpress this[int id] => Find(id) ?? throw new KeyNotFoundException($"No instance #{id}.");
+    private LineExpress Find(int id) => (uint)id < dense.Length ? dense[id] : sparse?.GetValueOrDefault(id);
     public bool TryResolve(RefExpress reference, out LineExpress target) =>
-        byId.TryGetValue(reference.RefLineNumber, out target);
+        (target = Find(reference.RefLineNumber)) != null;
 }
