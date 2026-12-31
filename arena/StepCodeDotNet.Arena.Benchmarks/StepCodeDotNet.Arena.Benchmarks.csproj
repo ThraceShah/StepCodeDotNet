@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
+    <ShouldUnsetParentConfigurationAndPlatform>false</ShouldUnsetParentConfigurationAndPlatform>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <ImplicitUsings>enable</ImplicitUsings>
     <OutputType>Exe</OutputType>
@@ -11,8 +12,8 @@
   </ItemGroup>
   <Import Project="../Generate.targets" />
   <ItemGroup>
-    <ProjectReference Include="../../src/StepCodeDotNet.Base/StepCodeDotNet.Base.csproj" />
-    <ProjectReference Include="../../src/Exp2CSharp/Exp2CSharp.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../../src/StepCodeDotNet.Base/StepCodeDotNet.Base.csproj" AdditionalProperties="ShouldUnsetParentConfigurationAndPlatform=false" />
+    <ProjectReference Include="../../src/Exp2CSharp/Exp2CSharp.csproj" AdditionalProperties="ShouldUnsetParentConfigurationAndPlatform=false" ReferenceOutputAssembly="false" />
     <Compile Include="$(IntermediateOutputPath)managed/Schema.g.cs" />
   </ItemGroup>
   <Target Name="GenerateManaged" BeforeTargets="CoreCompile" DependsOnTargets="ResolveProjectReferences"

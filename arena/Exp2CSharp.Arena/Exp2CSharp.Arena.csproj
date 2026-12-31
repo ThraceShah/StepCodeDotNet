@@ -5,7 +5,4 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <OutputType>Exe</OutputType>
   </PropertyGroup>
-  <ItemGroup>
-
-  </ItemGroup>
 </Project>

@@ -20,15 +20,16 @@ public static unsafe class Part21<S> where S : ISchema
         var buffer = ArrayPool<byte>.Shared.Rent(n);
         try
         {
-            file.ReadExactly(buffer.AsSpan(0,n));
-            return Resolve(arena, buffer.AsSpan(0,n));
+            file.ReadExactly(buffer.AsSpan(0, n));
+            return Resolve(arena, buffer.AsSpan(0, n));
         }
         finally { ArrayPool<byte>.Shared.Return(buffer); }
     }
 
     public static StepEntityRef[] Resolve(StepArena arena, ReadOnlySpan<byte> input)
     {
-        var r = new StepReader(input) { Index = new(), Arena = arena };
+        using var index = new EntityIndex(input.Length / 32);
+        var r = new StepReader(input) { Index = index, Arena = arena };
         r.Data();
         var data = r.rest;
         List<StepEntityRef> rows = [];
@@ -78,7 +79,8 @@ public static unsafe class Part21<S> where S : ISchema
 
     public static void Write(IBufferWriter<byte> output, ReadOnlySpan<StepEntityRef> graph)
     {
-        var w = new StepWriter(output) { Index = new(graph.Length) };
+        using var index = new EntityIndex(Math.Min(graph.Length, 4_194_303) + 1);
+        var w = new StepWriter(output) { Index = index };
         foreach (var root in graph)
             if (root.SchemaId != S.Id || root.LineId <= 0 || !w.Index.TryAdd(root.LineId, root))
                 throw new InvalidOperationException("Expected distinct positive ids in this schema");

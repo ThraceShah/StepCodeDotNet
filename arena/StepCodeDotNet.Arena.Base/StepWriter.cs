@@ -83,7 +83,7 @@ public ref partial struct StepWriter
         else throw new InvalidOperationException("Invalid logical");
     }
 
-    internal Dictionary<int, StepEntityRef> Index;
+    internal EntityIndex Index;
     public unsafe void Reference(StepEntityRef e)
     {
         if (!Index.TryGetValue(e.LineId, out var found) || found.Raw != e.Raw)

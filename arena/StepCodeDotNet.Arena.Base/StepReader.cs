@@ -217,7 +217,7 @@ public unsafe ref struct StepReader
         return text;
     }
 
-    internal Dictionary<int, StepEntityRef> Index;
+    internal EntityIndex Index;
     public StepArena Arena;
     public StepEntityRef Entity<T>() where T : unmanaged, IVisitor<T>
     {

@@ -32,8 +32,11 @@ internal sealed partial class Emitter(Schema s, TextWriter output)
         if (s.Enums.ContainsKey(t)) return Pascal(t);
         return s.Scalars.GetValueOrDefault(t, t) switch
         {
-            "INTEGER" => "int", "REAL" or "NUMBER" => "double", "BOOLEAN" => "bool",
-            "LOGICAL" => "LOGICAL", "BINARY" or "STRING" => "ArenaString",
+            "INTEGER" => "int",
+            "REAL" or "NUMBER" => "double",
+            "BOOLEAN" => "bool",
+            "LOGICAL" => "LOGICAL",
+            "BINARY" or "STRING" => "ArenaString",
             _ => throw new FormatException(t)
         };
     }
@@ -50,7 +53,7 @@ internal sealed partial class Emitter(Schema s, TextWriter output)
     {
         public string Key => $"f{Owner.Length}_{Owner}_{Attribute.Name}";
     }
-    private IEnumerable<Field> Local(string t) => s.Entities[t].Attributes.Select(a => new Field(t,a));
+    private IEnumerable<Field> Local(string t) => s.Entities[t].Attributes.Select(a => new Field(t, a));
 
     public void Generate(string name)
     {
@@ -60,10 +63,10 @@ internal sealed partial class Emitter(Schema s, TextWriter output)
             Line($"public enum {Pascal(e)} {{ {string.Join(",", values.Select(v => "@" + v))} }}");
         foreach (var t in s.Entities.Keys.Concat(s.Selects.Keys.SelectMany(Members)).Distinct())
             kinds.Add(t, checked((ushort)(kinds.Count + 1)));
-        foreach (var (t,k) in kinds)
+        foreach (var (t, k) in kinds)
         {
-            if (s.Entities.ContainsKey(t)) Entity(t,k);
-            else Tag(t,k);
+            if (s.Entities.ContainsKey(t)) Entity(t, k);
+            else Tag(t, k);
         }
         foreach (var t in s.Selects.Keys) Select(t);
         SchemaCode(name);
@@ -74,7 +77,7 @@ internal sealed partial class Emitter(Schema s, TextWriter output)
         var v = Visitor(t);
         var lineage = ParentsFirst(t);
         var fields = lineage.SelectMany(Local).ToArray();
-        foreach (var local in new[] { false,true })
+        foreach (var local in new[] { false, true })
         {
             Line($"internal struct {t}_{(local ? "local_" : "")}imp {{ public StepRawHeader Header;");
             foreach (var f in local ? Local(t) : fields)
@@ -96,7 +99,10 @@ internal sealed partial class Emitter(Schema s, TextWriter output)
         var descendants = s.Entities.Keys.Where(x => ParentsFirst(x).Contains(t)).ToArray();
         var matches = string.Join(" or ", descendants.Select(x => kinds[x]));
         Line($"public static bool Matches(StepEntityRef e) => e.SchemaId==Model.Id && (e.Kind is {matches} || e.FindLocal({k})!=null);");
-        Line($"public static {v} Make(StepArena a,int id=0) {{ var p=a.Alloc<{t}_imp>(); p->Header=StepRawHeader.Create(id,{k},Model.Id); return new(new StepEntityRef(p)); }}");
+        Line($"public static {v} Make(StepArena a,int id=0) {{ var p=a.Alloc<{t}_imp>(); p->Header=StepRawHeader.Create(id,{k},Model.Id); ");
+        foreach (var f in fields.Where(f => f.Attribute.Optional))
+            Line($"p->{f.Key}.Marker=(byte)'$';");
+        Line("return new(new StepEntityRef(p)); }");
         Line($"public static {v} Bind(StepEntityRef e) => new(e);");
         Line($"private {v}(StepEntityRef e) {{ Raw=e.Raw; if(e.SchemaId!=Model.Id) throw new InvalidCastException(); switch(e.Kind) {{");
         foreach (var d in descendants)
@@ -114,9 +120,9 @@ internal sealed partial class Emitter(Schema s, TextWriter output)
         Line("break; default: throw new InvalidCastException(); } } }");
     }
 
-    private void Tag(string t,int k)
+    private void Tag(string t, int k)
     {
-        string v=Visitor(t), type=TypeOf(t);
+        string v = Visitor(t), type = TypeOf(t);
         Codec(t);
         Line($"internal struct {t}_imp {{ public StepRawHeader Header; public {type} Value; }}");
         Line($"public readonly unsafe struct {v} : IConstructible<{v}> {{ public readonly void* Raw; private readonly {type}* ptr;");
@@ -128,11 +134,11 @@ internal sealed partial class Emitter(Schema s, TextWriter output)
 
     private void Select(string t)
     {
-        var v=Visitor(t);
+        var v = Visitor(t);
         Line($"public readonly unsafe struct {v} : IVisitor<{v}> {{ public readonly void* Raw; public StepEntityRef Entity=>new(Raw);");
-        Line($"public static bool Matches(StepEntityRef e)=>{string.Join(" || ",Members(t).Select(m=>$"e.Is<{Visitor(m)}>()"))};");
+        Line($"public static bool Matches(StepEntityRef e)=>{string.Join(" || ", Members(t).Select(m => $"e.Is<{Visitor(m)}>()"))};");
         Line($"public {v}(StepEntityRef e) {{ if(!Matches(e)) throw new InvalidCastException(); Raw=e.Raw; }} public static {v} Bind(StepEntityRef e)=>new(e);");
-        foreach(var m in Members(t).Where(m=>!s.Entities.ContainsKey(m)))
+        foreach (var m in Members(t).Where(m => !s.Entities.ContainsKey(m)))
             Line($"public {v}({Visitor(m)} tag):this(new StepEntityRef(tag.Raw)) {{ }}");
         Line("public bool Is<T>() where T:unmanaged,IVisitor<T> => Entity.Is<T>();");
         Line("public T As<T>() where T:unmanaged,IVisitor<T> => Entity.As<T>();");
