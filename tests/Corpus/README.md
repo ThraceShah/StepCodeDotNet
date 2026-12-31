@@ -29,7 +29,7 @@ dotnet test tests/Corpus/Corpus.csproj -c Release --filter Category=Boundary
 
 ## 公开模型覆盖
 
-当前 317 个文件，其中 129 个是有意构造的异常案例。详见
+当前 404 个文件，含 129 个 dodgy-step-files 案例和另 5 个压力测试件。详见
 [四版本审计及新增组合](COVERAGE.md)、[来源与许可](data/SOURCES.md) 和
 [库外评测](audit/external/README.md)。独立边界测试另测 `\S\`、`\X4\`、块注释和二进制的往返，
 不计入公开语料。运行审计需要 Python 3.11+，首次读取四份固定 EXPRESS 需要联网或[预置缓存](audit/README.md)。

@@ -39,3 +39,12 @@ python3 tests/Corpus/audit/greedy.py /tmp/coverage.json /tmp/ext.json --limit 40
 The command prints digest, bytes and path for manual license review and regression
 testing. The ranker ignores failed rows, deduplicates by digest, and checks that
 the declaration snapshots agree. See [external sources](external/README.md).
+
+The ranker stops at zero gain. A reverse pass removes redundant files, largest
+first. The pinned audit compares the 46 original rows (baseline), 317 rows at
+9511de5, and all current rows. The exports view excludes the original pathology
+group and explicitly flagged stress cases. It still includes authored test fixtures.
+The unique_gains dictionary lists surviving files and their exclusive AP-specific
+features after pruning. The current manifest has no redundant expansion rows.
+Complex keys are syntactic, including short names. Only declared names count for
+ENTITY coverage. See [the full report](../COVERAGE.md) for attribution and limits.
