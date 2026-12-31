@@ -246,10 +246,11 @@ internal sealed class ExpressParser(string source)
         {
             // A qualified redeclaration narrows an existing inherited slot.
             bool redeclared = Take("self");
+            string owner = null;
             if (redeclared)
             {
                 Require("\\");
-                Identifier();
+                owner = Identifier();
                 Require(".");
             }
             List<string> names = [];
@@ -258,9 +259,25 @@ internal sealed class ExpressParser(string source)
             bool optional = Take("optional");
             var type = DataType();
             Require(";");
-            if (!redeclared)
+            if (redeclared) schema.Narrow.Add((name, owner, names.Single()), type);
+            else
                 foreach (var attribute in names) attributes.Add(new(attribute, type, optional));
         }
+        if (Take("derive"))
+            while (token is not ("inverse" or "unique" or "where" or "end_entity")) Through(";");
+        if (Take("inverse"))
+            while (token is not ("unique" or "where" or "end_entity"))
+            {
+                string inverse = Identifier();
+                Require(":");
+                string from = DataType();
+                if (from.StartsWith("List<")) from = from[5..^1];
+                Require("for");
+                string attribute = Identifier();
+                if (Take(".")) attribute = Identifier();
+                Require(";");
+                schema.Inverses.Add((name, inverse, from, attribute));
+            }
         Through("end_entity");
         schema.Entities.Add(name, new(parents, attributes.ToArray()));
     }

@@ -39,4 +39,27 @@ public unsafe class IndustrialTests
         Assert.Equal(1.2345678901234567E-120, copy[1].As<PayloadVisitor>().scale);
         Assert.Equal("0AB", copy[0].As<PayloadVisitor>().data.ToString());
     }
+
+    [Fact]
+    public void ReachableCycleWithInverse()
+    {
+        using var arena = new StepArena();
+        var x = arena.Make<NodeVisitor>();
+        var y = arena.Make<NodeVisitor>();
+        var z = arena.Make<NodeVisitor>();
+        x.links = arena.Array<StepEntityRef>(2);
+        x.links[0] = x.links[1] = y;
+        y.other = x;
+        z.other = y;
+        StepEntityRef[] graph = [x, y, z];
+        Assert.Equal(2, Part21<Model>.Referrers(graph, y).Length);
+        Assert.True(Assert.Single(Part21<Model>.Referrers(graph, y, "incoming")).Raw == x.Raw);
+        var buffer = new ArrayBufferWriter<byte>();
+        Part21<Model>.Write(buffer, [x, x], options: new(Renumber: true, IncludeReferences: true));
+        var copy = Part21<Model>.Resolve(arena, buffer.WrittenSpan);
+        Assert.Equal(2, copy.Length);
+        Assert.Equal(1, copy[1].As<NodeVisitor>().other.LineId);
+        Assert.Equal(2, copy[0].As<NodeVisitor>().links[1].LineId);
+        Assert.Equal(0, x.Entity.LineId);
+    }
 }

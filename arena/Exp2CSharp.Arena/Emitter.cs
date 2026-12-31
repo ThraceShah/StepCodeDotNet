@@ -94,7 +94,7 @@ internal sealed partial class Emitter(Schema s, TextWriter output)
         foreach (var f in fields)
         {
             var type = TypeOf(f.Attribute.Type);
-            var prop = fields.Count(x => x.Attribute.Name == f.Attribute.Name) > 1 ? f.Key : f.Attribute.Name;
+            var prop = fields.Count(x => x.Attribute.Name == f.Attribute.Name) > 1 ? "attr_" + f.Key : f.Attribute.Name;
             Line($"private readonly {type}* {f.Key};");
             Line($"public {type} @{prop} {{ get => *{f.Key}; set {{ *{f.Key}=value; ((Slot<{type}>*){f.Key})->Marker=0; }} }}");
             Line($"public char Marker_{prop} => (char)((Slot<{type}>*){f.Key})->Marker;");

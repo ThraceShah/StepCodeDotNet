@@ -12,6 +12,10 @@ internal sealed partial class Emitter
     private void SchemaCode(string name)
     {
         Line("public sealed unsafe class Model : ISchema {");
+        Line("public static InverseAttribute[] Inverses { get; } = [");
+        foreach (var x in s.Inverses)
+            Line($"new(\"{x.Owner}\",\"{x.Name}\",\"{x.Source}\",\"{x.Attribute}\",{Visitor(x.Owner)}.Matches,{Visitor(x.Source)}.Matches),");
+        Line("];");
         Line($"public static ushort Id {{ get; }}=StepRawHeader.RegisterSchema(); public static ReadOnlySpan<byte> Name=>{Token(name)};");
         Line("public static StepEntityRef Allocate(StepArena a,int id,ReadOnlySpan<byte> name,bool local) { switch(StepReader.Key(name)) {");
         // Local layouts never bind directly as flat roots. Reserve schema id zero for them.
@@ -56,6 +60,7 @@ internal sealed partial class Emitter
         int i = 0;
         foreach (var f in local ? Local(t) : ParentsFirst(t).SelectMany(Local))
         {
+            if (!read) Line($"w.Field=\"{f.Attribute.Name}\";");
             string slot = "item->" + f.Key;
             int c = Codec(f.Attribute.Type);
             if (i++ > 0) Line(read ? "r.Require(',');" : "w.Raw(\",\"u8);");

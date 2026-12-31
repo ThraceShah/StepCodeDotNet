@@ -4,6 +4,7 @@ namespace StepCodeDotNet.Arena;
 
 public interface ISchema
 {
+    static abstract InverseAttribute[] Inverses { get; }
     static abstract ushort Id { get; }
     static abstract ReadOnlySpan<byte> Name { get; }
     static abstract StepEntityRef Allocate(StepArena arena, int id, ReadOnlySpan<byte> name, bool local);
@@ -11,7 +12,7 @@ public interface ISchema
     static abstract void Write(ref StepWriter writer, StepEntityRef part, bool local);
 }
 
-public static unsafe class Part21<S> where S : ISchema
+public static unsafe partial class Part21<S> where S : ISchema
 {
     public static StepEntityRef[] Resolve(StepArena arena, string path) => Resolve(arena, path, out _);
 
@@ -95,12 +96,16 @@ public static unsafe class Part21<S> where S : ISchema
         return rows.ToArray();
     }
 
-    public static void Write(IBufferWriter<byte> output, ReadOnlySpan<StepEntityRef> graph, StepHeader header = null)
+    public static void Write(IBufferWriter<byte> output, ReadOnlySpan<StepEntityRef> graph, StepHeader header = null, StepWriteOptions options = null)
     {
+        if (options?.IncludeReferences == true) graph = Closure(graph, options.Compatible);
         using var index = new EntityIndex(Math.Min(graph.Length, 4_194_303) + 1);
-        var w = new StepWriter(output) { Index = index };
+        var w = new StepWriter(output) { Index = index, Compatible = options?.Compatible == true };
+        if (options?.Renumber == true) w.Ids = new(graph.Length);
         foreach (var root in graph)
-            if (root.SchemaId != S.Id || root.LineId <= 0 || !w.Index.TryAdd(root.LineId, root))
+            if (root.SchemaId != S.Id || (w.Ids != null
+                ? !w.Ids.TryAdd((nint)root.Raw, w.Ids.Count + 1)
+                : root.LineId <= 0 || !w.Index.TryAdd(root.LineId, root)))
                 throw new InvalidOperationException("Expected distinct positive ids in this schema");
         if (header != null) header.Write(ref w);
         else
@@ -112,7 +117,7 @@ public static unsafe class Part21<S> where S : ISchema
         foreach (var root in graph)
         {
             w.Raw("#"u8);
-            w.Integer(root.LineId);
+            w.Integer(w.Id(root));
             w.Raw("="u8);
             if (root.IsComplex)
             {

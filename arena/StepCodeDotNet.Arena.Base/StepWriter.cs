@@ -84,12 +84,20 @@ public ref partial struct StepWriter
     }
 
     internal EntityIndex Index;
+    internal Dictionary<nint, int> Ids;
+    internal Action<string, StepEntityRef> Edge;
+    public string Field;
+    public bool Compatible;
+    internal unsafe int Id(StepEntityRef e) => Ids == null ? e.LineId :
+        Ids.TryGetValue((nint)e.Raw, out int id) ? id : throw new InvalidOperationException("External reference");
     public unsafe void Reference(StepEntityRef e)
     {
-        if (!Index.TryGetValue(e.LineId, out var found) || found.Raw != e.Raw)
+        if (e.Raw == null) throw new InvalidOperationException("Null reference");
+        if (Edge != null) { Edge(Field, e); return; }
+        if (Ids == null && (!Index.TryGetValue(e.LineId, out var found) || found.Raw != e.Raw))
             throw new InvalidOperationException("External reference");
         Byte((byte)'#');
-        Integer(e.LineId);
+        Integer(Id(e));
     }
     public void Marker(byte marker) => Byte(marker);
     public void Binary(ArenaString value)

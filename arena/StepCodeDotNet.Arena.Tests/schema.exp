@@ -44,4 +44,5 @@ ENTITY diamond SUBTYPE OF (left,right);
 END_ENTITY;
 ENTITY sample; choices:LIST OF mixed; END_ENTITY;
 ENTITY payload; data:BINARY; scale:REAL; count:INTEGER; END_ENTITY;
+ENTITY node; links:LIST OF node; other:OPTIONAL node; INVERSE incoming:SET OF node FOR links; END_ENTITY;
 END_SCHEMA;

@@ -6,6 +6,8 @@ internal record EntityDef(string[] Parents, AttributeDef[] Attributes);
 // Managed boundary. All EXPRESS names are collected before emitting inheritance or SELECTs.
 internal sealed class Schema
 {
+    public List<(string Owner, string Name, string Source, string Attribute)> Inverses { get; } = [];
+    public Dictionary<(string Child, string Owner, string Attribute), string> Narrow { get; } = [];
     public Dictionary<string, EntityDef> Entities { get; } = [];
     public Dictionary<string, string[]> Selects { get; } = [];
     public Dictionary<string, string[]> Enums { get; } = [];
