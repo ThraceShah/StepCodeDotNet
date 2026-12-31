@@ -1,0 +1,64 @@
+https://www.steptools.com/copyright.html
+
+Copyright © 1991-2026 STEP Tools Inc. — All Rights Reserved.
+
+Except as otherwise indicated elsewhere in this publication, with
+respect to a particular portion, file, or document, any person is
+hereby authorized to view, copy, print, and distribute this document
+subject to the following conditions:
+
+
+The document may be used for informational, non-commercial
+    purposes only.
+Any copy of the document or portion thereof must include this
+    copyright notice.
+STEP Tools, Inc. reserves the right to revoke such authorization
+    at any time, and any such use shall be discontinued immediately
+    upon written notice from STEP Tools, Inc.
+
+
+
+Warranties and Disclaimers
+
+THIS PUBLICATION IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND,
+EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE, OR NON-INFRINGEMENT.  STEP TOOLS INCORPORATED ASSUMES NO
+RESPONSIBILITY FOR ERRORS OR OMISSIONS IN THIS PUBLICATION OR OTHER
+DOCUMENTS WHICH ARE REFERENCED BY OR LINKED TO THIS PUBLICATION.
+
+REFERENCES TO CORPORATIONS, THEIR SERVICES AND PRODUCTS, ARE
+PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESSED OR
+IMPLIED. IN NO EVENT SHALL STEP TOOLS INCORPORATED BE LIABLE FOR ANY
+SPECIAL, INCIDENTAL, INDIRECT OR CONSEQUENTIAL DAMAGES OF ANY KIND, OR
+ANY DAMAGES WHATSOEVER, INCLUDING, WITHOUT LIMITATION, THOSE RESULTING
+FROM LOSS OF USE, DATA OR PROFITS, WHETHER OR NOT ADVISED OF THE
+POSSIBILITY OF DAMAGE, AND ON ANY THEORY OF LIABILITY, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS INFORMATION.
+
+ THIS PUBLICATION COULD INCLUDE TECHNICAL OR OTHER INACCURACIES OR
+TYPOGRAPHICAL ERRORS. CHANGES ARE PERIODICALLY ADDED TO THE
+INFORMATION HEREIN; THESE CHANGES WILL BE INCORPORATED IN NEW EDITIONS
+OF THE PUBLICATION. STEP TOOLS INCORPORATED MAY MAKE IMPROVEMENTS
+AND/OR CHANGES IN THE PRODUCT(S) AND/OR THE PROGRAM(S) DESCRIBED IN
+THIS PUBLICATION AT ANY TIME.
+
+ Should you or any viewer of this publication respond with
+information, feedback, data, questions, comments, suggestions or the
+like regarding the content of any STEP Tools, Inc. publication, any
+such response shall be deemed not to be confidential and STEP Tools,
+Inc. shall be free to reproduce, use, disclose and distribute the
+response to others without limitation. You agree that STEP Tools,
+Inc. shall be free to use any ideas, concepts or techniques contained
+in your response for any purpose whatsoever including, but not limited
+to, developing, manufacturing and marketing products incorporating
+such ideas, concepts or techniques.
+
+
+
+Trademarks
+ST-Developer, ST-Machine, ST-Viewer, STEP-NC Machine, STEP-NC
+Explorer, STEP-NC Write, and the ST prefix are trademarks of STEP
+Tools, Inc. STEP Tools is a registered trademark of STEP Tools,
+Inc. Other brand or product names are the trademarks or registered
+  trademarks of their respective holders.

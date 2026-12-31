@@ -64,3 +64,16 @@ assembly software. The test reads one physical file at a time.
 The STEPcode terms apply to the pinned collection. They are not asserted
 for other CAx-IF rounds. No independent grants are inferred from the ability
 to download a file. See [coverage](../COVERAGE.md) for cohort definitions.
+
+## STEP Tools selection after 9511de5
+
+15 unchanged samples from the STEP Tools [AP203](https://www.steptools.com/docs/stpfiles/ap203/index.html),
+[AP203e2](https://www.steptools.com/docs/stpfiles/ap203e2/index.html) and
+[AP214](https://www.steptools.com/docs/stpfiles/ap214/index.html) indexes.
+**Keep [the copyright notice](STEPTools-NOTICE.txt) with these files.**
+[STEP Tools terms](https://www.steptools.com/copyright.html) restrict use to informational,
+non-commercial purposes and allow revocation. The project MIT license does not
+relicense these models. Retain embedded author and organization records.
+The exact URLs are in the manifest. The full input list is pinned in
+[steptools.sha256](../audit/external/steptools.sha256). Three selected Boxy
+samples listed under AP203e2 declare AUTOMOTIVE_DESIGN and count toward AP214.

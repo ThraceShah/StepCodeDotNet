@@ -46,3 +46,28 @@ class InventoryTests(unittest.TestCase):
             row["features"],
         )
         self.assertEqual(1, row["header_features"]["comment"])
+
+
+class SelectionTests(unittest.TestCase):
+    def test_stop_when_only_known_features_remain(self):
+        from greedy import greedy
+
+        def row(digest, names, combos=(), features=None):
+            return dict(
+                ap="A",
+                sha256=digest,
+                bytes=10,
+                names=names,
+                combos=combos,
+                features=features or {},
+            )
+
+        initial = row("base", ["X"])
+        rows = [
+            row("a", ["X", "OTHER"]),
+            row("b", ["X", "Y"]),
+            row("c", ["X", "Y"], ["X+Y"]),
+            row("d", ["Y"], features={"S": 1}),
+        ]
+        result = greedy({"A": {"entities": ["X", "Y"]}}, [initial], rows, 10, 500)
+        self.assertEqual(["c", "d"], [r["sha256"] for r in result])

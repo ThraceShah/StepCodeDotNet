@@ -211,6 +211,10 @@ def scan(raw):
 
 
 def version(row, definitions):
+    # Theorem's CAx-IF files declare ISO 10303-403 and identify AP203 E2
+    # in FILE_NAME. Preserve that exact identifier in the report.
+    if row["schema"] == "CONFIGURATION_CONTROL_3D_DESIGN_ED2_MIM_LF":
+        return "AP203e2"
     for ap, spec in definitions.items():
         if row["schema"] == spec["schema"] or (
             ap == "AP214"
@@ -293,6 +297,7 @@ def audit(directory, definitions):
     groups = {"all": rows}
     if pinned:
         groups["baseline"] = [r for r in rows if r["cohort"] == "baseline"]
+        groups["9511de5"] = [r for r in rows if r["cohort"] != "expansion"]
         groups["exports"] = [r for r in rows if r["cohort"] != "pathology"]
     for group, subset in groups.items():
         report[group] = {}

@@ -38,11 +38,14 @@ def greedy(definitions, baseline, candidates, limit, byte_limit):
         def rank(item):
             row, features = item
             gain = sum(weights[k[1]] for k in features if not frequencies[k])
-            # After saturation prefer small examples exercising rare features.
+            # Prefer small witnesses for rare features on equal gain.
             rarity = sum(10000 // (1 + frequencies[k]) for k in features)
             return (-gain, -rarity / (row["bytes"] ** 0.5), row["bytes"], row["sha256"])
 
-        best = min(pool, key=rank)[0]
+        winner = min(pool, key=rank)
+        if rank(winner)[0] == 0:
+            break
+        best = winner[0]
         chosen.append(best)
         include(best)
         byte_limit -= best["bytes"]
