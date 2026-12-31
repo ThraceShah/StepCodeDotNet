@@ -87,6 +87,10 @@ internal sealed partial class Emitter(Schema s, TextWriter output)
 
         Line($"public readonly unsafe struct {v} : IConstructible<{v}> {{");
         Line("public readonly void* Raw; public StepEntityRef Entity => new(Raw);");
+        Line($"public static implicit operator StepEntityRef({v} visitor) => visitor.Entity;");
+        Line("public bool Is<T>() where T : unmanaged, IVisitor<T> => Entity.Is<T>();");
+        Line("public T As<T>() where T : unmanaged, IVisitor<T> => Entity.As<T>();");
+        Line("public bool TryAs<T>(out T value) where T : unmanaged, IVisitor<T> => Entity.TryAs(out value);");
         foreach (var f in fields)
         {
             var type = TypeOf(f.Attribute.Type);
@@ -125,8 +129,12 @@ internal sealed partial class Emitter(Schema s, TextWriter output)
         string v = Visitor(t), type = TypeOf(t);
         Codec(t);
         Line($"internal struct {t}_imp {{ public StepRawHeader Header; public {type} Value; }}");
-        Line($"public readonly unsafe struct {v} : IConstructible<{v}> {{ public readonly void* Raw; private readonly {type}* ptr;");
+        Line($"public readonly unsafe struct {v} : IConstructible<{v}> {{ public readonly void* Raw; public StepEntityRef Entity => new(Raw); private readonly {type}* ptr;");
         Line($"private {v}({t}_imp* p) {{ Raw=p; ptr=&p->Value; }} public {type} Value {{ get=>*ptr; set=>*ptr=value; }}");
+        Line($"public static implicit operator StepEntityRef({v} visitor) => visitor.Entity;");
+        Line("public bool Is<T>() where T : unmanaged, IVisitor<T> => Entity.Is<T>();");
+        Line("public T As<T>() where T : unmanaged, IVisitor<T> => Entity.As<T>();");
+        Line("public bool TryAs<T>(out T value) where T : unmanaged, IVisitor<T> => Entity.TryAs(out value);");
         Line($"public static bool Matches(StepEntityRef e)=>e.SchemaId==Model.Id && e.Kind=={k};");
         Line($"public static {v} Bind(StepEntityRef e)=>Matches(e)? new(({t}_imp*)e.Raw):throw new InvalidCastException();");
         Line($"public static {v} Make(StepArena a,int id=0) {{ var p=a.Alloc<{t}_imp>(); p->Header=StepRawHeader.Create(0,{k},Model.Id); return new(p); }} }}");
@@ -136,10 +144,11 @@ internal sealed partial class Emitter(Schema s, TextWriter output)
     {
         var v = Visitor(t);
         Line($"public readonly unsafe struct {v} : IVisitor<{v}> {{ public readonly void* Raw; public StepEntityRef Entity=>new(Raw);");
+        Line($"public static implicit operator StepEntityRef({v} visitor) => visitor.Entity;");
         Line($"public static bool Matches(StepEntityRef e)=>{string.Join(" || ", Members(t).Select(m => $"e.Is<{Visitor(m)}>()"))};");
         Line($"public {v}(StepEntityRef e) {{ if(!Matches(e)) throw new InvalidCastException(); Raw=e.Raw; }} public static {v} Bind(StepEntityRef e)=>new(e);");
-        foreach (var m in Members(t).Where(m => !s.Entities.ContainsKey(m)))
-            Line($"public {v}({Visitor(m)} tag):this(new StepEntityRef(tag.Raw)) {{ }}");
+        foreach (var m in s.Selects[t].Concat(Members(t)).Distinct())
+            Line($"public {v}({Visitor(m)} value):this(value.Entity) {{ }}");
         Line("public bool Is<T>() where T:unmanaged,IVisitor<T> => Entity.Is<T>();");
         Line("public T As<T>() where T:unmanaged,IVisitor<T> => Entity.As<T>();");
         Line("public bool TryAs<T>(out T v) where T:unmanaged,IVisitor<T> => Entity.TryAs(out v); }");

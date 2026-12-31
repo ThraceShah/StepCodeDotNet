@@ -91,6 +91,7 @@ public readonly unsafe struct ArenaString(byte* ptr, int length)
 
 public interface IVisitor<T> where T : unmanaged, IVisitor<T>
 {
+    StepEntityRef Entity { get; }
     static abstract bool Matches(StepEntityRef entity);
     static abstract T Bind(StepEntityRef entity);
 }
@@ -149,4 +150,85 @@ public struct Slot<T> where T : unmanaged
 {
     public T Value;
     public byte Marker;
+}
+
+public static unsafe class VisitorExtensions
+{
+    public static bool Is<TFrom, TTo>(this TFrom visitor)
+        where TFrom : unmanaged, IVisitor<TFrom>
+        where TTo : unmanaged, IVisitor<TTo> =>
+        visitor.Entity.Is<TTo>();
+
+    public static TTo As<TFrom, TTo>(this TFrom visitor)
+        where TFrom : unmanaged, IVisitor<TFrom>
+        where TTo : unmanaged, IVisitor<TTo> =>
+        visitor.Entity.As<TTo>();
+
+    public static bool TryAs<TFrom, TTo>(this TFrom visitor, out TTo value)
+        where TFrom : unmanaged, IVisitor<TFrom>
+        where TTo : unmanaged, IVisitor<TTo> =>
+        visitor.Entity.TryAs(out value);
+
+    public static VisitorSpanEnumerable<TVisitor> OfVisitor<TVisitor>(this ArenaSpan<StepEntityRef> span)
+        where TVisitor : unmanaged, IVisitor<TVisitor> => new(span.Span);
+
+    public static VisitorSpanEnumerable<TVisitor> OfVisitor<TVisitor>(this ReadOnlySpan<StepEntityRef> span)
+        where TVisitor : unmanaged, IVisitor<TVisitor> => new(span);
+
+    public static IEnumerable<TVisitor> OfVisitor<TVisitor>(this IEnumerable<StepEntityRef> entities)
+        where TVisitor : unmanaged, IVisitor<TVisitor>
+    {
+        foreach (var entity in entities)
+            if (entity.TryAs<TVisitor>(out var visitor))
+                yield return visitor;
+    }
+
+    public static IEnumerable<TTo> OfVisitor<TFrom, TTo>(this IEnumerable<TFrom> visitors)
+        where TFrom : unmanaged, IVisitor<TFrom>
+        where TTo : unmanaged, IVisitor<TTo>
+    {
+        foreach (var visitor in visitors)
+            if (visitor.Entity.TryAs<TTo>(out var target))
+                yield return target;
+    }
+}
+
+public readonly unsafe ref struct VisitorSpanEnumerable<TVisitor>(ReadOnlySpan<StepEntityRef> span)
+    where TVisitor : unmanaged, IVisitor<TVisitor>
+{
+    private readonly ReadOnlySpan<StepEntityRef> span = span;
+    public Enumerator GetEnumerator() => new(span);
+    public VisitorSpanEnumerable<TOther> OfVisitor<TOther>() where TOther : unmanaged, IVisitor<TOther> => new(span);
+    public int Count()
+    {
+        int n = 0;
+        foreach (var _ in this) n++;
+        return n;
+    }
+    public TVisitor[] ToArray()
+    {
+        var list = new List<TVisitor>();
+        foreach (var item in this) list.Add(item);
+        return [.. list];
+    }
+
+    public ref struct Enumerator(ReadOnlySpan<StepEntityRef> span)
+    {
+        private readonly ReadOnlySpan<StepEntityRef> span = span;
+        private int index = -1;
+        public TVisitor Current { get; private set; }
+
+        public bool MoveNext()
+        {
+            while (++index < span.Length)
+            {
+                if (span[index].TryAs<TVisitor>(out var visitor))
+                {
+                    Current = visitor;
+                    return true;
+                }
+            }
+            return false;
+        }
+    }
 }

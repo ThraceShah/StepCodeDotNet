@@ -124,6 +124,57 @@ public unsafe class GraphTests
     }
 
     [Fact]
+    public void VisitorToVisitorConversionsAndSpanEnumerators()
+    {
+        using var a = new StepArena();
+        var graph = Part21<Model>.Resolve(a, Fixture("NistCurve.step"));
+        var curveEntity = graph[0];
+        var knots = curveEntity.As<B_spline_curve_with_knotsVisitor>();
+
+        // Entity visitor <-> sibling Complex part visitor <-> ancestor visitor
+        Assert.True(knots.Is<Rational_b_spline_curveVisitor>());
+        Assert.True(knots.Is<CurveVisitor>());
+        Assert.False(knots.Is<Si_unitVisitor>());
+        Assert.False(knots.TryAs<Si_unitVisitor>(out _));
+        Assert.Throws<InvalidCastException>(() => knots.As<Si_unitVisitor>());
+
+        var rational = knots.As<Rational_b_spline_curveVisitor>();
+        var baseCurve = rational.As<CurveVisitor>();
+        Assert.True(baseCurve.TryAs<B_spline_curve_with_knotsVisitor>(out var roundBack));
+        Assert.True(roundBack.Raw == knots.Raw);
+
+        // Entity visitor <-> Select visitor <-> Tag visitor <-> Select visitor
+        var unit = a.Make<Named_unitVisitor>(10);
+        var dims = a.Make<Dimensional_exponentsVisitor>(11);
+        unit.dimensions = dims; // implicit StepEntityRef conversion
+        Assert.True(unit.Is<UnitVisitor>());
+        var unitSelect = unit.As<UnitVisitor>();
+        Assert.True(unitSelect.Is<Named_unitVisitor>());
+        Assert.True(unitSelect.Is<MixedVisitor>());
+        var mixedFromSelect = unitSelect.As<MixedVisitor>();
+        Assert.True(mixedFromSelect.As<Named_unitVisitor>().dimensions.LineId == 11);
+
+        var tag = a.Make<Length_measureVisitor>();
+        tag.Value = 42.5;
+        Assert.True(tag.Is<Measure_valueVisitor>());
+        Assert.True(tag.Is<MixedVisitor>());
+        var mv = new Measure_valueVisitor(tag);
+        Assert.True(mv.TryAs<Length_measureVisitor>(out var tagBack) && tagBack.Value == 42.5);
+        var mixedFromEntity = new MixedVisitor(unit);
+        Assert.True(mixedFromEntity.Is<UnitVisitor>());
+
+        // Zero-allocation ArenaSpan<StepEntityRef>.OfVisitor<T>() & IEnumerable.OfVisitor<T>()
+        int count = 0;
+        foreach (var pt in knots.control_points_list.OfVisitor<Cartesian_pointVisitor>())
+            count += pt.coordinates.Length > 0 ? 1 : 0;
+        Assert.Equal(3, count);
+        Assert.Equal(1, graph.OfVisitor<Rational_b_spline_curveVisitor>().Count());
+        Assert.Equal(1, graph.OfVisitor<Rational_b_spline_curveVisitor>().OfVisitor<CurveVisitor>().Count());
+        Assert.Single(((IEnumerable<StepEntityRef>)graph).OfVisitor<Rational_b_spline_curveVisitor>());
+        Assert.Single(((IEnumerable<StepEntityRef>)graph).OfVisitor<Rational_b_spline_curveVisitor>().OfVisitor<Rational_b_spline_curveVisitor, CurveVisitor>());
+    }
+
+    [Fact]
     public void SparseIdentifiersDoNotSizeTheDenseTable()
     {
         using var arena = new StepArena();
