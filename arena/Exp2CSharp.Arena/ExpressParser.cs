@@ -106,7 +106,7 @@ internal sealed class ExpressParser(string source)
     {
         Next();
         Require("schema");
-        string name = Identifier()[1..];
+        string name = Identifier();
         Require(";");
         while (!Take("end_schema"))
         {
