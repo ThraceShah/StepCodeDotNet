@@ -116,6 +116,7 @@ public static class Consumer
         Check(probe.samples[0].As_length_measure.Value == -100);
         Check(probe.samples[1].As_si_prefix == si_prefix.kilo);
         Check(probe.samples[2].As_STRING.Value == "hi;'π");
+        Check(probe.samples[3].Reference == null);
         Check(ReferenceEquals(probe.samples[3].As_curve_set.Items.Single(), sparse[2]));
         Check(ReferenceEquals(probe.samples[4].Reference, ((StepComplex)sparse[1]).GetPart<mixed>()));
         Check(ReferenceEquals(((INode)sparse[4]).next.next, sparse[4]));

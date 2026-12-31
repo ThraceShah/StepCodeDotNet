@@ -39,7 +39,7 @@ internal sealed class SchemaEmitter(Schema schema, TextWriter output)
         foreach (var (type, values) in schema.Enums)
             output.WriteLine($"public enum {type} {{ {string.Join(", ", values)} }}");
         foreach (var (type, element) in schema.Aggregates)
-            output.WriteLine($"public sealed class {type}({TypeName(element)}[] items){Interfaces(type)} {{ public {TypeName(element)}[] Items {{ get; }} = items; }}");
+            output.WriteLine($"public sealed class {type}({TypeName(element)}[] items) {{ public {TypeName(element)}[] Items {{ get; }} = items; }}");
         foreach (var (type, primitive) in schema.Scalars)
         {
             string storage = primitive switch
@@ -86,14 +86,20 @@ internal sealed class SchemaEmitter(Schema schema, TextWriter output)
         output.WriteLine($"    protected override Type Contract => typeof({Contract(name)});");
         var slots = Hierarchy(name).Distinct()
             .SelectMany(owner => schema.Entities[owner].Attributes.Select(attr => (owner, attr))).ToArray();
+        // Independent parents can declare identically named, unrelated slots.
+        var ambiguous = slots.GroupBy(s => s.attr.Name).Where(g => g.Count() > 1).Select(g => g.Key).ToHashSet();
+        string Access(int i) => ambiguous.Contains(slots[i].attr.Name)
+            ? $"(({Contract(slots[i].owner)})this).{slots[i].attr.Name}" : $"this.{slots[i].attr.Name}";
         for (int slot = 0; slot < slots.Length; slot++)
         {
             var (owner, attr) = slots[slot];
-            output.Write($"    public {PropertyType(attr)} {attr.Name}");
+            output.Write(ambiguous.Contains(attr.Name)
+                ? $"    {PropertyType(attr)} {Contract(owner)}.{attr.Name}"
+                : $"    public {PropertyType(attr)} {attr.Name}");
             if (owner == name) output.WriteLine($" {{ get; set {{ ClearMissing({slot}); field = value; }} }}");
             else
             {
-                var forward = $"Owner.GetPart<{owner}_imp>().{attr.Name}";
+                var forward = $"Owner.GetPart<{Contract(owner)}>().{attr.Name}";
                 output.WriteLine();
                 output.WriteLine("    {");
                 output.WriteLine($"        get => Owner is null ? field : {forward};");
@@ -110,7 +116,7 @@ internal sealed class SchemaEmitter(Schema schema, TextWriter output)
             output.WriteLine("        if (Owner is not null)");
             output.WriteLine("        {");
             foreach (var parent in entity.Parents)
-                output.WriteLine($"            if (!Owner.HasPart<{parent}_imp>()) throw r.Expected(\"{parent}\");");
+                output.WriteLine($"            if (!Owner.HasPart<{parent}_imp>()) throw r.Expected(\"parent record {Keyword(parent)} for {Keyword(name)}\");");
             output.WriteLine("        }");
         }
         if (inherited > 0) output.WriteLine("        if (Owner is null)\n        {");
@@ -120,7 +126,7 @@ internal sealed class SchemaEmitter(Schema schema, TextWriter output)
             string indent = i < inherited ? "            " : "        ";
             if (i != 0 && i != inherited) output.WriteLine($"{indent}r.Require(',');");
             output.WriteLine($"{indent}if (r.Missing(out char token{i})) MarkMissing({i}, {slots.Length}, token{i});");
-            output.WriteLine($"{indent}else this.{attr.Name} = {Read(attr.Type)};");
+            output.WriteLine($"{indent}else {Access(i)} = {Read(attr.Type)};");
             if (i + 1 == inherited)
             {
                 if (i + 1 < slots.Length) output.WriteLine("            r.Require(',');");
@@ -135,7 +141,7 @@ internal sealed class SchemaEmitter(Schema schema, TextWriter output)
         if (entity.Parents.Length > 0)
         {
             foreach (var parent in entity.Parents)
-                output.WriteLine($"        if (Owner != null && !Owner.HasPart<{parent}_imp>()) throw new FormatException(\"Missing {parent}\");");
+                output.WriteLine($"        if (Owner != null && !Owner.HasPart<{parent}_imp>()) throw new FormatException(\"Missing {Keyword(parent)}\");");
         }
         if (inherited > 0) output.WriteLine("        if (Owner is null)\n        {");
         for (int i = 0; i < slots.Length; i++)
@@ -143,7 +149,7 @@ internal sealed class SchemaEmitter(Schema schema, TextWriter output)
             var attr = slots[i].attr;
             string indent = i < inherited ? "            " : "        ";
             if (i != 0 && i != inherited) output.WriteLine($"{indent}w.Raw(\",\"u8);");
-            string field = $"this.{attr.Name}";
+            string field = Access(i);
             output.WriteLine($"{indent}if (!WriteMissing(ref w, {i}))");
             if (PropertyType(attr).EndsWith('?'))
             {
@@ -261,6 +267,7 @@ internal sealed class SchemaEmitter(Schema schema, TextWriter output)
                 return;
             }
             output.WriteLine($"        if (r.Peek() == '#') return new {type}Value({reference});");
+            output.WriteLine($"        if (!char.IsAsciiLetter(r.Peek())) throw r.Expected(\"typed {Keyword(type)} value\");");
             output.WriteLine("        var key = r.Name();\n        r.Require('(');");
             foreach (var member in members)
             {
@@ -270,7 +277,7 @@ internal sealed class SchemaEmitter(Schema schema, TextWriter output)
                 output.WriteLine("            r.Require(')');");
                 output.WriteLine($"            return new {type}Value(item);\n        }}");
             }
-            output.WriteLine($"        throw r.Expected(\"{type}\");");
+            output.WriteLine($"        throw r.Expected(\"member of {Keyword(type)}\");");
             return;
         }
 
@@ -279,7 +286,7 @@ internal sealed class SchemaEmitter(Schema schema, TextWriter output)
         if (schema.Enums.TryGetValue(type, out var values))
         {
             output.WriteLine("        var key = r.EnumName();\n        if (typed) r.Require(')');");
-            Dispatch(values, value => $"{type}.{value}", type);
+            Dispatch(values, value => $"{type}.{value}", Keyword(type));
             return;
         }
         string expression = schema.Aggregates.TryGetValue(type, out var elementType)

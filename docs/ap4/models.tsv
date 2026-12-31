@@ -1,0 +1,405 @@
+ap	group	file	bytes	entities	complex	stage	error	resolve	write	reread	rewrite
+AP203e1	exports	nist_ftc_07_asme1_rd.stp	402531	7792	11	resolve	Unknown entity: COLOUR_RGB	0	0	0	0
+AP203e1	exports	nist_ftc_10_asme1_rb.stp	323601	6433	10	resolve	Unknown entity: COLOUR_RGB	0	0	0	0
+AP203e1	exports	nist_ftc_11_asme1_rb.stp	7634	164	10	resolve	Unknown entity: COLOUR_RGB	0	0	0	0
+AP203e1	exports	freecad_as1-ac-214_small.stp	86790	1506	14	ok		16.8079	11.5854	1.6462	0.9577
+AP203e1	dodgy	zellyn_M129.stp	3311	22	4	resolve	#1 does not match IProduct_context.	0	0	0	0
+AP203e1	dodgy	zellyn_P013.stp	2490	37	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP203e1	dodgy	zellyn_Lh050.stp	1816	34	0	ok		0.5526	0.4183	0.0539	0.0311
+AP203e1	dodgy	zellyn_Ad118.stp	1485	38	0	ok		0.4413	0.3067	0.0475	0.0251
+AP203e1	dodgy	zellyn_M135.stp	3281	22	4	resolve	#20 does not match geometric_set_select.	0	0	0	0
+AP203e1	dodgy	zellyn_M127.stp	3035	24	4	resolve	Unknown entity: DOCUMENT_FILE	0	0	0	0
+AP203e1	dodgy	zellyn_M131.stp	3048	22	4	resolve	#21 does not match IProduct_definition_context.	0	0	0	0
+AP203e1	exports	steptools_ap203_tork.stp	2773982	30416	1173	resolve	Expected typed TRIMMING_SELECT value in instance #12834.	0	0	0	0
+AP203e1	exports	steptools_ap203_clip.stp	99367	1817	6	resolve	Unknown entity: APPCNT	0	0	0	0
+AP203e1	exports	steptools_ap203_ph4m3-st.stp	477152	5089	206	ok		10.3477	5.2189	10.706	3.6892
+AP203e1	exports	steptools_ap203_st203-bapl.stp	2936588	41141	5	resolve	Expected typed TRIMMING_SELECT value in instance #43979.	0	0	0	0
+AP203e1	exports	steptools_ap203_cubsomcy.stp	9336	199	5	ok		0.9875	0.6396	0.2428	0.1068
+AP203e1	exports	steptools_ap203_gear.stp	52600	947	6	resolve	Expected typed TRIMMING_SELECT value in instance #5.	0	0	0	0
+AP203e1	exports	steptools_ap203_moon_buggy_asm.stp	322217	4933	128	ok		7.9656	3.8786	11.1858	2.6384
+AP203e1	exports	brlcad_ap203_usage_semantics.stp	4851	76	6	ok		2.3995	2.2607	0.1338	0.0562
+AP203e1	exports	brlcad_ap203_complex_effectivity.stp	1165	16	1	ok		0.7418	0.6446	0.0324	0.0217
+AP203e1	exports	brlcad_ap203_bounded_surface_curves.stp	3338	51	7	ok		0.4149	1.1129	0.1619	0.0683
+AP203e1	exports	brlcad_ap203_bezier_offset_wireframe.stp	2171	29	5	ok		0.5285	0.3439	0.0986	0.0404
+AP203e1	exports	opencascade-dataset_bug24024_slow_import.stp	3625450	76212	10	resolve	Unknown entity: DRAUGHTING_PRE_DEFINED_COLOUR	0	0	0	0
+AP203e1	exports	brlcad_ap203_appendix_j_multiple_sdr.stp	2873	49	4	ok		1.0793	0.8454	0.0885	0.0355
+AP203e1	stress	oxideav-step_faceted.stp	2732	56	4	ok		0.2337	0.1566	0.0873	0.0358
+AP203e1	exports	brlcad_ap203_toroidal_band_profile_seam.stp	5601	78	4	ok		0.2578	0.3157	0.1257	0.0621
+AP203e1	exports	cadtokens_sample.stp	27950	628	46	ok		1.0821	0.4079	0.6794	0.2471
+AP203e1	exports	opencascade-dataset_trj8_k1-ac-203.stp	147906	2640	16	ok		2.8904	1.4013	2.4742	1.1772
+AP203e1	exports	opencascade-dataset_OCC22459-TEST2.stp	71285	944	5	ok		1.913	1.0983	1.1325	0.6278
+AP203e2	exports	nist_ctc_01_asme1_rd.stp	235171	5325	5	resolve	#84 does not match approved_item.	0	0	0	0
+AP203e2	exports	nist_ctc_02_asme1_rc.stp	1154600	20822	40	ok		65.017	28.8049	25.6844	8.3727
+AP203e2	exports	nist_ctc_03_asme1_rc.stp	252128	5560	6	resolve	#84 does not match approved_item.	0	0	0	0
+AP203e2	exports	nist_ctc_04_asme1_rd.stp	793048	14668	4	ok		20.9268	9.0921	39.0342	6.3309
+AP203e2	exports	nist_ctc_05_asme1_rd.stp	326817	6681	25	ok		8.2641	2.4609	7.9193	2.4604
+AP203e2	exports	nist_ftc_06_asme1_rd.stp	222799	4992	6	resolve	#84 does not match approved_item.	0	0	0	0
+AP203e2	exports	nist_ftc_08_asme1_rc.stp	450741	7990	5	ok		14.4982	4.2358	10.6591	4.5143
+AP203e2	exports	nist_ftc_09_asme1_rd.stp	263916	5848	14	ok		7.5699	2.3787	7.1378	2.3509
+AP203e2	exports	nist_ctc_01_asme1_ap203.stp	1190836	17160	7	resolve	#291 does not match approved_item.	0	0	0	0
+AP203e2	exports	nist_ctc_02_asme1_ap203.stp	3361535	46100	31	ok		67.0302	32.8112	72.1038	28.2592
+AP203e2	exports	nist_ctc_03_asme1_ap203.stp	2020297	25922	10	resolve	#300 does not match approved_item.	0	0	0	0
+AP203e2	exports	nist_ctc_04_asme1_ap203.stp	1388915	22759	5	ok		27.4941	23.1839	33.5392	21.5852
+AP203e2	exports	nist_ctc_05_asme1_ap203.stp	1069563	15520	14	resolve	#205 does not match approved_item.	0	0	0	0
+AP203e2	exports	nist-d2mi-models_827-9999-907.stp	12723	288	6	resolve	#90 does not match approved_item.	0	0	0	0
+AP203e2	exports	nist-d2mi-models_827-9999-905.stp	12723	288	6	resolve	#90 does not match approved_item.	0	0	0	0
+AP203e2	exports	nist-d2mi-models_827-9999-908.stp	100202	2432	6	resolve	#90 does not match approved_item.	0	0	0	0
+AP203e2	exports	nist-d2mi-models_827-9999-906.stp	100202	2432	6	resolve	#90 does not match approved_item.	0	0	0	0
+AP203e2	dodgy	zellyn_Lh052.stp	1713	34	0	ok		0.0635	0.0461	0.0363	0.0288
+AP203e2	exports	occt-import-js_io1-tu-203.stp	77285	1363	35	resolve	Unknown entity: PRODUCT_CATEGORY_RELATIONSHIP	0	0	0	0
+AP203e2	exports	occt-import-js_as1-tu-203.stp	139215	2362	114	resolve	Unknown entity: PRODUCT_CATEGORY_RELATIONSHIP	0	0	0	0
+AP203e2	exports	brlcad_ap203e2_csg.stp	2686	46	4	ok		2.6466	2.1709	0.0856	0.0584
+AP203e2	exports	brlcad_ap203e2_swept_solids.stp	4511	84	4	ok		1.1962	1.0335	0.1356	0.0854
+AP203e2	exports	occt-import-js_s1-tu-203.stp	46557	775	30	resolve	Unknown entity: PRODUCT_CATEGORY_RELATIONSHIP	0	0	0	0
+AP203e2	exports	brlcad_ap203e2_mapped_assembly.stp	3545	63	4	ok		1.13	0.8855	0.1084	0.085
+AP214	exports	adafruit_Laser_Diode.stp	40572	887	15	ok		39.7902	14.427	1.3397	0.4152
+AP214	exports	adafruit_2000mAh_Battery.stp	14821	336	7	ok		0.5868	0.172	0.4531	0.153
+AP214	exports	adafruit_2278_RGB_Matrix_4mm.stp	59886	1449	7	ok		1.9465	0.6141	1.9013	0.6063
+AP214	exports	adafruit_2719_OLED_2.4in.stp	37324	931	7	ok		1.3011	0.4029	9.789	0.4023
+AP214	exports	adafruit_5128_MacroPad_RP2040-bottom-plate.stp	24445	554	11	ok		1.7019	1.1579	0.8131	0.2637
+AP214	exports	adafruit_5413_Mag_Connector_5-pin_Straight_Pins_.stp	137514	3155	15	ok		4.0825	1.4904	15.034	1.4668
+AP214	exports	kicad_BatteryHolder_Keystone_103_1x20mm.stp	124688	2710	4	ok		5.5682	8.6436	4.8143	0.9753
+AP214	exports	kicad_PinHeader_1x02_P1.27mm_Vertical_SMD_Pin1Right.stp	81556	1949	4	ok		2.4571	0.7041	2.2033	0.6874
+AP214	exports	kicad_Crystal_HC52-6mm_Horizontal_1EP_style1.stp	36071	833	4	resolve	Unknown entity: MECHANICAL_CONTEXT	0	0	0	0
+AP214	exports	kicad_Potentiometer_Bourns_3266W_Vertical.stp	32399	825	4	ok		11.2859	0.3627	0.9825	0.3219
+AP214	exports	adafruit_2629_D-Ring_Tripod_Mount.stp	208316	2698	27	ok		6.2206	2.9882	3.7959	1.8958
+AP214	exports	adafruit_6118_USB-C_HDMI_Extension_Cable.stp	3550230	73285	67	ok		105.1688	34.3926	112.2729	29.6569
+AP214	exports	stepcode_io1-cm-214.stp	41720	917	25	ok		7.3286	4.5977	1.4171	0.5533
+AP214	exports	stepcode_dm1-id-214.stp	87564	1189	80	ok		4.7677	2.5649	2.4547	0.9089
+AP214	exports	stepcode_HEAD.stp	6743	105	11	ok		2.2035	1.7132	0.2725	0.0952
+AP214	exports	stepcode_as1-oc-214.stp	441968	6425	403	ok		13.9165	5.1954	25.1739	4.0967
+AP214	exports	stepcode_sg1-c5-214.stp	23827	460	4	ok		1.342	0.7542	0.6922	0.3015
+AP214	exports	stepcode_HEAD_FRONT.stp	15935	214	5	ok		0.649	0.3577	0.4343	0.2005
+AP214	exports	stepcode_FOOT.stp	6751	105	11	ok		0.2228	0.0831	0.1903	0.075
+AP214	exports	stepcode_MAINBODY.stp	6785	105	11	ok		0.2044	0.0789	0.1898	0.0735
+AP214	exports	stepcode_TAIL.stp	7586	118	12	ok		0.2203	0.0925	0.2141	0.0798
+AP214	exports	stepcode_s1-c5-214.stp	12400	198	18	ok		0.4216	0.1324	0.343	0.1274
+AP214	exports	stepcode_FOOT_FRONT_000.stp	26630	436	5	ok		0.7154	0.3339	0.727	0.3326
+AP214	exports	stepcode_FOOT_BACK_000.stp	26698	436	5	ok		0.7229	0.3426	0.7282	0.3382
+AP214	exports	stepcode_TAIL_TURBINE.stp	40447	704	5	ok		1.0635	0.5064	1.059	0.524
+AP214	exports	stepcode_TAIL_MIDDLE_PART.stp	38757	703	5	ok		1.0494	0.4844	1.0638	0.4784
+AP214	exports	stepcode_HEAD_BACK.stp	46859	595	5	ok		1.1307	0.5931	1.1115	0.6049
+AP214	exports	stepcode_MAINBODY_FRONT.stp	87512	1126	5	ok		3.3262	1.0858	1.9826	1.0678
+AP214	exports	stepcode_MAINBODY_BACK.stp	115322	1487	5	ok		2.5889	1.3603	2.5613	1.3695
+AP214	exports	freecad_as1-ac-214.stp	83424	1855	26	ok		3.6586	1.5577	2.4708	0.8583
+AP214	exports	freecad_geometry_out.stp	2007	20	5	ok		0.0779	0.0309	0.0575	0.023
+AP214	exports	occt_screw.stp	88552	1239	59	resolve	Unknown entity: MECHANICAL_CONTEXT	0	0	0	0
+AP214	exports	occt_linkrods.stp	1793282	18623	255	resolve	Unknown entity: MECHANICAL_CONTEXT	0	0	0	0
+AP214	exports	cadquery_red_cube_blue_cylinder.stp	18322	309	5	ok		0.5975	0.1739	0.4675	0.1533
+AP214	exports	adafruit_2831_Photo_Transistor_Light_Sensor.stp	28872	661	11	resolve	#639 does not match IRepresentation_item.	0	0	0	0
+AP214	exports	adafruit_5360_Mag_Connector_3-pin_Right_Angle_Pads_.stp	112664	2609	13	ok		4.1262	1.6582	3.4064	1.1796
+AP214	exports	adafruit_328_2500mAh_battery.stp	9128	196	7	ok		0.3292	0.1197	0.3238	0.1102
+AP214	exports	adafruit_3104_3105_Mini_Illuminated_Momentary_Pushbutton_v7.stp	10362	209	7	ok		0.3491	0.1324	0.3294	0.1213
+AP214	exports	adafruit_1781_2200mAh_Battery.stp	12177	258	7	ok		0.4082	0.1573	0.3973	0.1411
+AP214	exports	adafruit_1501_Trinket_5V.stp	43267	977	13	ok		1.4262	0.5282	1.4094	0.5209
+AP214	exports	adafruit_1680_5in_TFT_Display.stp	13882	338	7	ok		0.5529	0.1959	0.5091	0.1739
+AP214	exports	adafruit_1982_MPR121.stp	15017	344	7	ok		0.5292	0.1892	0.5126	0.1925
+AP214	exports	adafruit_67_9V_battery_holder.stp	37088	784	15	ok		1.2617	0.4527	1.1925	0.4349
+AP214	exports	adafruit_1570_100mAh_Lipo_Battery.stp	14835	336	7	ok		0.543	0.1894	0.5168	0.1849
+AP214	exports	adafruit_1578_500mAh_battery.stp	14850	336	7	ok		0.514	0.1794	0.51	0.1765
+AP214	exports	adafruit_353_6600mAh_Battery.stp	17395	404	7	ok		0.602	0.216	0.6029	0.2219
+AP214	exports	adafruit_1317_150mAh_Lipo_Battery.stp	15749	336	7	ok		0.5231	0.2053	0.5178	0.1883
+AP214	exports	adafruit_1608_perma-proto_quarter.stp	18037	414	7	ok		0.6179	0.2302	0.6112	0.2259
+AP214	exports	adafruit_610_DC_Jack.stp	89361	1695	9	ok		2.5231	0.9913	2.5245	0.9897
+AP214	exports	adafruit_5412_Mag_Connector_4-pin_.stp	90355	1830	16	ok		2.6369	1.0012	2.6481	1.0117
+AP214	exports	adafruit_805_slide_switch.stp	22814	584	7	ok		0.8191	0.2861	0.8119	0.2842
+AP214	exports	adafruit_5631_PB86_Breakout.stp	38167	952	9	ok		1.3614	0.4821	1.318	0.4679
+AP214	exports	adafruit_1739_Pizero_Large.stp	26845	616	7	ok		0.8632	0.3285	0.8451	0.3201
+AP214	exports	adafruit_3968_Speaker_40mm.stp	130345	2224	9	ok		3.3473	1.3722	3.2958	1.3474
+AP214	exports	adafruit_64_Halfsize_Breadboard.stp	23037	592	7	ok		0.8343	0.3049	0.8026	0.2862
+AP214	exports	adafruit_592_microUSB_B_Connector_Cable.stp	34643	797	7	ok		1.0988	0.4285	1.0882	0.4234
+AP214	exports	adafruit_413_Large_Solenoid.stp	89653	2077	15	ok		2.7097	0.9748	2.6791	0.9946
+AP214	exports	adafruit_878_7-segment_display_backpack.stp	26764	643	7	ok		0.896	0.3445	0.8761	0.3369
+AP214	exports	adafruit_471_Arcade_Button_30mm.stp	354257	8200	21	resolve	#8147 does not match IRepresentation_item.	0	0	0	0
+AP214	exports	adafruit_875_8xAA_Battery_Holder.stp	31258	744	7	ok		1.0557	0.3793	0.9986	0.3618
+AP214	exports	adafruit_5358_Mag_Connector_4-pin_Right_Angle_Pads_.stp	136815	3217	13	ok		4.092	1.4012	3.9909	1.4077
+AP214	exports	adafruit_3202_Spy_Camera.stp	124304	2711	11	ok		3.7196	1.3411	3.6446	1.3611
+AP214	exports	adafruit_258_1200mAh_lipo.stp	38402	925	7	ok		1.2498	0.4589	1.2246	0.452
+AP214	exports	adafruit_931_OLED_128x32_I2C.stp	30906	776	7	ok		1.0866	0.3892	1.0458	0.3881
+AP214	exports	adafruit_354_4400mah_battery.stp	34025	828	7	ok		1.1558	0.4214	1.11	0.4235
+AP214	exports	adafruit_3923_Mini_Oval_Speaker.stp	76364	1639	9	ok		2.3496	0.8738	2.3095	0.8555
+AP214	exports	adafruit_3898_400mAh_Battery.stp	30200	737	7	ok		1.0404	0.3807	1.0039	0.3665
+AP214	exports	adafruit_711_DC_Toy_Motor.stp	87264	2033	9	ok		2.6977	0.9545	2.6657	0.9573
+AP214	exports	adafruit_937_USB_Panel_Plug.stp	33548	844	7	ok		1.1447	0.422	1.1335	0.4065
+AP214	exports	adafruit_2829_Adafruit_Feather_Bluefruit_32u4.stp	34111	860	7	ok		1.1791	0.4391	1.1621	0.4338
+AP214	exports	adafruit_3722_Snow_Globe.stp	71145	980	7	ok		1.8602	0.8234	1.791	0.8084
+AP214	exports	adafruit_5413_Mag_Connector_5-pin_Straight_Pads_.stp	138481	3210	13	ok		4.187	2.2916	4.1148	2.278
+AP214	exports	adafruit_2230_Extruded_aluminum_box_94mm.stp	73474	1766	13	ok		2.3622	1.2807	2.3119	1.2459
+AP214	exports	adafruit_1752_MAX9744.stp	39642	992	7	ok		1.3722	0.7909	1.3372	0.7711
+AP214	exports	adafruit_3101_8mm_soft_button.stp	139235	2828	15	ok		3.9548	2.2647	3.9063	2.2196
+AP214	exports	adafruit_3577_PICO_Hat.stp	41612	1060	7	ok		1.8846	1.0366	1.4935	0.8289
+AP214	exports	adafruit_4056-USB-C-to-micro-B.stp	54721	1287	7	ok		1.771	1.0022	1.7152	0.9916
+AP214	exports	adafruit_5359_Mag_Connector_5-pin_Right_Angle_Pads_.stp	153987	3565	13	ok		5.6284	2.7204	6.7256	2.8552
+AP214	exports	adafruit_3436_Adafruit_Music_Maker_Amp_Feather_Wing.stp	172867	4233	10	ok		6.007	3.0224	5.4613	3.1696
+AP214	exports	adafruit_2218_HDMI_TPF401_Breakout.stp	44631	1143	7	ok		1.2226	0.9006	1.1051	0.8827
+AP214	exports	adafruit_2315_PiTFT_2.2.stp	111599	2613	15	ok		2.3983	2.0151	2.3019	1.991
+AP214	exports	adafruit_5128_MacroPad_RP2040-Keyplate.stp	83657	2124	11	ok		1.8473	1.4718	1.7412	1.4585
+AP214	exports	adafruit_858_Stepper_Motor_5VDC.stp	137557	3222	11	ok		2.6828	2.2959	2.6833	2.2637
+AP214	exports	adafruit_4431_STEMMA_Buttons.stp	348935	7549	13	resolve	#7494 does not match IRepresentation_item.	0	0	0	0
+AP214	exports	adafruit_3351_Enclosed_Speaker_3W_4Ohm.stp	174912	4114	15	ok		3.5144	2.9196	5.2071	2.8941
+AP214	exports	adafruit_3010_Feather_M0_Wifi.stp	36188	932	5	ok		0.8273	0.7413	0.8025	0.724
+AP214	exports	kicad_C_Axial_L5.1mm_D3.1mm_P12.50mm_Horizontal.stp	21354	481	4	ok		0.9934	0.6648	0.4448	0.3737
+AP214	exports	kicad_TerminalBlock_Phoenix_MPT-0_5-4-2.54_1x04_P2.54mm_Horizontal.stp	503209	10354	714	ok		10.4854	6.9257	9.6536	6.3172
+AP214	exports	kicad_TE_84952-5_1x05-1MP_P1.0mm_Horizontal.stp	224671	5282	4	ok		4.74	3.5264	4.4352	3.3509
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSI-M3_H8mm_9774080360.stp	8968	168	4	ok		0.2273	0.153	0.2041	0.1413
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSR-M3_H4.1mm_9775041360.stp	8976	168	4	ok		0.2034	0.1511	0.1967	0.1453
+AP214	exports	kicad_C_Axial_L17.0mm_D6.5mm_P20.00mm_Horizontal.stp	21370	481	4	ok		0.4681	0.3657	0.4477	0.3636
+AP214	exports	kicad_Mounting_Wuerth_WA-SMST-3.3mm_H6mm_9774060960.stp	8981	168	4	ok		0.1943	0.1424	0.1936	0.1364
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSI-M3_H1.5mm_9774015360.stp	8983	168	4	ok		0.1891	0.1422	0.197	0.139
+AP214	exports	kicad_C_Radial_D12.5mm_H20.0mm_P5.00mm.stp	66368	1244	12	ok		1.2584	1.0941	1.2201	1.0946
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSR-3.2mm_H3.1mm_9775031960.stp	8983	168	4	ok		0.2014	0.1485	0.1847	0.1365
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSR-M3_H9.6mm_ReverseMount_9775096360.stp	9041	168	4	ok		0.2564	0.169	0.1794	0.1383
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSR-3.2mm_H7.6mm_ReverseMount_9775076960.stp	9049	168	4	ok		0.195	0.1421	0.1713	0.1346
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSI-4.5mm_H1mm_9774010482.stp	9091	168	4	ok		0.1886	0.1493	0.1796	0.1401
+AP214	exports	kicad_Mounting_Wuerth_WA-SMST-2.7mm_H8mm_9774080951.stp	9104	168	4	ok		0.1948	0.1442	0.1822	0.1464
+AP214	exports	kicad_Mounting_Wuerth_WA-SMST-2.25mm_H6mm_9774060943.stp	9106	168	4	ok		0.1926	0.1443	0.1724	0.1376
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSE-ExternalM3_H7mm_9771070360.stp	13290	275	4	ok		0.2867	0.2306	0.27	0.224
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSI-M1.6_H3.5mm_ThreadDepth2mm_97730356332.stp	12489	244	4	ok		0.2564	0.2147	0.2434	0.2021
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSI-M1.6_H6mm_ThreadDepth2mm_97730606332.stp	12511	244	4	ok		0.2635	0.2071	0.2465	0.2007
+AP214	exports	kicad_RV_Disc_D7mm_W4.9mm_P5mm.stp	29031	491	4	ok		0.513	0.5092	0.5063	0.5039
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSSR-snap_rivet-3.3mm_H4mm_9776040960.stp	10848	213	4	ok		0.2335	0.1804	0.2226	0.1727
+AP214	exports	kicad_CP_Elec_4x5.7.stp	81509	1663	12	ok		1.5468	1.3461	1.5114	1.3698
+AP214	exports	kicad_CP_Elec_6.3x5.2.stp	81965	1675	12	ok		1.6183	1.3782	1.5272	1.3456
+AP214	exports	kicad_CP_Elec_10x12.6.stp	82106	1673	12	ok		1.5749	1.3727	1.5321	1.3543
+AP214	exports	kicad_CP_Elec_8x6.7.stp	82475	1673	12	ok		1.5741	1.3503	1.5022	2.0866
+AP214	exports	kicad_RV_Disc_D12mm_W6.7mm_P7.5mm.stp	31350	513	4	ok		0.5514	0.5522	0.5075	0.5444
+AP214	exports	kicad_Transformer_CHK_EI42-5VA_Neutral.stp	89663	1929	14	ok		1.7288	1.3467	1.6908	1.2887
+AP214	exports	kicad_Crystal_AT310_D3.0mm_L10.0mm_Horizontal.stp	28782	568	4	ok		0.5878	0.4751	0.5152	0.4653
+AP214	exports	kicad_R_Box_L26.0mm_W5.0mm_P20.00mm.stp	15820	333	4	resolve	Unknown entity: MECHANICAL_CONTEXT	0	0	0	0
+AP214	exports	kicad_Transformer_37x44.stp	100795	2119	14	ok		1.9168	1.5516	1.8755	1.5604
+AP214	exports	kicad_Buzzer_TDK_PS1240P02BT.stp	20130	407	4	ok		0.4056	0.3219	0.3814	0.3126
+AP214	exports	kicad_C_Trimmer_Murata_TZB4-A.stp	108575	2181	16	ok		2.0263	1.6811	1.9464	1.6605
+AP214	exports	kicad_R_Axial_Power_L60.0mm_W14.0mm_P10.16mm_Vertical.stp	21391	463	4	resolve	Unknown entity: MECHANICAL_CONTEXT	0	0	0	0
+AP214	exports	kicad_R_Axial_Power_L25.0mm_W6.4mm_P30.48mm.stp	21452	463	4	resolve	Unknown entity: MECHANICAL_CONTEXT	0	0	0	0
+AP214	exports	kicad_RV_Disc_D9mm_W4.4mm_P5mm.stp	26708	458	4	ok		0.4623	0.4451	0.4422	0.4243
+AP214	exports	kicad_TerminalBlock_Phoenix_MKDS-1_5-5-5.08_1x05_P5.08mm_Horizontal.stp	716487	14550	1009	ok		13.4393	8.3946	13.4822	8.4693
+AP214	exports	kicad_RV_Disc_D15.5mm_W5.2mm_P7.5mm.stp	27479	467	4	ok		0.483	0.4777	0.3658	0.4432
+AP214	exports	kicad_CP_Axial_L42.5mm_D20.0mm_P49.00mm_Horizontal.stp	185731	3197	8	resolve	Unknown entity: MECHANICAL_CONTEXT	0	0	0	0
+AP214	exports	kicad_R_Axial_DIN0309_L9.0mm_D3.2mm_P15.24mm_Horizontal.stp	24476	529	4	resolve	Unknown entity: MECHANICAL_CONTEXT	0	0	0	0
+AP214	exports	mfcad_0-8-8-8-13-23.stp	33712	740	58	ok		0.6061	0.5428	0.5626	0.5281
+AP214	exports	mfcad_0-0-0-0-0-23.stp	34441	740	58	ok		0.5839	0.554	0.5626	0.5485
+AP214	exports	mfcad_0-1-8-19.stp	37603	822	64	ok		0.6487	0.6024	0.62	0.5896
+AP214	exports	mfcad_0-6-6-8-8-23.stp	40468	896	70	ok		0.7096	0.6443	0.6876	0.6308
+AP214	exports	mfcad_8-9-13-19.stp	41359	906	70	ok		0.7115	0.6638	0.7211	0.6705
+AP214	exports	mfcad_6-6-13-13-19.stp	43579	974	76	ok		0.8118	0.6989	0.723	0.6797
+AP214	exports	mfcad_2-8-8-8-8-23.stp	44096	978	76	ok		0.7522	0.6983	0.7374	0.6868
+AP214	exports	mfcad_0-0-7-14-19.stp	44155	974	76	ok		0.7557	0.7056	0.7318	0.6889
+AP214	exports	mfcad_4-6-6-12-13-23.stp	46393	1052	82	ok		0.8096	0.7246	0.7791	0.7055
+AP214	exports	mfcad_8-10-14-19.stp	47023	1062	82	ok		0.816	0.7287	0.7903	0.7224
+AP214	exports	mfcad_0-0-5-14-19.stp	47304	1052	82	ok		0.8074	0.7471	0.7877	0.7407
+AP214	exports	mfcad_8-8-13-14-19.stp	47525	1052	82	ok		0.8093	0.7473	0.7931	0.733
+AP214	exports	mfcad_0-5-6-6-13-23.stp	47691	1052	82	ok		0.8279	0.7415	0.7818	0.7471
+AP214	exports	mfcad_0-0-0-8-10-23.stp	48805	1062	82	ok		0.8372	0.8022	0.8068	0.7707
+AP214	exports	mfcad_6-6-8-12-14-23.stp	51105	1130	88	ok		0.8735	0.7939	0.822	0.7847
+AP214	exports	mfcad_7-7-7-10-14-23.stp	52009	1140	88	ok		0.877	0.7984	0.8572	0.7874
+AP214	dodgy	zellyn_Ad026.stp	745	6	2	resolve	Expected '(' in instance #6.	0	0	0	0
+AP214	dodgy	zellyn_U020.stp	2408	19	7	resolve	Expected parent record DERIVED_UNIT for AREA_UNIT in instance #31.	0	0	0	0
+AP214	dodgy	zellyn_U042.stp	2522	19	7	ok		0.2212	0.4193	0.0386	0.0268
+AP214	dodgy	zellyn_Gn110.stp	3697	65	5	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_N048.stp	2599	47	5	resolve	#32 does not match geometric_set_select.	0	0	0	0
+AP214	dodgy	zellyn_Gn021.stp	5054	97	6	resolve	Expected parent record BOUNDED_SURFACE for B_SPLINE_SURFACE in instance #10.	0	0	0	0
+AP214	dodgy	zellyn_Gn164.stp	2747	43	6	resolve	Expected parent record BOUNDED_SURFACE for B_SPLINE_SURFACE in instance #7.	0	0	0	0
+AP214	dodgy	zellyn_U026.stp	2409	23	8	resolve	Unknown entity: FORCE_UNIT	0	0	0	0
+AP214	dodgy	zellyn_Gn176.stp	3425	59	5	resolve	Expected parent record BOUNDED_SURFACE for B_SPLINE_SURFACE in instance #11.	0	0	0	0
+AP214	dodgy	zellyn_Ad059.stp	958	8	1	resolve	Expected parent record B_SPLINE_CURVE for B_SPLINE_CURVE_WITH_KNOTS in instance #7.	0	0	0	0
+AP214	dodgy	zellyn_A119.stp	2868	54	1	ok		0.3311	0.5865	0.0573	0.0513
+AP214	dodgy	zellyn_Gn023.stp	3589	53	6	resolve	Expected integer in instance #16.	0	0	0	0
+AP214	dodgy	zellyn_Gn117.stp	4242	87	6	resolve	Expected parent record BOUNDED_SURFACE for B_SPLINE_SURFACE in instance #7.	0	0	0	0
+AP214	dodgy	zellyn_Gn132.stp	4319	89	6	resolve	Expected parent record BOUNDED_SURFACE for B_SPLINE_SURFACE in instance #9.	0	0	0	0
+AP214	dodgy	zellyn_Gn099.stp	4762	104	6	resolve	Expected parent record BOUNDED_CURVE for B_SPLINE_CURVE in instance #10.	0	0	0	0
+AP214	dodgy	zellyn_Pmi010.stp	1872	25	4	resolve	Unknown entity: DATUM_REFERENCE_ELEMENT	0	0	0	0
+AP214	dodgy	zellyn_Pmi019.stp	2170	31	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_Le039.stp	1152	4	0	resolve	Expected ',' in instance #8998.	0	0	0	0
+AP214	dodgy	zellyn_Lh030.stp	1140	10	1	resolve	#8 does not match IShape_aspect.	0	0	0	0
+AP214	dodgy	zellyn_Pmi037.stp	1776	21	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_Tsh257.stp	2612	29	4	resolve	#12 does not match IBounded_surface.	0	0	0	0
+AP214	dodgy	zellyn_Pmi058.stp	2802	37	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_Pmi094.stp	2731	58	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_Pmi012.stp	1796	23	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_Pmi036.stp	1792	20	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_Gs042.stp	4444	99	5	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_Ad046.stp	1931	42	0	resolve	Expected ')' in instance #42.	0	0	0	0
+AP214	dodgy	zellyn_A031.stp	2901	62	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_Gp124.stp	4339	85	5	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_M055.stp	2459	28	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_A081.stp	3172	68	4	resolve	Unknown entity: SURFACE_STYLE_SPECULAR_COLOUR	0	0	0	0
+AP214	dodgy	zellyn_A079.stp	4013	98	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_Tsh256.stp	3893	82	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_Ad004.stp	817	10	1	resolve	#5 does not match IGroup.	0	0	0	0
+AP214	dodgy	zellyn_Pmi003.stp	1997	26	4	resolve	Unknown entity: DATUM_REFERENCE_ELEMENT	0	0	0	0
+AP214	dodgy	zellyn_Pmi028.stp	1990	27	4	resolve	Unknown entity: DATUM_REFERENCE_ELEMENT	0	0	0	0
+AP214	dodgy	zellyn_Ad052.stp	911	8	0	resolve	Expected typed SOURCE_ITEM value in instance #3.	0	0	0	0
+AP214	dodgy	zellyn_Pmi090.stp	2729	57	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_Pmi045.stp	2037	25	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_Pmi044.stp	2877	59	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_Pmi127.stp	2926	59	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_Gs177.stp	1744	27	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_Pmi068.stp	3061	40	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_Gs048.stp	4588	101	5	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_Pmi014.stp	2318	30	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_Pmi042.stp	2123	27	4	resolve	Unknown entity: DATUM_REFERENCE_ELEMENT	0	0	0	0
+AP214	dodgy	zellyn_Pmi002.stp	1903	23	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_Twi100.stp	2383	38	4	resolve	Expected '.' in instance #14.	0	0	0	0
+AP214	dodgy	zellyn_Tsh035.stp	1896	34	4	resolve	Expected ',' in instance #16.	0	0	0	0
+AP214	dodgy	zellyn_Gn051.stp	4422	94	5	resolve	Unknown entity: PARAMETER_VALUE	0	0	0	0
+AP214	dodgy	zellyn_Tfa263.stp	1953	28	4	resolve	#11 does not match IFace_bound.	0	0	0	0
+AP214	dodgy	zellyn_Gp112.stp	2404	37	4	resolve	Expected '.' in instance #9011.	0	0	0	0
+AP214	dodgy	zellyn_Pmi065.stp	2660	33	4	resolve	Unknown entity: COMPONENT_PATH_SHAPE_ASPECT	0	0	0	0
+AP214	dodgy	zellyn_A104.stp	3174	67	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_A030.stp	2775	59	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_Pmi017.stp	3020	49	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_Tfa168.stp	2549	40	4	resolve	Expected ''' in instance #12.	0	0	0	0
+AP214	dodgy	zellyn_Gp127.stp	3010	41	8	resolve	#14 does not match IAxis2_placement_3d.	0	0	0	0
+AP214	dodgy	zellyn_A085.stp	2700	58	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_Gs136.stp	2822	30	4	resolve	#30 does not match IVector.	0	0	0	0
+AP214	dodgy	zellyn_Gn071.stp	4020	87	5	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_Gn038.stp	4275	88	5	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_A100.stp	3743	90	4	resolve	Unknown entity: KINEMATIC_TOPOLOGY_STRUCTURE	0	0	0	0
+AP214	dodgy	zellyn_Twi280.stp	4909	94	4	resolve	Unknown entity: SUBPATH	0	0	0	0
+AP214	dodgy	zellyn_Pmi006.stp	2169	32	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_Pmi009.stp	2079	26	5	resolve	Unknown entity: VALUE_FORMAT_TYPE_QUALIFIER	0	0	0	0
+AP214	dodgy	zellyn_N028.stp	1390	21	3	resolve	#8 does not match geometric_set_select.	0	0	0	0
+AP214	dodgy	zellyn_Pmi063.stp	2125	22	4	resolve	Unknown entity: DATUM_SYSTEM	0	0	0	0
+AP214	dodgy	zellyn_U021.stp	2452	19	8	resolve	Unknown entity: FORCE_UNIT	0	0	0	0
+AP214	dodgy	zellyn_Gp019.stp	1739	26	0	resolve	#20 does not match IBounded_surface.	0	0	0	0
+AP214	dodgy	zellyn_Pmi067.stp	2325	27	6	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_A065.stp	2524	54	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_Le035.stp	1280	5	0	resolve	Expected ',' in instance #8997.	0	0	0	0
+AP214	dodgy	zellyn_Pmi061.stp	2664	56	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_N019.stp	1882	29	4	resolve	#14 does not match geometric_set_select.	0	0	0	0
+AP214	dodgy	zellyn_Gn065.stp	2056	28	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_Pmi004.stp	1948	26	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_M197.stp	3002	28	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_Pmi123.stp	2946	59	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_Gn002.stp	3103	37	6	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP214	dodgy	zellyn_Tb012.stp	2218	34	5	resolve	#19 does not match geometric_set_select.	0	0	0	0
+AP214	dodgy	zellyn_Pmi043.stp	2200	28	4	resolve	Unknown entity: DATUM_REFERENCE_ELEMENT	0	0	0	0
+AP214	dodgy	zellyn_Gs053.stp	4580	98	5	resolve	Expected ''' in instance #17.	0	0	0	0
+AP214	dodgy	zellyn_Ad094.stp	839	5	0	ok		0.0225	0.1597	0.0095	0.0094
+AP214	dodgy	zellyn_Gp104.stp	4017	59	9	resolve	Expected integer in instance #24.	0	0	0	0
+AP214	exports	steptools_ap214_d2-db-214.stp	77447	1149	79	resolve	Expected typed SOURCE_ITEM value in instance #9.	0	0	0	0
+AP214	exports	steptools_ap203e2_boxy_with_limitsandfits.stp	90566	2055	19	ok		2.6534	2.575	1.3997	1.3284
+AP214	exports	steptools_ap214_as1-ug-214.stp	73325	1588	60	ok		1.4055	1.2887	1.1589	2.118
+AP214	exports	steptools_ap214_io1-ac-214.stp	51372	1046	14	ok		1.7189	1.7352	0.8245	0.9441
+AP214	exports	steptools_ap203e2_boxy_with_linearsize.stp	89028	2042	13	ok		1.6599	1.6319	1.3657	1.3204
+AP214	exports	steptools_ap203e2_boxy_with_cylindricity.stp	87040	2026	7	ok		1.6236	1.5261	1.3568	1.3229
+AP214	exports	opencascade-dataset_trj5_d3-tc-214.stp	53718	897	84	resolve	Expected typed TRIMMING_SELECT value in instance #410.	0	0	0	0
+AP214	exports	opencascade-dataset_trj1_t4m-ac.stp	84258	914	84	ok		1.6102	2.5957	1.0567	1.354
+AP214	exports	opencascade-dataset_trj4_s1-ai-214.stp	145797	3137	47	ok		4.907	4.2687	2.069	2.1314
+AP214	exports	opencascade-dataset_trj3_t2-db-214.stp	72842	1356	20	ok		4.3781	4.3283	1.091	1.1535
+AP214	exports	brlcad_ap214_csg.stp	2852	53	4	ok		1.714	1.3681	0.0709	0.0569
+AP214	exports	opencascade-dataset_trj12_gd1-id-214.stp	19921	330	16	ok		1.6522	1.3803	0.352	0.3025
+AP214	exports	opencascade-dataset_trj8_c2-ac-214.stp	10931	163	21	ok		0.4522	0.3516	0.231	0.1798
+AP214	exports	opencascade-dataset_tr9_3dt-ct.stp	10989	202	7	resolve	Unknown entity: DESIGN_CONTEXT	0	0	0	0
+AP214	exports	conway_pcurve-basis-surfaces.stp	5748	72	2	ok		0.0808	0.0691	0.066	0.0567
+AP214	exports	kicad-source-mirror_10164227-1001a1rlf.stp	2666083	57815	9	ok		41.9524	38.61	58.0556	36.6902
+AP214	exports	cadmpeg_sketch_conics.stp	4269	82	4	ok		0.9053	0.934	0.1032	0.0808
+AP214	exports	opencascade-dataset_pr1sy.stp	16932	303	10	resolve	Unknown entity: PRODUCT_TYPE	0	0	0	0
+AP214	exports	opencascade-dataset_bug24983_111FACE.stp	12940	227	5	resolve	Unknown entity: CC_DESIGN_APPROVAL	0	0	0	0
+AP214	exports	brlcad_ap214_wireframe.stp	2370	36	4	ok		0.5279	0.4994	0.0879	0.0521
+AP214	exports	brlcad_ap214_repair_policy.stp	4445	81	9	ok		0.4152	0.2589	0.1168	0.0722
+AP214	exports	brlcad_ap214_revolved_area.stp	4231	83	4	ok		0.3289	0.2677	0.1009	0.0745
+AP214	stress	brlcad_ap214_solid_replica_cycle.stp	1561	20	4	ok		0.211	0.1538	0.0376	0.0324
+AP214	exports	occt-import-js_Cube_10x10.stp	9138	202	7	ok		0.5887	0.5652	0.1977	0.1626
+AP214	exports	brlcad_ap214_direct_manifold.stp	6414	135	5	ok		0.436	0.2972	0.1641	0.1213
+AP214	exports	brlcad_ap214_faceted_brep.stp	4236	98	4	ok		0.3367	0.3208	0.1183	0.0855
+AP214	exports	brlcad_ap214_swept_disk.stp	2202	35	4	ok		0.3434	0.2896	0.064	0.0456
+AP214	exports	conway_ap214-brep-with-voids-polygonal.stp	3857	75	4	ok		0.2519	0.3042	0.0992	0.073
+AP214	exports	opencascade-dataset_trj6_c1-ct-214.stp	12978	263	4	ok		0.4625	0.3963	0.2372	0.2293
+AP214	exports	brlcad_ap214_extruded_face.stp	2335	45	4	ok		0.2878	0.2412	0.0616	0.0541
+AP214	exports	brlcad_ap214_revolved_face.stp	2688	55	4	ok		0.2797	0.2444	0.0676	0.0527
+AP214	exports	brlcad_ap214_surface_shells.stp	4545	102	4	ok		0.2777	0.2334	0.1105	0.0899
+AP214	exports	opencascade-dataset_trj12_is1-oc-214.stp	12097	259	13	ok		0.6481	0.5505	0.2455	0.2048
+AP214	exports	conway_ap214-two-root-parts-featured-shape.stp	4007	83	4	ok		0.3425	0.2675	0.0914	0.0764
+AP214	exports	opencascade-dataset_trj5_d3-pe-214.stp	75025	1278	108	ok		2.5871	2.1678	1.3459	1.0109
+AP214	exports	opencascade-dataset_trj4_d2-pe-214.stp	69083	1247	104	ok		1.2775	0.9602	1.2643	0.9442
+AP214	exports	opencascade-dataset_tr9_asd-db.stp	25949	367	28	resolve	Unknown entity: MECHANICAL_CONTEXT	0	0	0	0
+AP242	exports	nist_ctc_01_asme1_ap242-e1.stp	396445	4350	67	ok		125.9653	27.9141	21.4788	3.9525
+AP242	exports	nist_ctc_02_asme1_ap242-e2.stp	1981342	22304	105	ok		71.3505	30.2156	63.6852	16.5564
+AP242	exports	nist_ctc_03_asme1_ap242-e2.stp	673846	5920	71	ok		16.5847	6.5926	15.2118	5.9103
+AP242	exports	nist_ctc_04_asme1_ap242-e1.stp	1287291	20456	28	ok		52.0153	13.667	38.9781	10.9647
+AP242	exports	nist_ctc_05_asme1_ap242-e1.stp	878030	13394	21	ok		30.7788	10.5703	25.1736	6.6754
+AP242	exports	nist_ftc_06_asme1_ap242-e2.stp	1971192	10034	165	ok		41.9068	18.3554	44.6566	16.2615
+AP242	exports	nist_ftc_07_asme1_ap242-e2.stp	1478375	17010	72	ok		42.4378	14.6815	38.2537	14.2147
+AP242	exports	nist_ftc_08_asme1_ap242-e1-tg.stp	2120356	12630	9	ok		44.0724	23.7934	49.3093	23.0728
+AP242	exports	nist_ftc_08_asme1_ap242-e2.stp	4722264	10072	142	ok		87.2189	53.7995	70.5472	51.1514
+AP242	exports	nist_ftc_09_asme1_ap242-e1.stp	6109836	11662	54	ok		80.3307	55.6598	65.3037	59.183
+AP242	exports	nist_ftc_10_asme1_ap242-e2.stp	1879881	21230	90	ok		49.0263	36.7517	42.6637	33.6293
+AP242	exports	nist_ftc_11_asme1_ap242-e2.stp	1946454	2032	43	ok		30.8197	34.9675	12.2165	32.1
+AP242	exports	nist_stc_06_asme1_ap242-e3.stp	1006401	11780	57	ok		26.4563	18.7477	36.1422	17.1599
+AP242	exports	nist_stc_07_asme1_ap242-e3.stp	1945387	17470	546	ok		47.2003	36.5168	52.9019	35.0846
+AP242	exports	nist_stc_08_asme1_ap242-e3.stp	2251152	11548	88	ok		28.3676	36.9155	39.8632	36.9541
+AP242	exports	nist_stc_09_asme1_ap242-e3.stp	5287678	10393	54	ok		84.4791	110.756	89.5039	90.1439
+AP242	exports	nist_stc_10_asme1_ap242-e2.stp	4875056	12073	298	ok		50.4856	41.2394	35.3584	40.2712
+AP242	exports	adafruit_6536_Metro_ESP32-P4_rev_A1.stp	16893377	325046	260	ok		432.2737	45.2803	423.6802	40.2806
+AP242	exports	stepcode_test_ap242_styled_item.stp	1691	18	4	ok		0.0914	0.0979	0.0431	0.0048
+AP242	exports	adafruit_5981_TRRS_Trinkey_Case.stp	3591253	69164	157	ok		91.3807	8.7908	90.1021	8.1973
+AP242	exports	adafruit_5628_Mini_Joycon_Thumbstick.stp	129279	3201	8	ok		4.0429	0.3534	3.866	0.3168
+AP242	exports	adafruit_4978_NeoKey_Breakout.stp	584842	13082	27	ok		29.4915	1.38	15.2551	1.3873
+AP242	exports	adafruit_6066_Pixel_Shifter.stp	1181995	24457	45	ok		29.723	2.8022	29.4083	2.7137
+AP242	exports	adafruit_5708_CAN_Pal.stp	1040289	18972	44	ok		22.5167	2.7499	22.5953	2.5869
+AP242	exports	adafruit_6092_BQ25185_3V_Buck.stp	1976135	41841	66	ok		50.5671	4.4639	63.1	4.3215
+AP242	exports	adafruit_6121_TMC2209_Driver.stp	1976343	41770	64	ok		49.5819	4.3666	62.4978	4.4002
+AP242	exports	adafruit_6280_TPS65131_Boost_Converter.stp	1436403	28443	79	ok		34.9015	3.3206	34.7659	3.9765
+AP242	dodgy	zellyn_Tsh250.stp	4796	97	5	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP242	dodgy	zellyn_P011.stp	2921	40	4	resolve	Unknown entity: MECHANISM	0	0	0	0
+AP242	dodgy	zellyn_Pmi163.stp	2183	24	5	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP242	dodgy	zellyn_P012.stp	2573	31	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP242	dodgy	zellyn_M003.stp	2652	22	4	resolve	Expected number in instance #2.	0	0	0	0
+AP242	dodgy	zellyn_Pmi090.input.stp	1680	16	4	ok		0.4797	0.4073	0.048	0.0093
+AP242	dodgy	zellyn_N032.stp	1928	25	4	resolve	Unknown entity: RUNOUT_TOLERANCE_WITH_VALUES	0	0	0	0
+AP242	dodgy	zellyn_M058.stp	2626	23	4	resolve	#2 does not match geometric_set_select.	0	0	0	0
+AP242	dodgy	zellyn_M012.stp	2045	19	4	resolve	Expected number in instance #7.	0	0	0	0
+AP242	dodgy	zellyn_Pmi082.stp	2792	38	4	resolve	Unknown entity: CLIPPING_PLANE	0	0	0	0
+AP242	dodgy	zellyn_Pmi139.stp	2061	26	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP242	dodgy	zellyn_A008.stp	2884	61	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP242	dodgy	zellyn_Pmi072.stp	2365	26	5	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP242	dodgy	zellyn_Pmi069.stp	1982	20	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP242	dodgy	zellyn_M054.stp	3134	46	4	resolve	Expected ''' in instance #8.	0	0	0	0
+AP242	dodgy	zellyn_M048.stp	2698	25	4	resolve	Expected '(' in instance #1.	0	0	0	0
+AP242	dodgy	zellyn_Pmi076.stp	2123	20	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP242	dodgy	zellyn_Pmi078.stp	1937	18	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP242	dodgy	zellyn_P009.stp	11474	152	4	resolve	#113 does not match IVector.	0	0	0	0
+AP242	dodgy	zellyn_Pmi084.stp	2602	33	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP242	dodgy	zellyn_M025.stp	6992	125	4	resolve	Expected integer in instance #610.	0	0	0	0
+AP242	dodgy	zellyn_P022.stp	2971	36	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP242	dodgy	zellyn_M045.stp	6770	151	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP242	dodgy	zellyn_Pmi143.stp	9126	238	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP242	dodgy	zellyn_Pmi162.stp	2589	30	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP242	dodgy	zellyn_Pmi049.stp	2415	30	4	resolve	Expected '#' in instance #35.	0	0	0	0
+AP242	dodgy	zellyn_Pmi156.stp	2090	25	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP242	dodgy	zellyn_M060.stp	2559	26	4	resolve	Expected ''' in instance #2.	0	0	0	0
+AP242	dodgy	zellyn_Pmi005.stp	1986	25	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP242	dodgy	zellyn_A032.stp	3131	63	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP242	dodgy	zellyn_P014.stp	2972	38	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP242	dodgy	zellyn_Pmi158.stp	2049	23	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP242	dodgy	zellyn_A038.stp	3226	65	6	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP242	dodgy	zellyn_N033.stp	2061	23	7	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP242	dodgy	zellyn_N044.stp	3899	90	4	resolve	#36 does not match geometric_set_select.	0	0	0	0
+AP242	dodgy	zellyn_Pmi056.stp	2328	27	4	resolve	Expected '#' in instance #9054.	0	0	0	0
+AP242	exports	opencascade-dataset_bug32049_test.stp	239429	4335	44	resolve	Expected parent record DERIVED_UNIT for ENERGY_UNIT in instance #429.	0	0	0	0
+AP242	exports	brlcad_ap242_pmi_retained_families.stp	15169	226	5	resolve	Expected typed PRESENTATION_STYLE_SELECT value in instance #38.	0	0	0	0
+AP242	stress	stepq_placements.stp	4018	67	11	resolve	#68 does not match IShape_representation_relationship.	0	0	0	0
+AP242	exports	pmix_part_identity.stp	2772	37	3	ok		2.4933	2.126	0.091	0.0211
+AP242	exports	draftwright_plain_shaft_thread.stp	13045	170	16	ok		1.5485	1.6248	0.3619	0.0592
+AP242	stress	stepq_context.stp	2952	37	14	resolve	Expected typed MEASURE_VALUE value in instance #20.	0	0	0	0
+AP242	stress	stepq_geometry.stp	3053	64	7	resolve	Expected parent record GEOMETRIC_REPRESENTATION_ITEM for SURFACE in instance #307.	0	0	0	0
+AP242	exports	brlcad_ap242_swept_solids.stp	5154	105	4	ok		1.5525	1.1453	0.1742	0.025
+AP242	exports	pmix_tolerance_datum_basics.stp	6817	100	11	ok		0.5666	0.3492	0.2097	0.0325
+AP242	exports	opencascade-dataset_bug28444_nist_ftc_06_asme1_ct5240_rd.stp	1683820	26025	124	ok		45.6067	5.2489	34.8544	4.1985
+AP242	exports	FreeCAD-MBDWorkbench_MBDTest01_BL.stp	74102	1594	125	resolve	Expected typed MEASURE_VALUE value in instance #1487.	0	0	0	0
+AP242	exports	opencascade-dataset_bug32087_part.stp	171909	2374	55	ok		3.8458	0.9529	3.2385	0.4623
+AP242	exports	pmix_assembly_two_parts.stp	14239	364	6	ok		0.6019	0.0849	0.4948	0.06
+AP242	exports	opencascade-dataset_bug29531_nist_ctc_02_asme1_ap242-2.stp	3611524	48665	244	resolve	Expected typed TRIMMING_SELECT value in instance #152801.	0	0	0	0
+AP242	exports	opencascade-dataset_bug31685_3.stp	3770569	12821	92	ok		51.0433	15.7569	48.4629	21.5261
+AP242	exports	opencascade-dataset_bug31685_2.stp	3191438	9262	95	resolve	Expected parent record ANNOTATION_OCCURRENCE for TESSELLATED_ANNOTATION_OCCURRENCE in instance #3314.	0	0	0	0
+AP242	exports	brlcad_ap242_pmi.stp	4505	71	5	ok		1.3743	0.9448	0.1579	0.0225
+AP242	exports	SFA_nist_stc_09_asme1_ap242-e4.stp	968495	10609	61	ok		17.6304	4.0772	20.9565	3.0188
+AP242	exports	brlcad_ap242_mapped_assembly.stp	2921	52	4	ok		0.9274	0.5109	0.0996	0.0181
+AP242	exports	brlcad_ap242_pmi_points.stp	2688	40	4	ok		0.5826	0.5393	0.0871	0.0188
+AP242	exports	opencascade-dataset_bug33569.stp	4007832	55089	31	ok		86.7546	9.8688	66.749	11.495
+AP242	exports	brlcad_ap242_pmi_text.stp	2621	43	4	ok		1.7162	1.2819	0.0918	0.018
+AP242	exports	draftwright_plain_shaft_knurl.stp	7287	139	15	ok		0.5091	0.2609	0.2617	0.0335
+AP242	exports	opencascade-dataset_nist_ctc_05_asme1_ap242-1.stp	864326	13400	17	ok		16.7257	2.4733	16.1054	2.0982
+AP242	exports	Crossbow-Filament-Cutter_Dragon_Burner_v8_Standard_Cowl_for_Crossbow.stp	490315	9230	10	ok		11.3442	1.3186	10.7384	1.085
+AP242	exports	SFA_nist_ftc_08_asme1_ap242-e4-tg.stp	2120559	12632	9	ok		26.9551	8.1955	20.3507	7.8756
