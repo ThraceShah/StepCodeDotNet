@@ -18,15 +18,16 @@ public class Part21BoundaryTests
             #1=PROBE('\S\D',
             /*
             */ "01234",#2);
-            #2=PROBE('tail');
+            #2=PROBE('tail\X4\0001F680\X0\');
             ENDSEC;
             END-ISO-10303-21;
             """;
-        var path = Path.GetTempFileName();
-        try
+        var doc = StepParser.Parse(System.Text.Encoding.UTF8.GetBytes(input));
+        var output = new System.Buffers.ArrayBufferWriter<byte>();
+        StepWriter.Write(output, doc);
+        var copy = StepParser.Parse(output.WrittenSpan);
+        foreach (var lines in new[] { doc.Instances, copy.Instances })
         {
-            File.WriteAllText(path, input);
-            var lines = StepParser.Parse(path).Instances;
             Assert.Equal(2, lines.Count);
             var first = Assert.IsType<EntityExpress>(lines[0].Body);
             Assert.Equal(3, first.Args.Length);
@@ -35,11 +36,7 @@ public class Part21BoundaryTests
             Assert.Equal(new RefExpress(2), first.Args[2]);
             Assert.Equal(2, lines[1].LineNumber);
             var last = Assert.IsType<EntityExpress>(lines[1].Body);
-            Assert.Equal(new StringExpress("tail"), Assert.Single(last.Args));
-        }
-        finally
-        {
-            File.Delete(path);
+            Assert.Equal(new StringExpress("tail\U0001F680"), Assert.Single(last.Args));
         }
     }
 }

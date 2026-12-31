@@ -1,0 +1,16 @@
+ISO-10303-21;
+/* Le035: Ed.2 encoding directives emitted in an Ed.3 UTF-8 file unnecessarily; ISO 10303-21 Ed.3 §6.4: the file body is UTF-8 by default when implementation_level is '4' or higher; Ed.3 producers that retain Ed.2 codepaths emit \X\E9 or \PA\\S\i even though the body is already UTF-8 — causing double-decode; strict Ed.3 reader interprets raw 0xC3 0xA9 as é AND also decodes \X\E9 as é, producing a doubled or corrupted glyph; heal and accept: receivers must not assume the file edition matches its header; defect 1: 'caf\X\E9' — \X\E9 is the Ed.2 escape for é (latin-1 0xE9) but also raw UTF-8 byte 0xE9 appears because the body is UTF-8; defect 2: 'caf\PA\\S\i' — \PA\ selects ISO-8859-1 then \S\i is 0xE9=é, again redundant in an Ed.3 UTF-8 body; GEOMETRIC_CURVE_SET IS model entity — OCC yields empty */
+HEADER;
+FILE_DESCRIPTION(('Le035'),'4');
+FILE_NAME('Le035.stp','2026-06-17T00:00:00',(''),(''),'cad-research-suite','','');
+FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 3 1 1 }'));
+ENDSEC;
+DATA;
+#1=CARTESIAN_POINT('',(0.0,0.0,0.0));
+#2=GEOMETRIC_CURVE_SET('',(#1));
+#8997=PERSON('cafÃ©','raw-utf8-e-acute','');
+#8998=PERSON('caf\X\E9','ed2-x-escape-in-ed3','');
+#8999=PERSON('caf\PA\\S\i','ed2-pa-s-in-ed3','');
+
+ENDSEC;
+END-ISO-10303-21;

@@ -1,0 +1,72 @@
+batch	source_path	sha256	error
+raw	conway/data/ap242-unresolved-style-and-face.step	994a448ef5be882c2f10d53faa3513fff299b9cf8eca767c16715bccb5ff8589	Unresolved reference #9998 in instance #900.
+raw	brlcad/src/conv/step/ap214/tests/ap214_lazy_diagnostics.stp	43e209d443ddb9c20460b5310db06e455486848ab74d32ddda89440f3716bd51	Unresolved reference #99 in instance #1.
+raw	conway/data/ap214-reachability-arms.step	244a7e276af9fc1eff27f182d93c44fc658e83aeddda562aac8f3d0495ff170c	Expected '(' in instance #0.
+raw	conway/data/ap214-two-representations-one-unit.step	4a6b81299a17b33e0626019f8f56c28cf13acb1fda40b09220e0c9e05b920743	Expected '(' in instance #0.
+raw	kicad-source-mirror/demos/stickhub/3dmodels/TDFN-8_1.5x2mm_Fused-Lead_MO-252-W2015D.step	fda9580794552b257035a664cf20f97dac92e3a68be79d1b110e466abc09137b	Expected '(' in instance #0.
+raw	conway/data/ap214-mapped-item-test.step	6acb7ae904ef5f5d7d03e121f51d18320b1f44baeaf3000d1da41e62e88b77da	Expected '(' in instance #0.
+raw	kicad-source-mirror/demos/stickhub/3dmodels/JST_SH_SM04B-SRSS-TB.STEP	cbaf76179dc304fe5e898c14b173990e10a54902a0db6e3bb29318c1ff1256f5	Expected '(' in instance #0.
+raw	conway/data/create-a-tube.step	4014e7016495cf65ac4abcd495dc60de0f098fdfc5b2fa8930aa7f4e1518fb7f	Expected '(' in instance #0.
+raw	conway/data/ap214-two-representations.step	fe192730b2c4a28d82b2fb016358e932d799211f9bd5833790f216468a07e562	Expected '(' in instance #0.
+raw	conway/data/ap214-recoverable-scan-records.step	a675b363cf8ec397bfdc5c0bb9312e2dde6cbed0ef0eec6326c6d449d416d463	Expected '(' in instance #0.
+raw	conway/data/ap214-mapped-item-failure.step	e2e2ca10631ec5548e44e624251b818abc63e35265cfb27d4e31f1e6ca614170	Expected '(' in instance #0.
+raw	conway/data/ap214-sliced-item-ranges.step	43aaefa35bb7da6d6b84cdaad874dcf1c1ef2440737b0da6ea7172fd4b7c3273	Expected '(' in instance #0.
+raw	kicad-source-mirror/demos/stickhub/3dmodels/Crystal_SMD_4P_2520.step	a322d16f9680ac636ff638685c3b60b66b9ed210c8f1add7f8c7f8fec5223acd	Expected '(' in instance #0.
+raw	kicad-source-mirror/demos/stickhub/3dmodels/APHB1608.step	8437de3b595450de0209d13b6ce86e0fa9fe7c57533ff05edd65d1de50698bb0	Expected '(' in instance #0.
+raw	conway/data/ap214-multibody-part.step	f60f3ced2588c7dac9334410437b6fe72d9db3a55f3a092f11f0c485cb681a94	Expected '(' in instance #0.
+raw	conway/data/ap214-ambiguous-srr-owner.step	bab2bd56ff769eaa5e92357463938024201493f90c9f154996ee0ea0bcf8c692	Expected '(' in instance #0.
+raw	conway/data/a-gear-with-3-inch-diameter-and-20-curved-teeth.step	ac060a2a3034d006283cafe3dc0f20cf3ada691ac8428abf5762f48e3edc1fbd	Expected '(' in instance #0.
+raw	conway/data/ap214-assembly-root-unit-scale.step	baad910d083ba3ec71eb3219a9015b67dfef83b4cfbafc879c882d879533cf09	Expected '(' in instance #0.
+raw	conway/data/ap214-inverted-srr-multibody.step	c0776b0f620ccc46012f6b9f727d4146063a727eed638e9b30cca959ef634644	Expected '(' in instance #0.
+raw	conway/data/ap242-untypeable-representation-item.step	361cb1ef62791c9832d354396ce7d55aeb2c84c2754073ca6a00dc1e5b040ef1	Unresolved reference #9999 in instance #821.
+next	stepq/fuzz/seeds/read/holders.stp	456ab8c0aa249a0d580c173265f71484e0f056c60cf46267ee0fc3b295ef5417	Expected unique partial record REPRESENTATION in instance #341.
+next	stepq/fuzz/seeds/read/shapes.stp	8e0a988e1a1a3962fbd8ceb53728d9704701360ce1f8129a8e93f87b6b93a662	Unresolved reference #90 in instance #20.
+next	lobole/tests/kernel_cases/solidcraft/import/3098-bspline-edges-over-tiny-knot-span/input.step	cc68af7001050cdfa284e47e9ce0069993904c367567a0855c9f704c4f071edd	Expected ')' in instance #4.
+next	lobole/tests/kernel_cases/solidcraft/import/4005-cylinder-written-as-near-zero-cone/input.step	6357c6e10ec612001d12c4ce3d44a5ad409703b904f499d9f89a5377b1367a8d	Expected ')' in instance #4.
+next	lobole/tests/kernel_cases/solidcraft/import/3208-extruded-ellipse-face-over-parameter-seam/input.step	7eb0ae949dcdb134924373cfcc2790f76b6dfdf24fbfb8388fce8a4223c19280	Expected ')' in instance #4.
+next	FreeCAD-MBDWorkbench/tests/MBDTest01_AE.step	dd5191a2cbf66097d0aba57da186c9d7614ef8bff91952ca3b8919803b021928	Expected ')' in instance #1150.
+next	FreeCAD-MBDWorkbench/tests/MBDTest01_AH.step	0b2128879454e8a60a07c54cf1a12a8008572983095ea3f4e4d16e4f27f1d725	Expected ')' in instance #1390.
+next	stepq/fuzz/seeds/read/units.stp	98ee701d72ba075ea70c0c5d03865b7ef4f00bbbb095e66f75e49e28f22c1add	Expected unique partial record SI_UNIT in instance #43.
+next	lobole/tests/kernel_cases/solidcraft/import/4006-plane-written-as-cone-of-nearly-right-angle/input.step	721fafba2bedb3262c9c362fd2f29beabd4a38664bcae47f1c3231186607862a	Expected ')' in instance #4.
+next	FreeCAD-MBDWorkbench/tests/MBDTest01_AF.step	3acff75fbb23360e5fcfce56f858c203dbaa236f0ae08ebe9ec8eef195a15023	Expected ')' in instance #1150.
+next	FreeCAD-MBDWorkbench/tests/MBDTest01_Y.step	5829c67e46ab5845e4ed613578436634278eb44bc5a4a1f8801fbed0f61aec12	Expected ')' in instance #1168.
+next	FreeCAD-MBDWorkbench/tests/MBDTest01_AR.step	d54e04745018ec2f34e4d97128c2fd736981a85a74b3a0834532b3fffe957e65	Expected ')' in instance #1762.
+next	FreeCAD-MBDWorkbench/tests/MBDTest01_AD.step	27989addc9a760cb2e7e2a2ad4c4fdc22a55012afcccfee3c4c69a5ad22af15c	Expected ')' in instance #1150.
+next	FreeCAD-MBDWorkbench/tests/MBDTest01_AV.step	30d17bf8f2ce70cd96e62ec1ad4d776564a14c06afd893bd296a9671cc3a7eb8	Expected ')' in instance #1367.
+next	FreeCAD-MBDWorkbench/tests/MBDTest01_AY.step	ee8acbfd976d0a8063c25f70245207ed26e2a7dc69603a22035611f39287238e	Expected ')' in instance #1345.
+next	stepq/fuzz/seeds/read/topology.stp	624b87c65f8958bbf67e66215ebaf4565aa38a829599f0e0b53b440e4a5af323	Unresolved reference #999 in instance #107.
+next	FreeCAD-MBDWorkbench/tests/MBDTest01_AA.step	273c61c186f36af93dd843f5eff49f72f78710181c77f046ac86ce4c61d2dd1a	Expected ')' in instance #1168.
+next	XLeRobot/hardware/mecanum/mecanum_wheel_motor_coupling.step	ab135b33f12c33d0a6f3bcbeaeb4263b4d20ebf8104b55fef60d0f98f37a934c	Invalid string directive in instance #522.
+next	FreeCAD-MBDWorkbench/tests/MBDTest01_AW.step	42c77490632136c3cffcdaeca65ace29f87f18fdaf738c5af4de265e812cbf66	Expected ')' in instance #1345.
+next	lobole/tests/kernel_cases/solidcraft/import/3963-closed-spline-edge-vertex-past-start/input.step	0bf66fba43a306fe300b73ea68b73434c041ee88e6ecc5a1e98f4522b745d7fc	Expected ')' in instance #4.
+next	stepq/fuzz/seeds/read/pmi.stp	0b147838a3c05a17b95be31a5a09da14aeae2dc3f010af09fb37987163bf2a94	Unresolved reference #90 in instance #1.
+next	FreeCAD-MBDWorkbench/tests/MBDTest01_AG.step	81953327c6139bc9a521cb715ad88d9980a544fbffcb5a2bc7d07c7da2265c40	Expected ')' in instance #1390.
+next	FreeCAD-MBDWorkbench/tests/MBDTest01_BA.step	b592012bcfce096de67867332aeeacd2ee02ee973fbd3f50fc4433630f9795ee	Expected ')' in instance #1345.
+next	lobole/tests/kernel_cases/solidcraft/import/2043-outer-bound-opposing-surface-sense/input.step	5cff65ecd93f53ba87e75dbe4307f507b6526f133556a9e9b579fe33172c5043	Expected ')' in instance #4.
+next	FreeCAD-MBDWorkbench/tests/MBDTest01_AC.step	351be12dca5a6ee6635a477619609aad4bf2672591797e654ddf159ce4894d39	Expected ')' in instance #1150.
+next	lobole/tests/kernel_cases/solidcraft/import/3730-void-oriented-shell-false/input.step	41bb3c5f1cd94c480c899223e31c855c1772d3d9f739098a6caeb45bb3922b68	Expected ')' in instance #4.
+next	FreeCAD-MBDWorkbench/tests/MBDTest01_AP.step	b20d911f177649ab3ff441ace35d0746093dd1fc60bcb266bf051fc53900d83e	Expected ')' in instance #1744.
+last	solidcraft/tests/kernel-cases/import/2043-outer-bound-opposing-surface-sense/input.step	5cff65ecd93f53ba87e75dbe4307f507b6526f133556a9e9b579fe33172c5043	Expected ')' in instance #4.
+last	solidcraft/tests/kernel-cases/import/3730-void-oriented-shell-false/input.step	41bb3c5f1cd94c480c899223e31c855c1772d3d9f739098a6caeb45bb3922b68	Expected ')' in instance #4.
+last	opencascade-dataset/step/mat.stp	c3a397e850d0742cc0e7287d269aad4c9e096672249b408b6bd2c8952178dd15	Expected ''' in instance #0.
+last	opencascade-dataset/step/nist/bug26689_nist_ctc_01_asme1_ap242.stp	b262305b0cfe6da3ec486f7bac2e7358486aaeca01d923757b4991ce37217f2c	Expected ')' in instance #0.
+last	solidcraft/crates/engine/src/tests/fixtures/block-bowed-edges-ball-grazes-a-side.step	6116842df6a30aa451b3899fa422ea3f8d363c475a1cba4a982d3f737841b979	Expected standard header record in instance #0.
+last	solidcraft/tests/kernel-cases/import/4006-plane-written-as-cone-of-nearly-right-angle/input.step	721fafba2bedb3262c9c362fd2f29beabd4a38664bcae47f1c3231186607862a	Expected ')' in instance #4.
+last	opencascade-dataset/step/bug28389_CONFIDENTIAL_SHEET_METAL_F3D.stp	95963a44ee44b773d7b2917d3a4d125297d73fe876c587eb99c15429ca8946ad	Unresolved reference #3145782 in instance #8159.
+last	solidcraft/crates/kernel-solidcore/tests/fixtures/block-edges-bowed-off-their-faces.step	ed2b64706276d75cf666adaac24fcc6add30f2bbab8f2b313ee1016157402294	Expected ')' in instance #154.
+last	opencascade-dataset/step/bug33665.step	1fa186fc83b1e1e9ad3940763ad7805fc8d7aaf90ae6eaa5921e797a5638c7de	Unresolved reference #18 in instance #17.
+last	opencascade-dataset/step/bug29478.stp	5a6a0760295986ffce92f8c46033916b7c56959659f7708cf5e7b853652ded00	Invalid string directive in instance #0.
+last	solidcraft/tests/kernel-cases/import/3963-closed-spline-edge-vertex-past-start/input.step	0bf66fba43a306fe300b73ea68b73434c041ee88e6ecc5a1e98f4522b745d7fc	Expected ')' in instance #4.
+last	solidcraft/solidcore/crates/solidcore-step/tests/fixtures/rounded-cube-conic-corners.step	e2f65f3ea158349a4baaab18f63894817680dfe3fc1ff1409db306fc03af3738	Expected ')' in instance #278.
+last	opencascade-dataset/step/bug31000_InSensitive.stp	1001eaced8d162aee99fe9ca5a434a31271b981e8e9f9229bb0faf53287a7160	Missing DATA or ENDSEC.
+last	solidcraft/tests/kernel-cases/import/4005-cylinder-written-as-near-zero-cone/input.step	6357c6e10ec612001d12c4ce3d44a5ad409703b904f499d9f89a5377b1367a8d	Expected ')' in instance #4.
+last	opencascade-dataset/step/nist/bug29633_nist_ctc_05_asme1_ap242-1.stp	f180ea60868246abfcbab909387c290266f97de8302620e57c6b3318c3523ce2	Expected ')' in instance #14000.
+last	solidcraft/tests/kernel-cases/import/3208-extruded-ellipse-face-over-parameter-seam/input.step	7eb0ae949dcdb134924373cfcc2790f76b6dfdf24fbfb8388fce8a4223c19280	Expected ')' in instance #4.
+last	solidcraft/tests/step-regressions/ball_screw_flank.step	63356c19455bf80da9f0f80eeb4fd2acd74cd89927440cacd821d1381658c7b1	Expected ')' in instance #2147.
+last	opencascade-dataset/step/bug26451_Test_STEP.stp	c1805ac3f71703243e7c2b48a514d903bf361ccfa43a213e3f5f315ac95db42f	Expected keyword in instance #71919.
+last	opencascade-dataset/step/bug25013_25013faces.stp	339fa48b35aeff90d964ef0c5e0f28c10d8ef05f07a6ab4dd85169bbbb6b7805	Duplicate instance #794080.
+last	opencascade-dataset/step/bug31292.stp	c208559169d7b6f2468b392b5595fe397dc47f173a369ce78f9b0e73c59af172	Expected instance number in instance #69.
+last	solidcraft/tests/kernel-cases/import/3098-bspline-edges-over-tiny-knot-span/input.step	cc68af7001050cdfa284e47e9ce0069993904c367567a0855c9f704c4f071edd	Expected ')' in instance #4.
+last	opencascade-dataset/step/bug25171.stp	0d7969a2a2bbb9d34a4ba5b8182d7c28c8ea6416b926ef46b5fd477ca82a83a5	Assert.Equal() Failure: Values differ
+last	solidcraft/tests/step-regressions/elliptic_segment.step	4bd9791a58297b4cd8043a2410a560f4145a206f4c94dcf710da90a95385a16d	Expected ')' in instance #4.
+big	opencascade-dataset/step/Median_cx-fs01_bicycle.stp	8fd5dd42db2723f611e99938adebebfbff3bbaa794aaa84d1b4d835789ab126b	Invalid string directive in instance #1208.

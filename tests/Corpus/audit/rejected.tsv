@@ -1,0 +1,23 @@
+run	source_path	sha256	error
+1	Zellyn/step-examples/12-8-mixed/M134.stp	248f3e4397e17917e722a1544a268c55cf6227188166719b85577cf6051690c9	Expected ')' in instance #32.
+1	Zellyn/step-examples/12-8-mixed/M128.stp	06bb26429f307fe21f94808e8b3949105942eebd8b2e552003a91629e368366f	Expected ')' in instance #41.
+1	NIST-D2MI-Models/827-9999-904 rev c.stp	2b64cfca8286d694bb1ab8150f7856012c0e40eef6280abed425efcc2f2e5696	Invalid string directive in instance #226426.
+1	Zellyn/step-examples/12-8-mixed/M140.stp	7c610294fbbc96107158057840818c3f755bc2ed8ac8c63b8feb4e08a71e285d	Expected ')' in instance #22.
+1	Zellyn/step-examples/12-4-tolerance/N122.stp	f80286883c82dfee70353d6abadcef6b7a4a841a93afff0c2b626d55a741c0e0	Expected unique partial record GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT in instance #27.
+1	Zellyn/step-examples/12-8-mixed/M130.stp	f2b373561ff8bb35a79a1a43d8fa9b627fb1e172455581f215e3571e74d8208d	Expected ')' in instance #22.
+1	Zellyn/step-examples/12-11-adversarial/Ad043.stp	a427dccdbc50d4c4a0762cc80e5d1451e7516411f8358a87b3e73bed3510551e	Unresolved reference #999 in instance #3.
+1	Zellyn/step-examples/12-7-pmi/Pmi046.stp	b5913511eba4def7d6e073f1bca4191e2e89d931cd4ea1f34d2aa76d35218ba8	Expected keyword in instance #9070.
+1	FreeCAD/data/examples/Schenkel.stp	69df4cb83831b2e0b9e9d7a04c72c893c6dcc82f2c18c4dd2f3280144a6c8088	Invalid string directive in instance #11768.
+1	Zellyn/step-examples/12-8-mixed/M126.stp	170a3f8331f9d7d24e5e3c970a6717fd4676f9bca7d55bbbb7b4cf04d3789aaf	Expected ')' in instance #40.
+1	Zellyn/step-examples/12-6-assembly/A013.stp	8295139141b16118a8f3c417defa3ba513cadc31868b5d9216f54940fdae4564	Expected ')' in instance #9065.
+1	Zellyn/step-examples/12-8-mixed/M142.stp	ccca5b3d50ceb7f16e0eef4f420e660f78ba083547009e7fda4f666e22eba73a	Expected ')' in instance #22.
+1	Zellyn/step-examples/12-8-mixed/M132.stp	18bcc1d5d2700b8bccf21c10a25075c2c76d96c9ffcdb96b8366133babf235bb	Expected ')' in instance #22.
+1	Zellyn/step-examples/12-8-mixed/M139.stp	3de77abf975b3fd3da092386131c37a73f0d368c88dc862d0609cd9a31e2cedf	Expected ')' in instance #22.
+1	Zellyn/step-examples/12-8-mixed/M138.stp	e3b1592b32240e0e3ae6fdc7327228259b92976e7c01bf157d8da90e1c799f62	Expected ')' in instance #32.
+1	Zellyn/step-examples/12-6-assembly/P001.stp	2338bc0a9b3c7db80eeb9c65405a30f9220195bfe19b631069e977dc33ac3c45	Unresolved reference #9999 in instance #4.
+1	Zellyn/step-examples/12-8-mixed/M133.stp	adf0bff00f9615c6285846e3f46a7e74934da8dcd4934e33c9e69e652c07034b	Expected ')' in instance #32.
+1	Zellyn/step-examples/12-11-adversarial/Ad096.stp	1fe3bab707ab9069a0b6ff4859c845490b2751a8fd7e5c2b52763fc275e4ceb5	Unresolved reference #9003 in instance #6.
+1	Zellyn/step-examples/12-8-mixed/M137.stp	feab6fbad80ce4431bead5abb5253b6197ac239e7a428159257c9f45b3cfb2b4	Expected ')' in instance #22.
+1	Zellyn/step-examples/12-6-assembly/A033.stp	f96fafcad9936e0d223d72aa16773aeb38bf6eb35a95f796a0f8db64adf69e91	Expected ')' in instance #9072.
+1	Zellyn/step-examples/12-8-mixed/M141.stp	1570995b9e2b7ad7c7bae963607d6eaf5efff9cec475814fccd7ceef48096744	Expected ')' in instance #37.
+2	Zellyn/step-examples/12-6-assembly/A012.stp	9e213176e40cb7cec32a172578528ac8b856a0440bd8384467416ae7715ad1e3	Expected ')' in instance #9063.

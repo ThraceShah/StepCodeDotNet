@@ -1,0 +1,18 @@
+{
+  "AP203e1": {
+    "path": "data/ap203/ap203.exp",
+    "sha256": "020b4d25dbd0b6ee7d15099b978e3448f6699a72cb862d381e416e32187562f1"
+  },
+  "AP203e2": {
+    "path": "data/ap203e2/ap203e2_mim_lf.exp",
+    "sha256": "c68dd02200e2f4213e311553a4f6295effd168209de1fdc4e8003ce4c9ddd088"
+  },
+  "AP214": {
+    "path": "data/ap214e3/AP214E3_2010.exp",
+    "sha256": "71ab140fe7f774321beee6a31e6fee2afc3973fd60350ae2018c74c211fb4295"
+  },
+  "AP242": {
+    "path": "data/ap242/242_mim_lf.exp",
+    "sha256": "e7e93cf97880fd87d634e4b9ee58400da0a1be6c06a1de76ec13807ecdc15ccb"
+  }
+}

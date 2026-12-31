@@ -1,0 +1,15 @@
+ISO-10303-21;
+/* Le039: \PE\ selector letter outside the legal A-I range; ISO 10303-21 Ed.3 §6.4.3: \PE\ must be followed by exactly one letter in A-I naming one of the nine ISO 8859 supplementary code pages; operand 'Z' (and any letter outside A-I) does not name a defined page; a receiver must reject the directive or emit a diagnostic and fall back; defect string: 'bad=\PE\Z\S\xx' — the operand 'Z' is out-of-range; parsers that silently accept 'Z' as a code-page selector produce wrong glyphs or pass the directive bytes through verbatim; the out-of-range letter may cause the lexer to desynchronise if it treats the following byte as the next token start; GEOMETRIC_CURVE_SET IS model entity — OCC yields empty */
+HEADER;
+FILE_DESCRIPTION(('Le039'),'2;1');
+FILE_NAME('Le039.stp','2026-06-17T00:00:00',(''),(''),'cad-research-suite','','');
+FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 3 1 1 }'));
+ENDSEC;
+DATA;
+#1=CARTESIAN_POINT('',(0.0,0.0,0.0));
+#2=GEOMETRIC_CURVE_SET('',(#1));
+#8998=PERSON('bad=\PE\Z\S\xx','pe-selector-out-of-range-Z','');
+#8999=PERSON('also=\PE\M\S\yy','pe-selector-out-of-range-M','');
+
+ENDSEC;
+END-ISO-10303-21;

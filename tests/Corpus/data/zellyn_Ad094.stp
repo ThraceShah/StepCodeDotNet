@@ -1,0 +1,15 @@
+ISO-10303-21;
+/* Ad094: OPEN_SHELL with empty face list (()) causes null dereference in shell-translator; translator iterates face list expecting >= 1 element; first-iteration null dereference produces OOB read, junk attributes, or crash; must diagnose malformed shell and skip without crashing; OCCT MANTIS#0033312, #0023938, #0024517; See also Tsh023, Tsh024; GEOMETRIC_CURVE_SET IS model entity — OCC yields empty */
+HEADER;
+FILE_DESCRIPTION(('Ad094'),'2;1');
+FILE_NAME('Ad094.stp','2026-06-17T00:00:00',(''),(''),'cad-research-suite','','');
+FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 3 1 1 }'));
+ENDSEC;
+DATA;
+#1=CARTESIAN_POINT('',(0.0,0.0,0.0));
+#2=GEOMETRIC_CURVE_SET('',(#1));
+#3=OPEN_SHELL('zero_face_shell',());
+#4=CLOSED_SHELL('zero_face_closed',());
+#5=CONNECTED_FACE_SET('zero_face_cfs',());
+ENDSEC;
+END-ISO-10303-21;
