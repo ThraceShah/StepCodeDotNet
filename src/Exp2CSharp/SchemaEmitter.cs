@@ -116,7 +116,7 @@ internal sealed class SchemaEmitter(Schema schema, TextWriter output)
             output.WriteLine("        if (Owner is not null)");
             output.WriteLine("        {");
             foreach (var parent in entity.Parents)
-                output.WriteLine($"            if (!Owner.HasPart<{parent}_imp>()) throw r.Expected(\"{parent}\");");
+                output.WriteLine($"            if (!Owner.HasPart<{parent}_imp>()) throw r.Expected(\"parent record {Keyword(parent)} for {Keyword(name)}\");");
             output.WriteLine("        }");
         }
         if (inherited > 0) output.WriteLine("        if (Owner is null)\n        {");
@@ -141,7 +141,7 @@ internal sealed class SchemaEmitter(Schema schema, TextWriter output)
         if (entity.Parents.Length > 0)
         {
             foreach (var parent in entity.Parents)
-                output.WriteLine($"        if (Owner != null && !Owner.HasPart<{parent}_imp>()) throw new FormatException(\"Missing {parent}\");");
+                output.WriteLine($"        if (Owner != null && !Owner.HasPart<{parent}_imp>()) throw new FormatException(\"Missing {Keyword(parent)}\");");
         }
         if (inherited > 0) output.WriteLine("        if (Owner is null)\n        {");
         for (int i = 0; i < slots.Length; i++)
@@ -267,6 +267,7 @@ internal sealed class SchemaEmitter(Schema schema, TextWriter output)
                 return;
             }
             output.WriteLine($"        if (r.Peek() == '#') return new {type}Value({reference});");
+            output.WriteLine($"        if (!char.IsAsciiLetter(r.Peek())) throw r.Expected(\"typed {Keyword(type)} value\");");
             output.WriteLine("        var key = r.Name();\n        r.Require('(');");
             foreach (var member in members)
             {
@@ -276,7 +277,7 @@ internal sealed class SchemaEmitter(Schema schema, TextWriter output)
                 output.WriteLine("            r.Require(')');");
                 output.WriteLine($"            return new {type}Value(item);\n        }}");
             }
-            output.WriteLine($"        throw r.Expected(\"{type}\");");
+            output.WriteLine($"        throw r.Expected(\"member of {Keyword(type)}\");");
             return;
         }
 
@@ -285,7 +286,7 @@ internal sealed class SchemaEmitter(Schema schema, TextWriter output)
         if (schema.Enums.TryGetValue(type, out var values))
         {
             output.WriteLine("        var key = r.EnumName();\n        if (typed) r.Require(')');");
-            Dispatch(values, value => $"{type}.{value}", type);
+            Dispatch(values, value => $"{type}.{value}", Keyword(type));
             return;
         }
         string expression = schema.Aggregates.TryGetValue(type, out var elementType)

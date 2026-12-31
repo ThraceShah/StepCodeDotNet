@@ -144,7 +144,47 @@ internal sealed class ExpressParser(string source)
             else if (type == "LOGICAL" || schema.Scalars.ContainsKey(type)) schema.Scalars.Add(alias, type);
             else throw Error($"defined type for {alias} ({type})");
         }
+        ValidateTypes();
         return (name, schema);
+    }
+
+    // Resolve forward references before opening any output files. Only direct
+    // inheritance must be acyclic. References through attribute values may cycle.
+    private void ValidateTypes()
+    {
+        var known = new HashSet<string> { "LOGICAL" };
+        foreach (var name in schema.Entities.Keys.Concat(schema.Enums.Keys).Concat(schema.Selects.Keys)
+            .Concat(schema.Scalars.Keys).Concat(schema.Aggregates.Keys))
+            if (!known.Add(name)) throw new FormatException($"Duplicate declaration {name}.");
+
+        foreach (var type in schema.Entities.Values.SelectMany(e => e.Attributes.Select(a => a.Type))
+            .Concat(schema.Aggregates.Values).Concat(schema.Selects.Values.SelectMany(s => s)))
+        {
+            string item = type;
+            while (item.StartsWith("List<", StringComparison.Ordinal)) item = item[5..^1];
+            if (!known.Contains(item)) throw new FormatException($"Undefined type {item}.");
+        }
+
+        var visiting = new HashSet<string>();
+        var done = new HashSet<string>();
+        foreach (var type in schema.Entities.Keys.Concat(schema.Selects.Keys)) Visit(type);
+
+        void Visit(string type)
+        {
+            if (done.Contains(type)) return;
+            if (!visiting.Add(type)) throw new FormatException($"Cyclic inheritance at {type}.");
+            if (schema.Entities.TryGetValue(type, out var entity))
+                foreach (var parent in entity.Parents)
+                {
+                    if (!schema.Entities.ContainsKey(parent)) throw new FormatException($"Unknown parent {parent}.");
+                    Visit(parent);
+                }
+            else
+                foreach (var member in schema.Selects[type])
+                    if (schema.Selects.ContainsKey(member)) Visit(member);
+            visiting.Remove(type);
+            done.Add(type);
+        }
     }
 
     private void TypeDeclaration()

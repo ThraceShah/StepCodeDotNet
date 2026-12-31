@@ -63,6 +63,14 @@ public sealed class GeneratedSchemaTests
         return schema;
     }
 
+    [Theory]
+    [InlineData("ENTITY a SUBTYPE OF (b); END_ENTITY; ENTITY b SUBTYPE OF (a); END_ENTITY;")]
+    [InlineData("ENTITY a; data : LIST OF missing; END_ENTITY;")]
+    [InlineData("TYPE a = SELECT (a); END_TYPE;")]
+    [InlineData("TYPE a = b; END_TYPE; TYPE b = a; END_TYPE;")]
+    public void RejectInvalidDeclarations(string declarations) =>
+        Assert.Throws<FormatException>(() => ExpressParser.Parse($"SCHEMA s; {declarations} END_SCHEMA;"));
+
     [Fact]
     public async Task CompileAndRunGeneratedProject()
     {
