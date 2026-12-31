@@ -43,7 +43,7 @@ StepObjCreator.Write(buffer, [graph[0]], doc.Header,
     new StepWriteOptions(StepNumbering.Renumber, DiscoverReferences: true));
 ```
 
-- 文档写出读取当前参数数组，保留三个标准 HEADER 记录、实例顺序、编号、局部顺序、参数类型和引用。输出为单 DATA 段，空白、注释、换行、转义写法及实数拼写重新生成。扩展 HEADER 记录不受支持。仅提供 DATA 时，默认头使用 UTC 时间与 `UNKNOWN`，实际交换时应指定 `StepHeader.Schemas`。生成入口省略整个头时使用项目名大写。强类型物化只返回对象，保留输入头需显式传入。
+- 文档写出读取当前参数数组，保留三个标准 HEADER 记录、实例顺序、编号、局部顺序、参数类型和引用。输出为单 DATA 段，空白、注释、换行、转义写法及实数拼写重新生成。扩展 HEADER 记录不受支持。仅提供 DATA 时，默认头使用 UTC 时间与 `UNKNOWN`，实际交换时应指定 `StepHeader.Schemas`。生成入口省略整个头时使用 schema 名大写。强类型物化只返回对象，保留输入头需显式传入。
 - 单条记录和参数可用 `new StepWriter(buffer)` 后调用 `Line` 或 `Parameter`，最后调用 `Flush()` 提交尾部。片段没有全局编号表。完整文档检查编号和引用，`StepDocument` 可用 `IEnumerable<LineExpress>` 构造。
 - 强类型也可直接调用 `StepWriter.Write`。默认按给定顶层列表输出，拒绝指向表外对象的引用，即使其编号与表内对象相同。`DiscoverReferences: true` 按根、局部记录和字段顺序广度优先发现对象，以引用身份去重。指向局部实体的引用使用其 Owner。可通过 `StepComplex.Create(0, ...)` 组合未编号的独立局部实体，传入顺序即输出顺序。
 - `Preserve` 预留正编号，按顺序为零编号分配最小可用正整数。`RequireExisting` 要求每个顶层对象已有唯一正编号。`Renumber` 从 1 重新编号。编号仅作用于本次输出。新实体可在初始化时设置 `line_id`。
@@ -61,6 +61,8 @@ dotnet run --project src/StepCodeDotNet.Editor.Test -- stepfiles/cube.STEP
 
 `GeneratedSchemaTests` 使用手写的托管 schema 子集，调用生产生成器，在临时目录编译生成项目及强类型调用代码 `Consumer.cs`，再运行调用代码。测试读取 SolidWorks 完整文件的语法，并物化单位、上下文及不确定度相关记录。NIST 曲线摘录包含原始曲线和三个控制点，来源与原文件摘要见夹具注释。
 
-实际从 EXPRESS 文件生成还需要与主机匹配的原生 express 库。仓库中的 Windows x64 DLL 无法在 Linux 上直接加载。托管测试不验证原生解析、完整 AP schema 的生成或 EXPRESS 约束求值。
+使用 `dotnet run -c Release --project src/Exp2CSharp -- path/to/input.exp path/to/output` 直接生成，再用 `dotnet build path/to/output -c Release` 编译。纯托管前端读取单个长形式 SCHEMA，项目名和命名空间末段取声明名的小写形式。无需原生 express 库。父类有同名字段时通过各自声明接口访问。命名聚合在混合 SELECT 中作为值分支使用，`Reference` 只用于实体。
+
+托管前端面向 Part 21 存储声明。SELF 限定重声明保留原声明槽位和类型，不额外验证类型收窄。聚合边界、UNIQUE、WHERE、函数和规则不求值。不支持跨 schema 导入。四份完整长形式和 404 个模型的独立验证见 [AP 验证报告](../docs/Ap4Verification.md)。
 
 字符串指令和打印控制符的依据见 [ISO 10303-21 第 6.4.3 节和第 13 章](https://www.steptools.com/stds/step/IS_final_p21e3.html)。
