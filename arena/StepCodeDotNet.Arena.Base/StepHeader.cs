@@ -91,7 +91,7 @@ public sealed class StepHeader
         r.Require(','); h.Organizations = Strings(ref r);
         h.PreprocessorVersion = Next(ref r);
         h.OriginatingSystem = Next(ref r);
-        h.Authorization = Next(ref r);
+        r.Require(','); h.Authorization = r.Take('$') ? null : r.Text().ToString();
         r.Require(')'); r.Require(';');
         if (!r.OpenType("FILE_SCHEMA"u8)) throw r.Expected("FILE_SCHEMA");
         h.Schemas = Strings(ref r);
@@ -125,7 +125,7 @@ public sealed class StepHeader
         w.Text(a.Text(Name)); Next(ref w, Timestamp);
         w.Raw(","u8); Strings(ref w, Authors);
         w.Raw(","u8); Strings(ref w, Organizations);
-        Next(ref w, PreprocessorVersion); Next(ref w, OriginatingSystem); Next(ref w, Authorization);
+        Next(ref w, PreprocessorVersion); Next(ref w, OriginatingSystem); if (Authorization == null) w.Raw(",$"u8); else Next(ref w, Authorization);
         w.Raw(");\nFILE_SCHEMA("u8); Strings(ref w, Schemas); w.Raw(");\n"u8);
         foreach (var record in ExtraRecords) { w.Raw(record); w.Raw("\n"u8); }
         w.Raw("ENDSEC;\nDATA;\n"u8);

@@ -3,10 +3,11 @@ using System.Text;
 
 namespace StepCodeDotNet.Arena;
 
-public unsafe ref struct StepReader
+public unsafe ref partial struct StepReader
 {
     internal ReadOnlySpan<byte> rest;
     internal int id;
+    internal StepResolveOptions Options;
     internal StepReader(ReadOnlySpan<byte> input, int number = 0) { id = number; rest = input; }
 
     public readonly FormatException Expected(string what) => new($"Expected {what} in instance #{id}.");
@@ -143,6 +144,18 @@ public unsafe ref struct StepReader
         throw Expected("logical");
     }
 
+    public bool IsEnum(ReadOnlySpan<byte> name)
+    {
+        var scan = this;
+        return scan.Peek() == '.' && Ascii.EqualsIgnoreCase(scan.EnumName(), name);
+    }
+
+    public bool IsInteger()
+    {
+        Peek();
+        return Utf8Parser.TryParse(rest, out long _, out int n) && n < rest.Length && rest[n] != 46;
+    }
+
     public long Integer()
     {
         Peek();
@@ -231,7 +244,12 @@ public unsafe ref struct StepReader
     public StepArena Arena;
     public StepEntityRef Entity<T>() where T : unmanaged, IVisitor<T>
     {
-        if (!Index.TryGetValue(Reference(), out var e) || !e.Is<T>()) throw Expected("compatible reference");
+        var e = BoundReference();
+        if (!e.Is<T>())
+        {
+            if (!Compatible) throw Expected("compatible reference");
+            Notice(ResolutionKind.RelaxedReference, typeof(T).Name);
+        }
         return e;
     }
 

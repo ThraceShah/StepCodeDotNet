@@ -1,3 +1,4 @@
+using System.Text;
 using System.Buffers;
 
 namespace StepCodeDotNet.Arena;
@@ -16,17 +17,17 @@ public static unsafe partial class Part21<S> where S : ISchema
 {
     public static StepEntityRef[] Resolve(StepArena arena, string path) => Resolve(arena, path, out _);
 
-    public static StepEntityRef[] Resolve(StepArena arena, string path, out StepHeader header)
+    public static StepEntityRef[] Resolve(StepArena arena, string path, out StepHeader header, StepResolveOptions options = null)
     {
         using var file = new MappedInput(path);
-        return Resolve(arena, file.Address, file.Length, out header);
+        return Resolve(arena, file.Address, file.Length, out header, options);
     }
 
     public static StepEntityRef[] Resolve(StepArena arena, ReadOnlySpan<byte> input) => Resolve(arena, input, out _);
 
-    public static StepEntityRef[] Resolve(StepArena arena, ReadOnlySpan<byte> input, out StepHeader header)
+    public static StepEntityRef[] Resolve(StepArena arena, ReadOnlySpan<byte> input, out StepHeader header, StepResolveOptions options = null)
     {
-        fixed (byte* start = input) return Resolve(arena, start, input.Length, out header);
+        fixed (byte* start = input) return Resolve(arena, start, input.Length, out header, options);
     }
 
     // Advance a span window at record boundaries. Offsets remain 64 bit on both passes.
@@ -38,11 +39,11 @@ public static unsafe partial class Part21<S> where S : ISchema
         r.rest = new(start + offset, (int)(end - offset));
     }
 
-    private static StepEntityRef[] Resolve(StepArena arena, byte* start, long length, out StepHeader header)
+    private static StepEntityRef[] Resolve(StepArena arena, byte* start, long length, out StepHeader header, StepResolveOptions options = null)
     {
         using var index = new EntityIndex((int)Math.Min(length / 32, 4_194_304));
         long end = 0;
-        var r = new StepReader { Index = index, Arena = arena };
+        var r = new StepReader { Index = index, Arena = arena, Options = options };
         Window(ref r, start, length, ref end);
         header = StepHeader.Parse(ref r);
         r.Data();
@@ -57,9 +58,10 @@ public static unsafe partial class Part21<S> where S : ISchema
             parts.Clear();
             do
             {
-                var p = S.Allocate(arena, id, r.Name(), local);
+                var p = r.Allocate<S>(local);
                 foreach (var previous in parts)
-                    if (previous.Kind == p.Kind) throw r.Expected("unique part");
+                    if (previous.Kind == p.Kind && (!p.IsOpaque || Ascii.EqualsIgnoreCase(
+                        ((OpaqueRecord*)previous.Raw)->Name.Bytes, ((OpaqueRecord*)p.Raw)->Name.Bytes))) throw r.Expected("unique part");
                 parts.Add(p);
                 r.SkipGroup();
             } while (local && !r.Take(')'));
@@ -87,13 +89,34 @@ public static unsafe partial class Part21<S> where S : ISchema
             if (root.IsComplex)
             {
                 r.Require('(');
-                foreach (var p in root.Parts.Span) S.Read(ref r, root, p);
+                foreach (var p in root.Parts.Span) ReadPart(ref r, root, p);
                 r.Require(')');
             }
-            else S.Read(ref r, root, root);
+            else ReadPart(ref r, root, root);
             r.Require(';');
         }
         return rows.ToArray();
+    }
+
+    private static void ReadPart(ref StepReader r, StepEntityRef root, StepEntityRef p)
+    {
+        if (p.IsOpaque) r.ReadOpaque(p);
+        else S.Read(ref r, root, p);
+    }
+
+    private static void WritePart(ref StepWriter w, StepEntityRef p, bool local)
+    {
+        if (!p.IsOpaque) { S.Write(ref w, p, local); return; }
+        if (!w.Compatible) throw new InvalidOperationException("Opaque record in strict output");
+        var record = (OpaqueRecord*)p.Raw;
+        w.Field = null;
+        w.Raw(record->Name.Bytes);
+        w.Raw(record->Fragments[0].Bytes);
+        for (int i = 0; i < record->References.Length; i++)
+        {
+            w.Reference(record->References[i]);
+            w.Raw(record->Fragments[i+1].Bytes);
+        }
     }
 
     public static void Write(IBufferWriter<byte> output, ReadOnlySpan<StepEntityRef> graph, StepHeader header = null, StepWriteOptions options = null)
@@ -122,10 +145,10 @@ public static unsafe partial class Part21<S> where S : ISchema
             if (root.IsComplex)
             {
                 w.Raw("("u8);
-                foreach (var p in root.Parts.Span) S.Write(ref w, p, true);
+                foreach (var p in root.Parts.Span) WritePart(ref w, p, true);
                 w.Raw(")"u8);
             }
-            else S.Write(ref w, root, false);
+            else WritePart(ref w, root, false);
             w.Raw(";\n"u8);
         }
         w.Raw("ENDSEC;\nEND-ISO-10303-21;\n"u8);

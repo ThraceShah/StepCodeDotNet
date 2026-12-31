@@ -16,8 +16,8 @@ public static unsafe partial class Part21<S> where S : ISchema
         scratch.Clear();
         var writer = new StepWriter(scratch) { Edge = edge, Compatible = compatible };
         if (root.IsComplex)
-            foreach (var part in root.Parts.Span) S.Write(ref writer, part, true);
-        else S.Write(ref writer, root, false);
+            foreach (var part in root.Parts.Span) WritePart(ref writer, part, true);
+        else WritePart(ref writer, root, false);
     }
 
     public static StepEntityRef[] Closure(ReadOnlySpan<StepEntityRef> roots, bool compatible = false)

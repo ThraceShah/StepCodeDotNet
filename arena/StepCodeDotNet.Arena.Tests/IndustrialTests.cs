@@ -62,4 +62,23 @@ public unsafe class IndustrialTests
         Assert.Equal(2, copy[0].As<NodeVisitor>().links[1].LineId);
         Assert.Equal(0, x.Entity.LineId);
     }
+
+    [Fact]
+    public void CompatibilityIsExplicitAndOpaqueReferencesAreBound()
+    {
+        using var a = new StepArena();
+        var data = "DATA;#9=EXT('x#9',/* #42 */(#8,#9));#8=SAMPLE((1.E-3));#4=CRTPNT('p',(0.,-0.));ENDSEC;"u8.ToArray();
+        Assert.Throws<FormatException>(() => Part21<Model>.Resolve(a, data));
+        List<ResolutionNotice> notices = [];
+        var graph = Part21<Model>.Resolve(a, data, out _, new(true, notices.Add));
+        Assert.True(graph[0].IsOpaque);
+        Assert.True(graph[2].Is<Cartesian_pointVisitor>());
+        Assert.Equal(0.001, graph[1].As<SampleVisitor>().choices[0].As<Length_measureVisitor>().Value);
+        Assert.Contains(notices, x => x.Kind == ResolutionKind.InferredSelect);
+        var b = new ArrayBufferWriter<byte>();
+        Part21<Model>.Write(b, [graph[0]], options: new(true, true, true));
+        Assert.Contains("EXT('x#9',/* #42 */(#2,#1))", Encoding.UTF8.GetString(b.WrittenSpan));
+        Assert.Equal(2, Part21<Model>.Resolve(a, b.WrittenSpan, out _, new(true)).Length);
+        Assert.Throws<FormatException>(() => Part21<Model>.Resolve(a, "DATA;#1=EXT(#2);ENDSEC;"u8, out _, new(true)));
+    }
 }

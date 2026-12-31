@@ -89,7 +89,22 @@ internal sealed partial class Emitter
         else if (s.Entities.ContainsKey(t)) Line($"return r.Entity<{Visitor(t)}>();");
         else if (s.Selects.ContainsKey(t))
         {
-            Line($"if(r.Peek()=='#') return r.Entity<{type}>().As<{type}>(); var name=r.Name(); r.Require('(');");
+            Line($"if(r.Peek()=='#') return new(r.Entity<{type}>(),r.Compatible);");
+            foreach (var m in Members(t).Where(m => !s.Entities.ContainsKey(m)))
+            {
+                string guard = Element(m) != null ? "r.Peek()=='('" :
+                    s.Enums.ContainsKey(m) ? "(" + string.Join(" || ", s.Enums[m].Select(x => $"r.IsEnum({Token(x)})")) + ")" :
+                    Primitive(m) switch
+                    {
+                        "Real" => "r.Peek() is '+' or '-' or >= '0' and <= '9'",
+                        "Integer" => "r.IsInteger()",
+                        "Text" => "r.Peek()==39",
+                        "Binary" => "r.Peek()==34",
+                        _ => "r.Peek()=='.'"
+                    };
+                Line($"if(r.Compatible && ({guard})) {{ var tag=r.Arena.Make<{Visitor(m)}>(); tag.Value=R{Codec(m)}(ref r); r.Notice(ResolutionKind.InferredSelect,\"{m}\"); return new(tag); }}");
+            }
+            Line("var name=r.Name(); r.Require('(');");
             foreach (var m in Members(t).Where(m => !s.Entities.ContainsKey(m)))
                 Line($"if(Ascii.EqualsIgnoreCase(name,{Token(m)})) {{ var tag=r.Arena.Make<{Visitor(m)}>(); tag.Value=R{Codec(m)}(ref r); r.Require(')'); return new(tag); }}");
             Line("throw r.Expected(\"SELECT tag\");");
@@ -107,12 +122,12 @@ internal sealed partial class Emitter
             Line("default: throw new InvalidOperationException(); }");
         }
         else if (s.Entities.ContainsKey(t))
-            Line($"if(!x.Is<{Visitor(t)}>()) throw new InvalidOperationException(); w.Reference(x);");
+            Line($"if(!w.Compatible && !x.Is<{Visitor(t)}>()) throw new InvalidOperationException(); w.Reference(x);");
         else if (s.Selects.ContainsKey(t))
         {
             foreach (var m in Members(t).Where(m => !s.Entities.ContainsKey(m)))
                 Line($"if(x.Entity.Kind=={kinds[m]}) {{ w.Raw({Token(m + "(")}); W{Codec(m)}(ref w,x.As<{Visitor(m)}>().Value); w.Raw(\")\"u8); return; }}");
-            Line("w.Reference(x.Entity);");
+            Line($"if(!w.Compatible && !{type}.Matches(x.Entity)) throw new InvalidOperationException(); w.Reference(x.Entity);");
         }
         else Line($"w.{Primitive(t)}(x);");
         Line("}");
