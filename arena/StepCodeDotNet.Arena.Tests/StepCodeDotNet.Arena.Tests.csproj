@@ -10,6 +10,8 @@
     <ProjectReference Include="../Exp2CSharp.Arena/Exp2CSharp.Arena.csproj" ReferenceOutputAssembly="false" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageReference Include="xunit" Version="2.9.3" />
+    <None Include="../../stepfiles/cube.STEP;../../src/StepCodeDotNet.Complex.Tests/NistCurve.step" CopyToOutputDirectory="PreserveNewest" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" PrivateAssets="all" />
   </ItemGroup>
+  <Import Project="../Generate.targets" />
 </Project>

@@ -1,0 +1,10 @@
+<Project>
+  <ItemGroup>
+    <Compile Include="$(IntermediateOutputPath)Arena.g.cs" />
+  </ItemGroup>
+  <Target Name="GenerateArena" BeforeTargets="CoreCompile" DependsOnTargets="ResolveProjectReferences"
+          Inputs="schema.exp;../Exp2CSharp.Arena/bin/$(Configuration)/net10.0/Exp2CSharp.Arena.dll"
+          Outputs="$(IntermediateOutputPath)Arena.g.cs">
+    <Exec Command="dotnet &quot;../Exp2CSharp.Arena/bin/$(Configuration)/net10.0/Exp2CSharp.Arena.dll&quot; schema.exp &quot;$(IntermediateOutputPath)Arena.g.cs&quot;" />
+  </Target>
+</Project>
