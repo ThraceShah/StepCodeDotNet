@@ -19,7 +19,9 @@ def express(source):
     # Remove literals, line comments and nested remarks before scanning headers.
     depth = pos = 0
     pieces = []
-    for m in re.finditer(STRING + r'|"[^"]*"|--[^\n]*|\(\*|\*\)', source):
+    normal = re.compile(STRING + r'|"[^"]*"|--[^\n]*|\(\*')
+    remark = re.compile(r"\(\*|\*\)")
+    while m := (remark if depth else normal).search(source, pos):
         if not depth:
             pieces.append(source[pos : m.start()])
         depth += (m[0] == "(*") - (m[0] == "*)")
@@ -85,14 +87,18 @@ def parts(body):
     return "+".join(sorted(names))
 
 
-LITERAL = re.compile(STRING + r'|/\*.*?\*/|"[0-3][A-Fa-f0-9]*"', re.S)
+LITERAL = re.compile(STRING + r'|/\*.*?\*/|"[0-3][A-F0-9]*"', re.S)
+SECTION = re.compile(
+    LITERAL.pattern + r"|(?P<data>\bDATA\s*(?:\([^;]*\))?;)|(?P<end>\bENDSEC\s*;)",
+    re.I | re.S,
+)
 ASSIGN = re.compile(r"\s*#\d+\s*=\s*(!?[A-Z_]\w*)?\s*\(")
 
 
 def nested(body):
     # Ignore parentheses in typed parameters and the complex wrapper.
     stack = []
-    for m in re.finditer(r"[(),]", body):
+    for m in re.finditer(r"[()]", body):
         if m[0] == ")":
             stack.pop()
         elif m[0] == "(":
@@ -150,22 +156,24 @@ def scan(raw):
     header = None
     header_counts = counts
     counts = Counter()
-    data = next(
-        m
-        for m in re.finditer(
-            LITERAL.pattern + r"|\bDATA\s*(?:\([^;]*\))?;", text[end:], re.S | re.I
-        )
-        if m[0][0] in "dD"
-    )
-    body = LITERAL.sub(mask, text[end + data.start() :]).upper()
+    # Only count literals between DATA and its matching ENDSEC. Ignore
+    # comments in the gaps between sections and in the exchange file trailer.
+    sections = []
+    start = None
+    for m in SECTION.finditer(text, end):
+        if m.lastgroup == "data":
+            if start is not None:
+                raise ValueError("nested DATA")
+            start = m.end()
+        elif m.lastgroup == "end" and start is not None:
+            sections.append(LITERAL.sub(mask, text[start : m.start()]))
+            start = None
+    if start is not None:
+        raise ValueError("unterminated DATA")
+    body = "".join(sections).upper()
     entities, combos = Counter(), Counter()
-    active = False
     for stmt in body.split(";"):
-        if not active:
-            active = bool(re.fullmatch(r"\s*DATA\s*(?:\(.*\))?\s*", stmt, re.S))
-            continue
-        if stmt.strip() == "ENDSEC":
-            active = False
+        if not stmt.strip():
             continue
         m = ASSIGN.match(stmt)
         if not m:
@@ -178,7 +186,7 @@ def scan(raw):
             entities.update(combo.split("+"))
         if "\n" in stmt.lstrip() or "\r" in stmt.lstrip():
             counts["multiline"] += 1
-    if active or not entities:
+    if not entities:
         raise ValueError("empty or unterminated DATA")
     # Outer argument list, then at least two anonymous aggregate levels.
     counts["nested"] = int(nested(body))
@@ -231,7 +239,12 @@ def summary(rows, spec):
         missing=sorted(defined - seen),
         unknown=sorted(seen - defined),
         complex_instances=sum(r["complex"] for r in rows),
+        part_count=len(components),
         parts=sorted(components),
+        combination_count=len(combos),
+        missing_syntax=[
+            k for k in FEATURES if not any(r["features"].get(k) for r in rows)
+        ],
         combinations=combos,
         **{
             section: {
@@ -252,6 +265,10 @@ def audit(directory, definitions):
             p for p in directory.rglob("*") if p.suffix.lower() in (".stp", ".step")
         )
     )
+    if pinned and (
+        len(paths) != len(set(paths)) or set(paths) != set(DATA.glob("*.stp"))
+    ):
+        raise ValueError("manifest and corpus directory disagree")
     if not paths:
         raise ValueError("no models")
     rows, errors = [], {}
