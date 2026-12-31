@@ -12,9 +12,11 @@ internal unsafe sealed class MappedInput : IDisposable
     public long Length => view.Capacity;
     public byte* Address => address + view.PointerOffset;
 
-    public MappedInput(string path)
+    public MappedInput(FileStream input)
     {
-        file = MemoryMappedFile.CreateFromFile(path, FileMode.Open, null, 0, MemoryMappedFileAccess.Read);
+        if (input.Length == 0) throw new FormatException("Empty STEP file");
+        file = MemoryMappedFile.CreateFromFile(input, null, 0, MemoryMappedFileAccess.Read,
+            HandleInheritability.None, leaveOpen: true);
         try
         {
             view = file.CreateViewAccessor(0, 0, MemoryMappedFileAccess.Read);
@@ -59,7 +61,8 @@ public sealed class StepHeader
 
     public static unsafe StepHeader Read(string path)
     {
-        using var file = new MappedInput(path);
+        using var input = File.OpenRead(path);
+        using var file = new MappedInput(input);
         return Read(new ReadOnlySpan<byte>(file.Address, (int)Math.Min(file.Length, int.MaxValue)));
     }
 

@@ -111,4 +111,50 @@ public unsafe class IndustrialTests
         Assert.Throws<FormatException>(() => Part21<Model>.Resolve(a,
             "DATA;#1=SHAPE();ENDSEC;"u8, out _, new(ValidateCombinations: true)));
     }
+
+    private sealed class ForwardOnly(byte[] data) : MemoryStream(data)
+    {
+        public override bool CanSeek => false;
+        public override long Seek(long offset, SeekOrigin loc) => throw new NotSupportedException();
+    }
+
+    [Fact]
+    public void StreamAndMultipleDataSections()
+    {
+        using var a = new StepArena();
+        using var input = new ForwardOnly("DATA('one',('CAD'));#9=NODE((#2),$);ENDSEC;DATA;#2=NODE((),#9);ENDSEC;"u8.ToArray());
+        var graph = Part21<Model>.Resolve(a, input, out _);
+        Assert.True(input.CanRead);
+        Assert.True(graph[0].As<NodeVisitor>().links[0].Raw == graph[1].Raw);
+        Assert.Throws<FormatException>(() => Part21<Model>.Resolve(a, "DATA;ENDSEC;garbage"u8));
+    }
+
+    [Fact]
+    public void WindowedMappingAcrossRecordBoundaries()
+    {
+        // Explicit large run uses sparse holes inside comments, not a CAD workload.
+        long padding = Environment.GetEnvironmentVariable("ARENA_LARGE_TEST") == "1" ? 450L << 20 : 65536;
+        string path = Path.Combine(Environment.CurrentDirectory, Path.GetRandomFileName());
+        try
+        {
+            using (var output = new FileStream(path, FileMode.CreateNew, FileAccess.Write))
+            {
+                output.Write("DATA;"u8);
+                for (int i = 1; i <= 5; i++)
+                {
+                    output.Write("/*"u8);
+                    output.Seek(padding, SeekOrigin.Current);
+                    output.Write(Encoding.ASCII.GetBytes($"*/#{i}=NODE((#{i%5+1}),$);"));
+                }
+                output.Write("ENDSEC;"u8);
+            }
+            using var arena = new StepArena();
+            var graph = Part21<Model>.Resolve(arena, path);
+            Assert.Equal(5, graph.Length);
+            Assert.True(graph[4].As<NodeVisitor>().links[0].Raw == graph[0].Raw);
+            arena.Reset();
+            Assert.Equal(0, arena.UsedBytes);
+        }
+        finally { File.Delete(path); }
+    }
 }

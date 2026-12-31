@@ -22,8 +22,34 @@ public static unsafe partial class Part21<S> where S : ISchema
 
     public static StepEntityRef[] Resolve(StepArena arena, string path, out StepHeader header, StepResolveOptions options = null)
     {
-        using var file = new MappedInput(path);
-        return Resolve(arena, file.Address, file.Length, out header, options);
+        using var stream = File.OpenRead(path);
+        return Resolve(arena, stream, out header, options);
+    }
+
+    // Leave the caller's stream open. A forward-only source needs a seekable
+    // backing store for the second pass, bounded by disk rather than managed RAM.
+    public static StepEntityRef[] Resolve(StepArena arena, Stream input, out StepHeader header, StepResolveOptions options = null)
+    {
+        if (input is FileStream fs && fs.CanSeek)
+        {
+            if (fs.Position >= fs.Length) throw new FormatException("Empty STEP stream");
+            using var file = new MappedInput(fs);
+            var result = Resolve(arena, file.Address + fs.Position, file.Length - fs.Position, out header, options);
+            fs.Position = file.Length;
+            return result;
+        }
+        if (input is MemoryStream memory && memory.TryGetBuffer(out var segment))
+        {
+            if (memory.Position >= memory.Length) throw new FormatException("Empty STEP stream");
+            var result = Resolve(arena, segment.AsSpan((int)memory.Position), out header, options);
+            memory.Position = memory.Length;
+            return result;
+        }
+        using var temporary = new FileStream(Path.Combine(Path.GetTempPath(), Path.GetRandomFileName()),
+            FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None, 65536, FileOptions.DeleteOnClose);
+        input.CopyTo(temporary);
+        temporary.Position = 0;
+        return Resolve(arena, temporary, out header, options);
     }
 
     public static StepEntityRef[] Resolve(StepArena arena, ReadOnlySpan<byte> input) => Resolve(arena, input, out _);
@@ -54,8 +80,16 @@ public static unsafe partial class Part21<S> where S : ISchema
         var dataEnd = end;
         List<StepEntityRef> rows = [];
         List<StepEntityRef> parts = [];
-        while (r.Peek() == '#')
+        while (true)
         {
+            if (r.Peek() != '#')
+            {
+                r.ExpectSection("ENDSEC"u8);
+                r.Peek();
+                if (!r.rest.StartsWith("DATA"u8)) break;
+                r.Data();
+                continue;
+            }
             int id = r.Header();
             bool local = r.Take('(');
             parts.Clear();
@@ -82,12 +116,22 @@ public static unsafe partial class Part21<S> where S : ISchema
             rows.Add(root);
             Window(ref r, start, length, ref end);
         }
-        if (!r.Section("ENDSEC"u8)) throw r.Expected("ENDSEC;");
+        if (header != null || !r.rest.IsEmpty)
+        {
+            r.ExpectSection("END-ISO-10303-21"u8);
+            r.Peek();
+            if (!r.rest.IsEmpty || end != length) throw r.Expected("end of exchange file");
+        }
         r.rest = data;
         end = dataEnd;
         foreach (var root in rows)
         {
             Window(ref r, start, length, ref end);
+            while (r.Peek() != '#')
+            {
+                r.ExpectSection("ENDSEC"u8);
+                r.Data();
+            }
             r.Header();
             if (root.IsComplex)
             {
