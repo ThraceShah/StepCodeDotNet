@@ -12,6 +12,7 @@ internal sealed partial class Emitter
     private void SchemaCode(string name)
     {
         Line("public sealed unsafe class Model : ISchema {");
+        Constraints();
         Line("public static InverseAttribute[] Inverses { get; } = [");
         foreach (var x in s.Inverses)
             Line($"new(\"{x.Owner}\",\"{x.Name}\",\"{x.Source}\",\"{x.Attribute}\",{Visitor(x.Owner)}.Matches,{Visitor(x.Source)}.Matches),");
@@ -109,6 +110,8 @@ internal sealed partial class Emitter
                 Line($"if(Ascii.EqualsIgnoreCase(name,{Token(m)})) {{ var tag=r.Arena.Make<{Visitor(m)}>(); tag.Value=R{Codec(m)}(ref r); r.Require(')'); return new(tag); }}");
             Line("throw r.Expected(\"SELECT tag\");");
         }
+        else if (s.Aliases.TryGetValue(t, out var alias) && !s.Scalars.ContainsValue(alias))
+            Line($"if(r.Compatible && r.OpenType({Token(alias)})) {{ var v=r.{Primitive(t)}(); r.Require(')'); return v; }} return r.{Primitive(t)}();");
         else Line($"return r.{Primitive(t)}();");
         Line("}");
 

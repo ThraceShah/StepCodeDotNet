@@ -81,4 +81,34 @@ public unsafe class IndustrialTests
         Assert.Equal(2, Part21<Model>.Resolve(a, b.WrittenSpan, out _, new(true)).Length);
         Assert.Throws<FormatException>(() => Part21<Model>.Resolve(a, "DATA;#1=EXT(#2);ENDSEC;"u8, out _, new(true)));
     }
+
+    [Fact]
+    public void NarrowingUsesSingleInheritedSlot()
+    {
+        using var a = new StepArena();
+        Assert.Equal("left", Assert.Single(Model.Redeclarations).Type);
+        var graph = Part21<Model>.Resolve(a, "DATA;#1=LEFT_LINK(#2);#2=LEFT(1,'l');ENDSEC;"u8);
+        Assert.True(graph[0].As<LinkVisitor>().target.Is<LeftVisitor>());
+        var derived = graph[0].As<Left_linkVisitor>();
+        derived.target = a.Make<RightVisitor>(3);
+        Assert.Throws<InvalidOperationException>(() => Part21<Model>.Write(new ArrayBufferWriter<byte>(), [derived, derived.target]));
+        Assert.Throws<FormatException>(() => Part21<Model>.Resolve(a,
+            "DATA;#1=(LEFT_LINK() LINK(#2));#2=RIGHT(1,2);ENDSEC;"u8));
+    }
+
+    [Fact]
+    public void ComplexCombinations()
+    {
+        using var a = new StepArena();
+        var graph = Part21<Model>.Resolve(a, """
+            DATA;#1=(COLOURED() ROUND_SHAPE() SHAPE());
+            #2=(ROUND_SHAPE() SHAPE() SQUARE_SHAPE());
+            #3=(COLOURED() SHAPE());ENDSEC;
+            """u8);
+        Assert.Null(Part21<Model>.CombinationError(graph[0]));
+        Assert.NotNull(Part21<Model>.CombinationError(graph[1]));
+        Assert.NotNull(Part21<Model>.CombinationError(graph[2]));
+        Assert.Throws<FormatException>(() => Part21<Model>.Resolve(a,
+            "DATA;#1=SHAPE();ENDSEC;"u8, out _, new(ValidateCombinations: true)));
+    }
 }

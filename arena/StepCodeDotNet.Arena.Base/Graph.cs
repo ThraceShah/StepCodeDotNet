@@ -2,7 +2,7 @@ using System.Buffers;
 
 namespace StepCodeDotNet.Arena;
 
-public sealed record StepWriteOptions(bool Renumber = false, bool IncludeReferences = false, bool Compatible = false);
+public sealed record StepWriteOptions(bool Renumber = false, bool IncludeReferences = false, bool Compatible = false, bool ValidateCombinations = false);
 public sealed record InverseAttribute(string Owner, string Name, string Source, string Attribute,
     Func<StepEntityRef, bool> AcceptsTarget, Func<StepEntityRef, bool> AcceptsSource);
 

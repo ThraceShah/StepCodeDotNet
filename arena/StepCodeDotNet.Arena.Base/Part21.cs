@@ -5,6 +5,8 @@ namespace StepCodeDotNet.Arena;
 
 public interface ISchema
 {
+    static abstract Redeclaration[] Redeclarations { get; }
+    static abstract string Check(StepEntityRef e, ushort kind, bool combination);
     static abstract InverseAttribute[] Inverses { get; }
     static abstract ushort Id { get; }
     static abstract ReadOnlySpan<byte> Name { get; }
@@ -93,6 +95,13 @@ public static unsafe partial class Part21<S> where S : ISchema
                 r.Require(')');
             }
             else ReadPart(ref r, root, root);
+            if (Check(root, false) is string error)
+            {
+                if (!r.Compatible) throw r.Expected(error);
+                r.Notice(ResolutionKind.Narrowing, error);
+            }
+            if (options?.ValidateCombinations == true && CombinationError(root) is string violation)
+                throw r.Expected(violation);
             r.Require(';');
         }
         return rows.ToArray();
@@ -139,6 +148,10 @@ public static unsafe partial class Part21<S> where S : ISchema
         }
         foreach (var root in graph)
         {
+            if (!w.Compatible && Check(root, false) is string error)
+                throw new InvalidOperationException(error);
+            if (options?.ValidateCombinations == true && CombinationError(root) is string violation)
+                throw new InvalidOperationException(violation);
             w.Raw("#"u8);
             w.Integer(w.Id(root));
             w.Raw("="u8);
