@@ -1,1 +1,4 @@
 *.stp binary
+# Preserve upstream license formatting, including CRLF and space-only lines.
+FreeCAD-LICENSE.txt -text whitespace=cr-at-eol
+OCCT-LICENSE.txt -text whitespace=-blank-at-eol
