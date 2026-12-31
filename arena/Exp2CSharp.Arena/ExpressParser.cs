@@ -1,11 +1,11 @@
 namespace ArenaGen;
 
 // Single-schema long forms. Parse the storage declarations used by Part 21.
-// Expressions (including constraints and executable declarations) are opaque.
+// WHERE and executable expressions are opaque.
 internal sealed class ExpressParser(string source)
 {
     private readonly Schema schema = new();
-    private readonly Dictionary<string, string> aliases = [];
+    private Dictionary<string, string> aliases => schema.Aliases;
     private int position;
     private string token = "";
 
@@ -112,7 +112,8 @@ internal sealed class ExpressParser(string source)
         {
             if (Take("entity")) Entity();
             else if (Take("type")) TypeDeclaration();
-            else if (token is "function" or "rule" or "procedure" or "constant" or "subtype_constraint")
+            else if (Take("subtype_constraint")) SubtypeConstraint();
+            else if (token is "function" or "rule" or "procedure" or "constant")
             {
                 string start = token, end = "end_" + token;
                 int depth = 0;
@@ -199,6 +200,7 @@ internal sealed class ExpressParser(string source)
         }
         else
         {
+            if (token is "list" or "set" or "array" or "bag") schema.CollectionKinds[name] = token;
             string type = DataType();
             if (type.StartsWith("List<", StringComparison.Ordinal)) schema.Aggregates.Add(name, type[5..^1]);
             else aliases.Add(name, type);
@@ -227,13 +229,66 @@ internal sealed class ExpressParser(string source)
         return primitive;
     }
 
+    private void SubtypeConstraint()
+    {
+        Identifier();
+        Require("for");
+        string owner = Identifier();
+        Require(";");
+        while (!Take("end_subtype_constraint"))
+        {
+            if (Take("abstract")) { Require("supertype"); schema.Abstract.Add(owner); }
+            else if (Take("total_over"))
+                schema.Constraints.Add((owner, "(" + string.Join("|", Names().Select(Term)) + ")", true));
+            else schema.Constraints.Add((owner, Expression(), false));
+            Require(";");
+        }
+    }
+
+    private static string Term(string name) => $"new Combination(e.Is<{char.ToUpperInvariant(name[0]) + name[1..]}Visitor>())";
+
+    private string Expression()
+    {
+        var left = Conjunction();
+        while (Take("andor")) left = $"({left}|{Conjunction()})";
+        return left;
+    }
+
+    private string Conjunction()
+    {
+        var left = Factor();
+        while (Take("and")) left = $"({left}&{Factor()})";
+        return left;
+    }
+
+    private string Factor()
+    {
+        if (Take("oneof"))
+        {
+            Require("(");
+            var first = Expression();
+            while (Take(",")) first = $"({first}^{Expression()})";
+            Require(")");
+            return first;
+        }
+        if (!Take("(")) return Term(Identifier());
+        var inner = Expression();
+        Require(")");
+        return inner;
+    }
+
     private void Entity()
     {
         string name = Identifier();
         string[] parents = [];
         while (!Take(";"))
         {
-            if (Take("subtype"))
+            if (Take("abstract")) schema.Abstract.Add(name);
+            else if (Take("supertype"))
+            {
+                if (Take("of")) schema.Constraints.Add((name, Expression(), false));
+            }
+            else if (Take("subtype"))
             {
                 Require("of");
                 parents = Names();
@@ -246,10 +301,11 @@ internal sealed class ExpressParser(string source)
         {
             // A qualified redeclaration narrows an existing inherited slot.
             bool redeclared = Take("self");
+            string owner = null;
             if (redeclared)
             {
                 Require("\\");
-                Identifier();
+                owner = Identifier();
                 Require(".");
             }
             List<string> names = [];
@@ -258,9 +314,25 @@ internal sealed class ExpressParser(string source)
             bool optional = Take("optional");
             var type = DataType();
             Require(";");
-            if (!redeclared)
+            if (redeclared) schema.Narrow.Add((name, owner, names.Single()), type);
+            else
                 foreach (var attribute in names) attributes.Add(new(attribute, type, optional));
         }
+        if (Take("derive"))
+            while (token is not ("inverse" or "unique" or "where" or "end_entity")) Through(";");
+        if (Take("inverse"))
+            while (token is not ("unique" or "where" or "end_entity"))
+            {
+                string inverse = Identifier();
+                Require(":");
+                string from = DataType();
+                if (from.StartsWith("List<")) from = from[5..^1];
+                Require("for");
+                string attribute = Identifier();
+                if (Take(".")) attribute = Identifier();
+                Require(";");
+                schema.Inverses.Add((name, inverse, from, attribute));
+            }
         Through("end_entity");
         schema.Entities.Add(name, new(parents, attributes.ToArray()));
     }

@@ -12,6 +12,13 @@ internal sealed partial class Emitter
     private void SchemaCode(string name)
     {
         Line("public sealed unsafe class Model : ISchema {");
+        Constraints();
+        string extensions = s.Extensions.Count == 0 ? "false" : "kind is " + string.Join(" or ", s.Extensions.Select(x => kinds[x]));
+        Line($"public static bool IsExtension(ushort kind) => {extensions};");
+        Line("public static InverseAttribute[] Inverses { get; } = [");
+        foreach (var x in s.Inverses)
+            Line($"new(\"{x.Owner}\",\"{x.Name}\",\"{x.Source}\",\"{x.Attribute}\",{Visitor(x.Owner)}.Matches,{Visitor(x.Source)}.Matches),");
+        Line("];");
         Line($"public static ushort Id {{ get; }}=StepRawHeader.RegisterSchema(); public static ReadOnlySpan<byte> Name=>{Token(name)};");
         Line("public static StepEntityRef Allocate(StepArena a,int id,ReadOnlySpan<byte> name,bool local) { switch(StepReader.Key(name)) {");
         // Local layouts never bind directly as flat roots. Reserve schema id zero for them.
@@ -56,6 +63,7 @@ internal sealed partial class Emitter
         int i = 0;
         foreach (var f in local ? Local(t) : ParentsFirst(t).SelectMany(Local))
         {
+            if (!read) Line($"w.Field=\"{f.Attribute.Name}\";");
             string slot = "item->" + f.Key;
             int c = Codec(f.Attribute.Type);
             if (i++ > 0) Line(read ? "r.Require(',');" : "w.Raw(\",\"u8);");
@@ -73,7 +81,10 @@ internal sealed partial class Emitter
         if (Element(t) is string element)
         {
             Line($"var a=r.Arena.Array<{TypeOf(element)}>(r.OpenArray());");
-            Line($"for(int j=0;j<a.Length;j++) {{ if(j!=0) r.Require(','); a[j]=R{Codec(element)}(ref r); }} r.Require(')'); return a;");
+            Line("for(int j=0;j<a.Length;j++) { if(j!=0) r.Require(',');");
+            if (s.Entities.ContainsKey(element) || s.Selects.ContainsKey(element))
+                Line($"if(r.Compatible && r.Take('$')) {{ r.Notice(ResolutionKind.MissingElement,\"{element}\"); continue; }}");
+            Line($"a[j]=R{Codec(element)}(ref r); }} r.Require(')'); return a;");
         }
         else if (s.Enums.TryGetValue(t, out var values))
         {
@@ -84,17 +95,47 @@ internal sealed partial class Emitter
         else if (s.Entities.ContainsKey(t)) Line($"return r.Entity<{Visitor(t)}>();");
         else if (s.Selects.ContainsKey(t))
         {
-            Line($"if(r.Peek()=='#') return r.Entity<{type}>().As<{type}>(); var name=r.Name(); r.Require('(');");
+            Line($"if(r.Peek()=='#') return new(r.Entity<{type}>(),r.Compatible);");
+            foreach (var m in Members(t).Where(m => !s.Entities.ContainsKey(m)))
+            {
+                string guard = Element(m) != null ? "r.Peek()=='('" :
+                    s.Enums.ContainsKey(m) ? "(" + string.Join(" || ", s.Enums[m].Select(x => $"r.IsEnum({Token(x)})")) + ")" :
+                    Primitive(m) switch
+                    {
+                        "Real" => "r.Peek() is '+' or '-' or >= '0' and <= '9'",
+                        "Integer" => "r.IsInteger()",
+                        "Text" => "r.Peek()==39",
+                        "Binary" => "r.Peek()==34",
+                        _ => "r.Peek()=='.'"
+                    };
+                if (t == "measure_value" && Element(m) == null && !s.Enums.ContainsKey(m)
+                    && Primitive(m) == "Real" && Members(t).Count() > 1)
+                {
+                    if (!m.EndsWith("_measure")) continue;
+                    string unit = m[..^8] + "_unit";
+                    if (!s.Entities.ContainsKey(unit)) continue;
+                    guard = $"({guard}) && r.FollowedByUnit<{Visitor(unit)}>()";
+                }
+                Line($"if(r.Compatible && ({guard})) {{ var tag=r.Arena.Make<{Visitor(m)}>(); tag.Value=R{Codec(m)}(ref r); r.Notice(ResolutionKind.InferredSelect,\"{m}\"); return new(tag); }}");
+            }
+            Line("var name=r.Name(); r.Require('(');");
             foreach (var m in Members(t).Where(m => !s.Entities.ContainsKey(m)))
                 Line($"if(Ascii.EqualsIgnoreCase(name,{Token(m)})) {{ var tag=r.Arena.Make<{Visitor(m)}>(); tag.Value=R{Codec(m)}(ref r); r.Require(')'); return new(tag); }}");
             Line("throw r.Expected(\"SELECT tag\");");
         }
+        else if (s.Aliases.TryGetValue(t, out var alias) && !s.Scalars.ContainsValue(alias))
+            Line($"if(r.Compatible && r.OpenType({Token(alias)})) {{ r.Notice(ResolutionKind.Alias,\"{alias}\"); var v=r.{Primitive(t)}(); r.Require(')'); return v; }} return r.{Primitive(t)}();");
         else Line($"return r.{Primitive(t)}();");
         Line("}");
 
         Line($"private static void W{i}(ref StepWriter w,{type} x) {{");
         if (Element(t) is string item)
-            Line($"w.Raw(\"(\"u8); for(int j=0;j<x.Length;j++) {{ if(j!=0) w.Raw(\",\"u8); W{Codec(item)}(ref w,x[j]); }} w.Raw(\")\"u8);");
+        {
+            Line("w.Raw(\"(\"u8); for(int j=0;j<x.Length;j++) { if(j!=0) w.Raw(\",\"u8);");
+            if (s.Entities.ContainsKey(item) || s.Selects.ContainsKey(item))
+                Line("if(w.Compatible && x[j].Raw==null) { w.Raw(\"$\"u8); continue; }");
+            Line($"W{Codec(item)}(ref w,x[j]); }} w.Raw(\")\"u8);");
+        }
         else if (s.Enums.TryGetValue(t, out var values))
         {
             Line("switch(x) {");
@@ -102,12 +143,12 @@ internal sealed partial class Emitter
             Line("default: throw new InvalidOperationException(); }");
         }
         else if (s.Entities.ContainsKey(t))
-            Line($"if(!x.Is<{Visitor(t)}>()) throw new InvalidOperationException(); w.Reference(x);");
+            Line($"if(!w.Compatible && !x.Is<{Visitor(t)}>()) throw new InvalidOperationException(); w.Reference(x);");
         else if (s.Selects.ContainsKey(t))
         {
             foreach (var m in Members(t).Where(m => !s.Entities.ContainsKey(m)))
                 Line($"if(x.Entity.Kind=={kinds[m]}) {{ w.Raw({Token(m + "(")}); W{Codec(m)}(ref w,x.As<{Visitor(m)}>().Value); w.Raw(\")\"u8); return; }}");
-            Line("w.Reference(x.Entity);");
+            Line($"if(!w.Compatible && !{type}.Matches(x.Entity)) throw new InvalidOperationException(); w.Reference(x.Entity);");
         }
         else Line($"w.{Primitive(t)}(x);");
         Line("}");

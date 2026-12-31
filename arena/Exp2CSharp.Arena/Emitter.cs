@@ -32,7 +32,7 @@ internal sealed partial class Emitter(Schema s, TextWriter output)
         if (s.Enums.ContainsKey(t)) return Pascal(t);
         return s.Scalars.GetValueOrDefault(t, t) switch
         {
-            "INTEGER" => "int",
+            "INTEGER" => "long",
             "REAL" or "NUMBER" => "double",
             "BOOLEAN" => "bool",
             "LOGICAL" => "LOGICAL",
@@ -94,7 +94,7 @@ internal sealed partial class Emitter(Schema s, TextWriter output)
         foreach (var f in fields)
         {
             var type = TypeOf(f.Attribute.Type);
-            var prop = fields.Count(x => x.Attribute.Name == f.Attribute.Name) > 1 ? f.Key : f.Attribute.Name;
+            var prop = fields.Count(x => x.Attribute.Name == f.Attribute.Name) > 1 ? "attr_" + f.Key : f.Attribute.Name;
             Line($"private readonly {type}* {f.Key};");
             Line($"public {type} @{prop} {{ get => *{f.Key}; set {{ *{f.Key}=value; ((Slot<{type}>*){f.Key})->Marker=0; }} }}");
             Line($"public char Marker_{prop} => (char)((Slot<{type}>*){f.Key})->Marker;");
@@ -147,6 +147,7 @@ internal sealed partial class Emitter(Schema s, TextWriter output)
         Line($"public static implicit operator StepEntityRef({v} visitor) => visitor.Entity;");
         Line($"public static bool Matches(StepEntityRef e)=>{string.Join(" || ", Members(t).Select(m => $"e.Is<{Visitor(m)}>()"))};");
         Line($"public {v}(StepEntityRef e) {{ if(!Matches(e)) throw new InvalidCastException(); Raw=e.Raw; }} public static {v} Bind(StepEntityRef e)=>new(e);");
+        Line($"internal {v}(StepEntityRef e,bool compatible) {{ if(!compatible && !Matches(e)) throw new InvalidCastException(); Raw=e.Raw; }}");
         foreach (var m in s.Selects[t].Concat(Members(t)).Distinct())
             Line($"public {v}({Visitor(m)} value):this(value.Entity) {{ }}");
         Line("public bool Is<T>() where T:unmanaged,IVisitor<T> => Entity.Is<T>();");

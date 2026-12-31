@@ -124,6 +124,7 @@ public readonly unsafe struct StepEntityRef(void* raw)
     public ushort Kind => Raw == null ? (ushort)0 : ((StepRawHeader*)Raw)->Kind;
     public ushort SchemaId => Raw == null ? (ushort)0 : ((StepRawHeader*)Raw)->SchemaId;
     public int LineId => Raw == null ? 0 : ((StepRawHeader*)Raw)->LineId;
+    public bool IsOpaque => Kind == ushort.MaxValue;
     public bool IsComplex => Raw != null && Kind == 0;
     internal ArenaSpan<StepEntityRef> Parts => IsComplex ? ((ComplexRoot*)Raw)->Parts : default;
     public int ComplexPartCount => Parts.Length;

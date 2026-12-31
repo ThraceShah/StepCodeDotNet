@@ -3,11 +3,27 @@ using System.Text;
 
 namespace StepCodeDotNet.Arena;
 
-public unsafe ref struct StepReader
+public unsafe ref partial struct StepReader
 {
     internal ReadOnlySpan<byte> rest;
     internal int id;
+    internal StepResolveOptions Options;
     internal StepReader(ReadOnlySpan<byte> input, int number = 0) { id = number; rest = input; }
+
+    public static StepReader OpenData(StepArena arena, ReadOnlySpan<byte> input)
+    {
+        var reader = new StepReader(input) { Arena = arena };
+        StepHeader.Parse(ref reader);
+        reader.Data();
+        return reader;
+    }
+
+    public bool FollowedByUnit<T>() where T : unmanaged, IVisitor<T>
+    {
+        var scan = this;
+        scan.Real();
+        return scan.Take(',') && scan.Peek() == '#' && Index.TryGetValue(scan.Reference(), out var unit) && unit.Is<T>();
+    }
 
     public readonly FormatException Expected(string what) => new($"Expected {what} in instance #{id}.");
 
@@ -143,10 +159,22 @@ public unsafe ref struct StepReader
         throw Expected("logical");
     }
 
-    public int Integer()
+    public bool IsEnum(ReadOnlySpan<byte> name)
+    {
+        var scan = this;
+        return scan.Peek() == '.' && Ascii.EqualsIgnoreCase(scan.EnumName(), name);
+    }
+
+    public bool IsInteger()
     {
         Peek();
-        if (!Utf8Parser.TryParse(rest, out int n, out int length)) throw Expected("integer");
+        return Utf8Parser.TryParse(rest, out long _, out int n) && n < rest.Length && rest[n] != 46;
+    }
+
+    public long Integer()
+    {
+        Peek();
+        if (!Utf8Parser.TryParse(rest, out long n, out int length)) throw Expected("integer");
         rest = rest[length..];
         return n;
     }
@@ -161,10 +189,10 @@ public unsafe ref struct StepReader
         while (i < rest.Length && char.IsAsciiDigit((char)rest[i])) i++;
         if (i == start) throw Expected("number");
         real = i < rest.Length && rest[i] == '.';
-        if (!real) return Integer();
+        if (!real && i - start <= 9) return Integer();
         // The writer emits integral REALs with a trailing dot. At a parameter
         // delimiter up to nine digits fit exactly, including signed zero.
-        if (i - start <= 9 && i + 1 < rest.Length && (char)rest[i + 1] is ',' or ')')
+        if (real && i - start <= 9 && i + 1 < rest.Length && (char)rest[i + 1] is ',' or ')')
         {
             int magnitude = 0;
             for (int j = start; j < i; j++) magnitude = magnitude * 10 + (rest[j] - '0');
@@ -206,9 +234,19 @@ public unsafe ref struct StepReader
         int i = 0;
         while (true)
         {
-            int end = rest[i..].IndexOf((byte)'\'');
+            int end = rest[i..].IndexOfAny((byte)'\'', (byte)'\\');
             if (end < 0) throw Expected("closing apostrophe");
-            i += end + 1;
+            i += end;
+            if (rest[i] == '\\')
+            {
+                int skip = rest[i..].StartsWith(@"\S\"u8) ? 4 :
+                    rest[i..].StartsWith(@"\\"u8) ? 2 :
+                    rest.Length - i >= 3 && rest[i+2] == '\\' ? 3 : 4;
+                if (i > rest.Length - skip) throw Expected("escape");
+                i += skip;
+                continue;
+            }
+            i++;
             if (i == rest.Length || rest[i] != '\'') break;
             i++;
         }
@@ -221,7 +259,12 @@ public unsafe ref struct StepReader
     public StepArena Arena;
     public StepEntityRef Entity<T>() where T : unmanaged, IVisitor<T>
     {
-        if (!Index.TryGetValue(Reference(), out var e) || !e.Is<T>()) throw Expected("compatible reference");
+        var e = BoundReference();
+        if (!e.Is<T>())
+        {
+            if (!Compatible) throw Expected("compatible reference");
+            Notice(ResolutionKind.RelaxedReference, typeof(T).Name);
+        }
         return e;
     }
 
@@ -251,12 +294,20 @@ public unsafe ref struct StepReader
         }
     }
 
+    internal static bool ValidBinary(ReadOnlySpan<byte> value)
+    {
+        if (value.IsEmpty || value[0] is < 48 or > 51) return false;
+        if (value.Length == 1) return value[0] == 48;
+        foreach (byte b in value[1..]) if (!char.IsAsciiHexDigit((char)b)) return false;
+        Utf8Parser.TryParse(value[1..2], out byte first, out _, 'X');
+        return first < (16 >> (value[0] - 48));
+    }
+
     public ArenaString Binary()
     {
         Require('"');
         int n = rest.IndexOf((byte)'"');
-        if (n < 1 || rest[0] is < 48 or > 51) throw Expected("binary");
-        foreach (byte b in rest[..n]) if (!char.IsAsciiHexDigit((char)b)) throw Expected("hex");
+        if (n < 1 || !ValidBinary(rest[..n])) throw Expected("binary");
         var value = Arena.Copy(rest[..n]);
         rest = rest[(n+1)..];
         return value;
@@ -268,12 +319,29 @@ public unsafe ref struct StepReader
         if (s.IndexOfAny((byte)'\'', (byte)'\\') < 0) return Arena.Copy(s);
         var buf = Arena.Array<byte>(s.Length);
         int n = 0;
+        Encoding page = Encoding.Latin1;
+        Span<byte> shifted = stackalloc byte[1];
+        Span<char> character = stackalloc char[1];
         while (!s.IsEmpty)
         {
             if (s.StartsWith("''"u8) || s.StartsWith(@"\\"u8))
             {
                 buf[n++] = s[0];
                 s = s[2..];
+            }
+            else if (s.StartsWith(@"\S\"u8))
+            {
+                if (s.Length < 4 || s[3] is < 32 or > 126) throw Expected("shift character");
+                shifted[0] = (byte)(128 + s[3]);
+                page.GetChars(shifted, character);
+                n += new Rune(character[0]).EncodeToUtf8(buf.Span[n..]);
+                s = s[4..];
+            }
+            else if (s.Length >= 4 && s.StartsWith(@"\P"u8) && s[2] is >= 65 and <= 73 && s[3] == 92)
+            {
+                page = s[2] == 65 ? Encoding.Latin1 :
+                    CodePagesEncodingProvider.Instance.GetEncoding(28591 + s[2] - 65) ?? throw Expected("ISO 8859 page");
+                s = s[4..];
             }
             else if (s[0] != '\\') { buf[n++] = s[0]; s = s[1..]; }
             else if (s.StartsWith(@"\N\"u8) || s.StartsWith(@"\F\"u8)) s = s[3..];
@@ -295,14 +363,20 @@ public unsafe ref struct StepReader
         return new(buf.Ptr, n);
     }
 
+    internal void ExpectSection(ReadOnlySpan<byte> name)
+    {
+        Peek();
+        if (!rest.StartsWith(name)) throw Expected(Encoding.ASCII.GetString(name));
+        rest = rest[name.Length..];
+        Require(';');
+    }
+
     internal void Data()
     {
-        while (Peek() != '\0')
-        {
-            if (rest.StartsWith("DATA"u8) && Section("DATA"u8)) return;
-            if (Peek() == '\'') Quoted();
-            else rest = rest[1..];
-        }
-        throw Expected("DATA;");
+        Peek();
+        if (!rest.StartsWith("DATA"u8)) throw Expected("DATA");
+        rest = rest[4..];
+        if (Peek() == '(') SkipGroup();
+        Require(';');
     }
 }

@@ -44,9 +44,9 @@ public ref partial struct StepWriter
         used++;
     }
 
-    public void Integer(int value)
+    public void Integer(long value)
     {
-        Utf8Formatter.TryFormat(value, Reserve(11), out int length);
+        Utf8Formatter.TryFormat(value, Reserve(20), out int length);
         used += length;
     }
 
@@ -84,16 +84,25 @@ public ref partial struct StepWriter
     }
 
     internal EntityIndex Index;
+    internal Dictionary<nint, int> Ids;
+    internal Action<string, StepEntityRef> Edge;
+    public string Field;
+    public bool Compatible;
+    internal unsafe int Id(StepEntityRef e) => Ids == null ? e.LineId :
+        Ids.TryGetValue((nint)e.Raw, out int id) ? id : throw new InvalidOperationException("External reference");
     public unsafe void Reference(StepEntityRef e)
     {
-        if (!Index.TryGetValue(e.LineId, out var found) || found.Raw != e.Raw)
+        if (e.Raw == null) throw new InvalidOperationException("Null reference");
+        if (Edge != null) { Edge(Field, e); return; }
+        if (Ids == null && (!Index.TryGetValue(e.LineId, out var found) || found.Raw != e.Raw))
             throw new InvalidOperationException("External reference");
         Byte((byte)'#');
-        Integer(e.LineId);
+        Integer(Id(e));
     }
     public void Marker(byte marker) => Byte(marker);
     public void Binary(ArenaString value)
     {
+        if (!StepReader.ValidBinary(value.Bytes)) throw new InvalidOperationException("Invalid binary literal");
         Byte(34);
         Raw(value.Bytes);
         Byte(34);
@@ -101,8 +110,23 @@ public ref partial struct StepWriter
     public void Text(ArenaString value)
     {
         Byte(39);
-        foreach (byte b in value.Bytes)
+        var bytes = value.Bytes;
+        while (!bytes.IsEmpty)
         {
+            byte b = bytes[0];
+            if (b >= 128)
+            {
+                if (Rune.DecodeFromUtf8(bytes, out var rune, out int count) != OperationStatus.Done)
+                    throw new InvalidOperationException("Invalid UTF-8");
+                byte digits = rune.IsBmp ? (byte)4 : (byte)8;
+                Raw(rune.IsBmp ? @"\X2\"u8 : @"\X4\"u8);
+                Utf8Formatter.TryFormat(rune.Value, Reserve(digits), out _, new StandardFormat('X', digits));
+                used += digits;
+                Raw(@"\X0\"u8);
+                bytes = bytes[count..];
+                continue;
+            }
+            bytes = bytes[1..];
             if (b is 39 or 92) Byte(b);
             if (b < 32 || b == 127)
             {

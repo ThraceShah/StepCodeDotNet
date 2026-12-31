@@ -1,0 +1,809 @@
+ap	group	file	mode	stage	opaque	extensions	shortNames	relaxed	inferred	narrowing	missing	aliases	complex	violations	error
+AP203e1	exports	nist_ftc_07_asme1_rd.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	COLOUR_RGB
+AP203e1	exports	nist_ftc_10_asme1_rb.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	COLOUR_RGB
+AP203e1	exports	nist_ftc_11_asme1_rb.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	COLOUR_RGB
+AP203e1	exports	freecad_as1-ac-214_small.stp	strict	ok	0	0	0	0	0	0	0	0	14	0	-
+AP203e1	dodgy	zellyn_M129.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected compatible reference in instance #30.
+AP203e1	dodgy	zellyn_P013.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP203e1	dodgy	zellyn_Lh050.stp	strict	ok	0	0	0	0	0	0	0	0	0	0	-
+AP203e1	dodgy	zellyn_Ad118.stp	strict	ok	0	0	0	0	0	0	0	0	0	0	-
+AP203e1	dodgy	zellyn_M135.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected compatible reference in instance #500.
+AP203e1	dodgy	zellyn_M127.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	DOCUMENT_FILE
+AP203e1	dodgy	zellyn_M131.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected compatible reference in instance #32.
+AP203e1	exports	steptools_ap203_tork.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected keyword in instance #12834.
+AP203e1	exports	steptools_ap203_clip.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	APPCNT
+AP203e1	exports	steptools_ap203_ph4m3-st.stp	strict	ok	0	0	0	0	0	0	0	0	206	0	-
+AP203e1	exports	steptools_ap203_st203-bapl.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected keyword in instance #43979.
+AP203e1	exports	steptools_ap203_cubsomcy.stp	strict	ok	0	0	0	0	0	0	0	0	5	0	-
+AP203e1	exports	steptools_ap203_gear.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected keyword in instance #5.
+AP203e1	exports	steptools_ap203_moon_buggy_asm.stp	strict	ok	0	0	0	0	0	0	0	0	128	0	-
+AP203e1	exports	brlcad_ap203_usage_semantics.stp	strict	ok	0	0	0	0	0	0	0	0	6	0	-
+AP203e1	exports	brlcad_ap203_complex_effectivity.stp	strict	ok	0	0	0	0	0	0	0	0	1	0	-
+AP203e1	exports	brlcad_ap203_bounded_surface_curves.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP203e1	exports	brlcad_ap203_bezier_offset_wireframe.stp	strict	ok	0	0	0	0	0	0	0	0	5	0	-
+AP203e1	exports	opencascade-dataset_bug24024_slow_import.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	DRAUGHTING_PRE_DEFINED_COLOUR
+AP203e1	exports	brlcad_ap203_appendix_j_multiple_sdr.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP203e1	stress	oxideav-step_faceted.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP203e1	exports	brlcad_ap203_toroidal_band_profile_seam.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP203e1	exports	cadtokens_sample.stp	strict	ok	0	0	0	0	0	0	0	0	46	0	-
+AP203e1	exports	opencascade-dataset_trj8_k1-ac-203.stp	strict	ok	0	0	0	0	0	0	0	0	16	0	-
+AP203e1	exports	opencascade-dataset_OCC22459-TEST2.stp	strict	ok	0	0	0	0	0	0	0	0	5	0	-
+AP203e1	exports	nist_ftc_07_asme1_rd.stp	compatible	ok	9	0	0	0	0	0	0	0	11	0	-
+AP203e1	exports	nist_ftc_10_asme1_rb.stp	compatible	ok	33	0	0	0	0	0	0	0	10	0	-
+AP203e1	exports	nist_ftc_11_asme1_rb.stp	compatible	ok	9	0	0	0	0	0	0	0	10	0	-
+AP203e1	exports	freecad_as1-ac-214_small.stp	compatible	ok	0	0	0	0	0	0	0	0	14	0	-
+AP203e1	dodgy	zellyn_M129.stp	compatible	resolve	0	0	0	7	0	0	0	0	0	0	Expected ''' in instance #604.
+AP203e1	dodgy	zellyn_P013.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP203e1	dodgy	zellyn_Lh050.stp	compatible	ok	0	0	0	0	0	0	0	0	0	0	-
+AP203e1	dodgy	zellyn_Ad118.stp	compatible	ok	0	0	0	0	0	0	0	0	0	0	-
+AP203e1	dodgy	zellyn_M135.stp	compatible	resolve	0	0	0	5	0	0	0	0	0	0	Expected ''' in instance #604.
+AP203e1	dodgy	zellyn_M127.stp	compatible	resolve	2	0	0	1	0	0	0	0	0	0	Expected ''' in instance #24.
+AP203e1	dodgy	zellyn_M131.stp	compatible	resolve	0	0	0	6	0	0	0	0	0	0	Expected ''' in instance #604.
+AP203e1	exports	steptools_ap203_tork.stp	compatible	ok	0	0	0	0	242	0	0	0	1173	0	-
+AP203e1	exports	steptools_ap203_clip.stp	compatible	ok	0	0	1605	0	78	0	0	0	6	0	-
+AP203e1	exports	steptools_ap203_ph4m3-st.stp	compatible	ok	0	0	0	0	0	0	0	0	206	0	-
+AP203e1	exports	steptools_ap203_st203-bapl.stp	compatible	ok	0	0	0	0	14	0	0	0	5	0	-
+AP203e1	exports	steptools_ap203_cubsomcy.stp	compatible	ok	0	0	0	0	0	0	0	0	5	0	-
+AP203e1	exports	steptools_ap203_gear.stp	compatible	ok	0	0	0	0	138	0	0	0	6	0	-
+AP203e1	exports	steptools_ap203_moon_buggy_asm.stp	compatible	ok	0	0	0	0	0	0	0	0	128	0	-
+AP203e1	exports	brlcad_ap203_usage_semantics.stp	compatible	ok	0	0	0	0	0	0	0	0	6	0	-
+AP203e1	exports	brlcad_ap203_complex_effectivity.stp	compatible	ok	0	0	0	0	0	0	0	0	1	0	-
+AP203e1	exports	brlcad_ap203_bounded_surface_curves.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP203e1	exports	brlcad_ap203_bezier_offset_wireframe.stp	compatible	ok	0	0	0	0	0	0	0	0	5	0	-
+AP203e1	exports	opencascade-dataset_bug24024_slow_import.stp	compatible	ok	9	0	0	0	0	0	0	0	10	0	-
+AP203e1	exports	brlcad_ap203_appendix_j_multiple_sdr.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP203e1	stress	oxideav-step_faceted.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP203e1	exports	brlcad_ap203_toroidal_band_profile_seam.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP203e1	exports	cadtokens_sample.stp	compatible	ok	0	0	0	0	0	0	0	0	46	0	-
+AP203e1	exports	opencascade-dataset_trj8_k1-ac-203.stp	compatible	ok	0	0	0	0	0	0	0	0	16	0	-
+AP203e1	exports	opencascade-dataset_OCC22459-TEST2.stp	compatible	ok	0	0	0	0	0	0	0	0	5	0	-
+AP203e2	exports	nist_ctc_01_asme1_rd.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected compatible reference in instance #14.
+AP203e2	exports	nist_ctc_02_asme1_rc.stp	strict	ok	0	0	0	0	0	0	0	0	40	0	-
+AP203e2	exports	nist_ctc_03_asme1_rc.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected compatible reference in instance #14.
+AP203e2	exports	nist_ctc_04_asme1_rd.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP203e2	exports	nist_ctc_05_asme1_rd.stp	strict	ok	0	0	0	0	0	0	0	0	25	0	-
+AP203e2	exports	nist_ftc_06_asme1_rd.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected compatible reference in instance #14.
+AP203e2	exports	nist_ftc_08_asme1_rc.stp	strict	ok	0	0	0	0	0	0	0	0	5	0	-
+AP203e2	exports	nist_ftc_09_asme1_rd.stp	strict	ok	0	0	0	0	0	0	0	0	14	0	-
+AP203e2	exports	nist_ctc_01_asme1_ap203.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected compatible reference in instance #220.
+AP203e2	exports	nist_ctc_02_asme1_ap203.stp	strict	ok	0	0	0	0	0	0	0	0	31	0	-
+AP203e2	exports	nist_ctc_03_asme1_ap203.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected compatible reference in instance #229.
+AP203e2	exports	nist_ctc_04_asme1_ap203.stp	strict	ok	0	0	0	0	0	0	0	0	5	0	-
+AP203e2	exports	nist_ctc_05_asme1_ap203.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected compatible reference in instance #134.
+AP203e2	exports	nist-d2mi-models_827-9999-907.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected compatible reference in instance #20.
+AP203e2	exports	nist-d2mi-models_827-9999-905.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected compatible reference in instance #20.
+AP203e2	exports	nist-d2mi-models_827-9999-908.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected compatible reference in instance #20.
+AP203e2	exports	nist-d2mi-models_827-9999-906.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected compatible reference in instance #20.
+AP203e2	dodgy	zellyn_Lh052.stp	strict	ok	0	0	0	0	0	0	0	0	0	0	-
+AP203e2	exports	occt-import-js_io1-tu-203.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected declared entity PRODUCT_CATEGORY_RELATIONSHIP in instance #13.
+AP203e2	exports	occt-import-js_as1-tu-203.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected declared entity PRODUCT_CATEGORY_RELATIONSHIP in instance #13.
+AP203e2	exports	brlcad_ap203e2_csg.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP203e2	exports	brlcad_ap203e2_swept_solids.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP203e2	exports	occt-import-js_s1-tu-203.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected declared entity PRODUCT_CATEGORY_RELATIONSHIP in instance #13.
+AP203e2	exports	brlcad_ap203e2_mapped_assembly.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP203e2	exports	nist_ctc_01_asme1_rd.stp	compatible	ok	0	0	0	2	0	0	0	0	5	0	-
+AP203e2	exports	nist_ctc_02_asme1_rc.stp	compatible	ok	0	0	0	0	0	0	0	0	40	0	-
+AP203e2	exports	nist_ctc_03_asme1_rc.stp	compatible	ok	0	0	0	2	0	0	0	0	6	0	-
+AP203e2	exports	nist_ctc_04_asme1_rd.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP203e2	exports	nist_ctc_05_asme1_rd.stp	compatible	ok	0	0	0	0	0	0	0	0	25	0	-
+AP203e2	exports	nist_ftc_06_asme1_rd.stp	compatible	ok	0	0	0	2	0	0	0	0	6	0	-
+AP203e2	exports	nist_ftc_08_asme1_rc.stp	compatible	ok	0	0	0	0	0	0	0	0	5	0	-
+AP203e2	exports	nist_ftc_09_asme1_rd.stp	compatible	ok	0	0	0	0	0	0	0	0	14	0	-
+AP203e2	exports	nist_ctc_01_asme1_ap203.stp	compatible	ok	0	0	0	2	0	0	0	0	7	0	-
+AP203e2	exports	nist_ctc_02_asme1_ap203.stp	compatible	ok	0	0	0	0	0	0	0	0	31	0	-
+AP203e2	exports	nist_ctc_03_asme1_ap203.stp	compatible	ok	0	0	0	2	0	0	0	0	10	0	-
+AP203e2	exports	nist_ctc_04_asme1_ap203.stp	compatible	ok	0	0	0	0	0	0	0	0	5	0	-
+AP203e2	exports	nist_ctc_05_asme1_ap203.stp	compatible	ok	0	0	0	2	0	0	0	0	14	0	-
+AP203e2	exports	nist-d2mi-models_827-9999-907.stp	compatible	ok	0	0	0	2	0	0	0	0	6	0	-
+AP203e2	exports	nist-d2mi-models_827-9999-905.stp	compatible	ok	0	0	0	2	0	0	0	0	6	0	-
+AP203e2	exports	nist-d2mi-models_827-9999-908.stp	compatible	ok	0	0	0	2	0	0	0	0	6	0	-
+AP203e2	exports	nist-d2mi-models_827-9999-906.stp	compatible	ok	0	0	0	2	0	0	0	0	6	0	-
+AP203e2	dodgy	zellyn_Lh052.stp	compatible	ok	0	0	0	0	0	0	0	0	0	0	-
+AP203e2	exports	occt-import-js_io1-tu-203.stp	compatible	ok	0	1	0	1	0	0	0	0	35	0	-
+AP203e2	exports	occt-import-js_as1-tu-203.stp	compatible	ok	0	9	0	0	0	0	0	0	114	0	-
+AP203e2	exports	brlcad_ap203e2_csg.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP203e2	exports	brlcad_ap203e2_swept_solids.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP203e2	exports	occt-import-js_s1-tu-203.stp	compatible	ok	0	13	0	0	0	0	0	0	30	0	-
+AP203e2	exports	brlcad_ap203e2_mapped_assembly.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	adafruit_Laser_Diode.stp	strict	ok	0	0	0	0	0	0	0	0	15	0	-
+AP214	exports	adafruit_2000mAh_Battery.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_2278_RGB_Matrix_4mm.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_2719_OLED_2.4in.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_5128_MacroPad_RP2040-bottom-plate.stp	strict	ok	0	0	0	0	0	0	0	0	11	0	-
+AP214	exports	adafruit_5413_Mag_Connector_5-pin_Straight_Pins_.stp	strict	ok	0	0	0	0	0	0	0	0	15	0	-
+AP214	exports	kicad_BatteryHolder_Keystone_103_1x20mm.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_PinHeader_1x02_P1.27mm_Vertical_SMD_Pin1Right.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Crystal_HC52-6mm_Horizontal_1EP_style1.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected declared entity MECHANICAL_CONTEXT in instance #8.
+AP214	exports	kicad_Potentiometer_Bourns_3266W_Vertical.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	adafruit_2629_D-Ring_Tripod_Mount.stp	strict	ok	0	0	0	0	0	0	0	0	27	0	-
+AP214	exports	adafruit_6118_USB-C_HDMI_Extension_Cable.stp	strict	ok	0	0	0	0	0	0	0	0	67	0	-
+AP214	exports	stepcode_io1-cm-214.stp	strict	ok	0	0	0	0	0	0	0	0	25	0	-
+AP214	exports	stepcode_dm1-id-214.stp	strict	ok	0	0	0	0	0	0	0	0	80	0	-
+AP214	exports	stepcode_HEAD.stp	strict	ok	0	0	0	0	0	0	0	0	11	0	-
+AP214	exports	stepcode_as1-oc-214.stp	strict	ok	0	0	0	0	0	0	0	0	403	0	-
+AP214	exports	stepcode_sg1-c5-214.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	stepcode_HEAD_FRONT.stp	strict	ok	0	0	0	0	0	0	0	0	5	0	-
+AP214	exports	stepcode_FOOT.stp	strict	ok	0	0	0	0	0	0	0	0	11	0	-
+AP214	exports	stepcode_MAINBODY.stp	strict	ok	0	0	0	0	0	0	0	0	11	0	-
+AP214	exports	stepcode_TAIL.stp	strict	ok	0	0	0	0	0	0	0	0	12	0	-
+AP214	exports	stepcode_s1-c5-214.stp	strict	ok	0	0	0	0	0	0	0	0	18	0	-
+AP214	exports	stepcode_FOOT_FRONT_000.stp	strict	ok	0	0	0	0	0	0	0	0	5	0	-
+AP214	exports	stepcode_FOOT_BACK_000.stp	strict	ok	0	0	0	0	0	0	0	0	5	0	-
+AP214	exports	stepcode_TAIL_TURBINE.stp	strict	ok	0	0	0	0	0	0	0	0	5	0	-
+AP214	exports	stepcode_TAIL_MIDDLE_PART.stp	strict	ok	0	0	0	0	0	0	0	0	5	0	-
+AP214	exports	stepcode_HEAD_BACK.stp	strict	ok	0	0	0	0	0	0	0	0	5	0	-
+AP214	exports	stepcode_MAINBODY_FRONT.stp	strict	ok	0	0	0	0	0	0	0	0	5	0	-
+AP214	exports	stepcode_MAINBODY_BACK.stp	strict	ok	0	0	0	0	0	0	0	0	5	0	-
+AP214	exports	freecad_as1-ac-214.stp	strict	ok	0	0	0	0	0	0	0	0	26	0	-
+AP214	exports	freecad_geometry_out.stp	strict	ok	0	0	0	0	0	0	0	0	5	0	-
+AP214	exports	occt_screw.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected declared entity MECHANICAL_CONTEXT in instance #3.
+AP214	exports	occt_linkrods.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected declared entity MECHANICAL_CONTEXT in instance #3.
+AP214	exports	cadquery_red_cube_blue_cylinder.stp	strict	ok	0	0	0	0	0	0	0	0	5	0	-
+AP214	exports	adafruit_2831_Photo_Transistor_Light_Sensor.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected compatible reference in instance #11.
+AP214	exports	adafruit_5360_Mag_Connector_3-pin_Right_Angle_Pads_.stp	strict	ok	0	0	0	0	0	0	0	0	13	0	-
+AP214	exports	adafruit_328_2500mAh_battery.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_3104_3105_Mini_Illuminated_Momentary_Pushbutton_v7.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_1781_2200mAh_Battery.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_1501_Trinket_5V.stp	strict	ok	0	0	0	0	0	0	0	0	13	0	-
+AP214	exports	adafruit_1680_5in_TFT_Display.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_1982_MPR121.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_67_9V_battery_holder.stp	strict	ok	0	0	0	0	0	0	0	0	15	0	-
+AP214	exports	adafruit_1570_100mAh_Lipo_Battery.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_1578_500mAh_battery.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_353_6600mAh_Battery.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_1317_150mAh_Lipo_Battery.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_1608_perma-proto_quarter.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_610_DC_Jack.stp	strict	ok	0	0	0	0	0	0	0	0	9	0	-
+AP214	exports	adafruit_5412_Mag_Connector_4-pin_.stp	strict	ok	0	0	0	0	0	0	0	0	16	0	-
+AP214	exports	adafruit_805_slide_switch.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_5631_PB86_Breakout.stp	strict	ok	0	0	0	0	0	0	0	0	9	0	-
+AP214	exports	adafruit_1739_Pizero_Large.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_3968_Speaker_40mm.stp	strict	ok	0	0	0	0	0	0	0	0	9	0	-
+AP214	exports	adafruit_64_Halfsize_Breadboard.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_592_microUSB_B_Connector_Cable.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_413_Large_Solenoid.stp	strict	ok	0	0	0	0	0	0	0	0	15	0	-
+AP214	exports	adafruit_878_7-segment_display_backpack.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_471_Arcade_Button_30mm.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected compatible reference in instance #11.
+AP214	exports	adafruit_875_8xAA_Battery_Holder.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_5358_Mag_Connector_4-pin_Right_Angle_Pads_.stp	strict	ok	0	0	0	0	0	0	0	0	13	0	-
+AP214	exports	adafruit_3202_Spy_Camera.stp	strict	ok	0	0	0	0	0	0	0	0	11	0	-
+AP214	exports	adafruit_258_1200mAh_lipo.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_931_OLED_128x32_I2C.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_354_4400mah_battery.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_3923_Mini_Oval_Speaker.stp	strict	ok	0	0	0	0	0	0	0	0	9	0	-
+AP214	exports	adafruit_3898_400mAh_Battery.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_711_DC_Toy_Motor.stp	strict	ok	0	0	0	0	0	0	0	0	9	0	-
+AP214	exports	adafruit_937_USB_Panel_Plug.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_2829_Adafruit_Feather_Bluefruit_32u4.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_3722_Snow_Globe.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_5413_Mag_Connector_5-pin_Straight_Pads_.stp	strict	ok	0	0	0	0	0	0	0	0	13	0	-
+AP214	exports	adafruit_2230_Extruded_aluminum_box_94mm.stp	strict	ok	0	0	0	0	0	0	0	0	13	0	-
+AP214	exports	adafruit_1752_MAX9744.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_3101_8mm_soft_button.stp	strict	ok	0	0	0	0	0	0	0	0	15	0	-
+AP214	exports	adafruit_3577_PICO_Hat.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_4056-USB-C-to-micro-B.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_5359_Mag_Connector_5-pin_Right_Angle_Pads_.stp	strict	ok	0	0	0	0	0	0	0	0	13	0	-
+AP214	exports	adafruit_3436_Adafruit_Music_Maker_Amp_Feather_Wing.stp	strict	ok	0	0	0	0	0	0	0	0	10	0	-
+AP214	exports	adafruit_2218_HDMI_TPF401_Breakout.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_2315_PiTFT_2.2.stp	strict	ok	0	0	0	0	0	0	0	0	15	0	-
+AP214	exports	adafruit_5128_MacroPad_RP2040-Keyplate.stp	strict	ok	0	0	0	0	0	0	0	0	11	0	-
+AP214	exports	adafruit_858_Stepper_Motor_5VDC.stp	strict	ok	0	0	0	0	0	0	0	0	11	0	-
+AP214	exports	adafruit_4431_STEMMA_Buttons.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected compatible reference in instance #11.
+AP214	exports	adafruit_3351_Enclosed_Speaker_3W_4Ohm.stp	strict	ok	0	0	0	0	0	0	0	0	15	0	-
+AP214	exports	adafruit_3010_Feather_M0_Wifi.stp	strict	ok	0	0	0	0	0	0	0	0	5	0	-
+AP214	exports	kicad_C_Axial_L5.1mm_D3.1mm_P12.50mm_Horizontal.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_TerminalBlock_Phoenix_MPT-0_5-4-2.54_1x04_P2.54mm_Horizontal.stp	strict	ok	0	0	0	0	0	0	0	0	714	0	-
+AP214	exports	kicad_TE_84952-5_1x05-1MP_P1.0mm_Horizontal.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSI-M3_H8mm_9774080360.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSR-M3_H4.1mm_9775041360.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_C_Axial_L17.0mm_D6.5mm_P20.00mm_Horizontal.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Mounting_Wuerth_WA-SMST-3.3mm_H6mm_9774060960.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSI-M3_H1.5mm_9774015360.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_C_Radial_D12.5mm_H20.0mm_P5.00mm.stp	strict	ok	0	0	0	0	0	0	0	0	12	0	-
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSR-3.2mm_H3.1mm_9775031960.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSR-M3_H9.6mm_ReverseMount_9775096360.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSR-3.2mm_H7.6mm_ReverseMount_9775076960.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSI-4.5mm_H1mm_9774010482.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Mounting_Wuerth_WA-SMST-2.7mm_H8mm_9774080951.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Mounting_Wuerth_WA-SMST-2.25mm_H6mm_9774060943.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSE-ExternalM3_H7mm_9771070360.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSI-M1.6_H3.5mm_ThreadDepth2mm_97730356332.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSI-M1.6_H6mm_ThreadDepth2mm_97730606332.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_RV_Disc_D7mm_W4.9mm_P5mm.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSSR-snap_rivet-3.3mm_H4mm_9776040960.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_CP_Elec_4x5.7.stp	strict	ok	0	0	0	0	0	0	0	0	12	0	-
+AP214	exports	kicad_CP_Elec_6.3x5.2.stp	strict	ok	0	0	0	0	0	0	0	0	12	0	-
+AP214	exports	kicad_CP_Elec_10x12.6.stp	strict	ok	0	0	0	0	0	0	0	0	12	0	-
+AP214	exports	kicad_CP_Elec_8x6.7.stp	strict	ok	0	0	0	0	0	0	0	0	12	0	-
+AP214	exports	kicad_RV_Disc_D12mm_W6.7mm_P7.5mm.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Transformer_CHK_EI42-5VA_Neutral.stp	strict	ok	0	0	0	0	0	0	0	0	14	0	-
+AP214	exports	kicad_Crystal_AT310_D3.0mm_L10.0mm_Horizontal.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_R_Box_L26.0mm_W5.0mm_P20.00mm.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected declared entity MECHANICAL_CONTEXT in instance #8.
+AP214	exports	kicad_Transformer_37x44.stp	strict	ok	0	0	0	0	0	0	0	0	14	0	-
+AP214	exports	kicad_Buzzer_TDK_PS1240P02BT.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_C_Trimmer_Murata_TZB4-A.stp	strict	ok	0	0	0	0	0	0	0	0	16	0	-
+AP214	exports	kicad_R_Axial_Power_L60.0mm_W14.0mm_P10.16mm_Vertical.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected declared entity MECHANICAL_CONTEXT in instance #8.
+AP214	exports	kicad_R_Axial_Power_L25.0mm_W6.4mm_P30.48mm.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected declared entity MECHANICAL_CONTEXT in instance #8.
+AP214	exports	kicad_RV_Disc_D9mm_W4.4mm_P5mm.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_TerminalBlock_Phoenix_MKDS-1_5-5-5.08_1x05_P5.08mm_Horizontal.stp	strict	ok	0	0	0	0	0	0	0	0	1009	0	-
+AP214	exports	kicad_RV_Disc_D15.5mm_W5.2mm_P7.5mm.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_CP_Axial_L42.5mm_D20.0mm_P49.00mm_Horizontal.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected declared entity MECHANICAL_CONTEXT in instance #8.
+AP214	exports	kicad_R_Axial_DIN0309_L9.0mm_D3.2mm_P15.24mm_Horizontal.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected declared entity MECHANICAL_CONTEXT in instance #8.
+AP214	exports	mfcad_0-8-8-8-13-23.stp	strict	ok	0	0	0	0	0	0	0	0	58	0	-
+AP214	exports	mfcad_0-0-0-0-0-23.stp	strict	ok	0	0	0	0	0	0	0	0	58	0	-
+AP214	exports	mfcad_0-1-8-19.stp	strict	ok	0	0	0	0	0	0	0	0	64	0	-
+AP214	exports	mfcad_0-6-6-8-8-23.stp	strict	ok	0	0	0	0	0	0	0	0	70	0	-
+AP214	exports	mfcad_8-9-13-19.stp	strict	ok	0	0	0	0	0	0	0	0	70	0	-
+AP214	exports	mfcad_6-6-13-13-19.stp	strict	ok	0	0	0	0	0	0	0	0	76	0	-
+AP214	exports	mfcad_2-8-8-8-8-23.stp	strict	ok	0	0	0	0	0	0	0	0	76	0	-
+AP214	exports	mfcad_0-0-7-14-19.stp	strict	ok	0	0	0	0	0	0	0	0	76	0	-
+AP214	exports	mfcad_4-6-6-12-13-23.stp	strict	ok	0	0	0	0	0	0	0	0	82	0	-
+AP214	exports	mfcad_8-10-14-19.stp	strict	ok	0	0	0	0	0	0	0	0	82	0	-
+AP214	exports	mfcad_0-0-5-14-19.stp	strict	ok	0	0	0	0	0	0	0	0	82	0	-
+AP214	exports	mfcad_8-8-13-14-19.stp	strict	ok	0	0	0	0	0	0	0	0	82	0	-
+AP214	exports	mfcad_0-5-6-6-13-23.stp	strict	ok	0	0	0	0	0	0	0	0	82	0	-
+AP214	exports	mfcad_0-0-0-8-10-23.stp	strict	ok	0	0	0	0	0	0	0	0	82	0	-
+AP214	exports	mfcad_6-6-8-12-14-23.stp	strict	ok	0	0	0	0	0	0	0	0	88	0	-
+AP214	exports	mfcad_7-7-7-10-14-23.stp	strict	ok	0	0	0	0	0	0	0	0	88	0	-
+AP214	dodgy	zellyn_Ad026.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '(' in instance #6.
+AP214	dodgy	zellyn_U020.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected derived_unit in instance #31.
+AP214	dodgy	zellyn_U042.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	dodgy	zellyn_Gn110.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_N048.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected compatible reference in instance #33.
+AP214	dodgy	zellyn_Gn021.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected bounded_surface in instance #10.
+AP214	dodgy	zellyn_Gn164.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected bounded_surface in instance #7.
+AP214	dodgy	zellyn_U026.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	FORCE_UNIT
+AP214	dodgy	zellyn_Gn176.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected bounded_surface in instance #11.
+AP214	dodgy	zellyn_Ad059.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected b_spline_curve in instance #7.
+AP214	dodgy	zellyn_A119.stp	strict	ok	0	0	0	0	0	0	0	0	1	0	-
+AP214	dodgy	zellyn_Gn023.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected integer in instance #16.
+AP214	dodgy	zellyn_Gn117.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected bounded_surface in instance #7.
+AP214	dodgy	zellyn_Gn132.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected bounded_surface in instance #9.
+AP214	dodgy	zellyn_Gn099.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected bounded_curve in instance #10.
+AP214	dodgy	zellyn_Pmi010.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	DATUM_REFERENCE_ELEMENT
+AP214	dodgy	zellyn_Pmi019.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Le039.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected ',' in instance #8998.
+AP214	dodgy	zellyn_Lh030.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected compatible reference in instance #7.
+AP214	dodgy	zellyn_Pmi037.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Tsh257.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected compatible reference in instance #13.
+AP214	dodgy	zellyn_Pmi058.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Pmi094.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Pmi012.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Pmi036.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Gs042.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Ad046.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected ')' in instance #42.
+AP214	dodgy	zellyn_A031.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Gp124.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_M055.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_A081.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	SURFACE_STYLE_SPECULAR_COLOUR
+AP214	dodgy	zellyn_A079.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Tsh256.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Ad004.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected compatible reference in instance #4.
+AP214	dodgy	zellyn_Pmi003.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	DATUM_REFERENCE_ELEMENT
+AP214	dodgy	zellyn_Pmi028.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	DATUM_REFERENCE_ELEMENT
+AP214	dodgy	zellyn_Ad052.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected keyword in instance #3.
+AP214	dodgy	zellyn_Pmi090.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Pmi045.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Pmi044.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Pmi127.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Gs177.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Pmi068.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Gs048.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Pmi014.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Pmi042.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	DATUM_REFERENCE_ELEMENT
+AP214	dodgy	zellyn_Pmi002.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Twi100.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '.' in instance #14.
+AP214	dodgy	zellyn_Tsh035.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected ',' in instance #16.
+AP214	dodgy	zellyn_Gn051.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	PARAMETER_VALUE
+AP214	dodgy	zellyn_Tfa263.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected compatible reference in instance #12.
+AP214	dodgy	zellyn_Gp112.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '.' in instance #9011.
+AP214	dodgy	zellyn_Pmi065.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	COMPONENT_PATH_SHAPE_ASPECT
+AP214	dodgy	zellyn_A104.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_A030.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Pmi017.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Tfa168.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected ''' in instance #12.
+AP214	dodgy	zellyn_Gp127.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected compatible reference in instance #15.
+AP214	dodgy	zellyn_A085.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Gs136.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected compatible reference in instance #40.
+AP214	dodgy	zellyn_Gn071.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Gn038.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_A100.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	KINEMATIC_TOPOLOGY_STRUCTURE
+AP214	dodgy	zellyn_Twi280.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	SUBPATH
+AP214	dodgy	zellyn_Pmi006.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Pmi009.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	VALUE_FORMAT_TYPE_QUALIFIER
+AP214	dodgy	zellyn_N028.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected compatible reference in instance #9.
+AP214	dodgy	zellyn_Pmi063.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	DATUM_SYSTEM
+AP214	dodgy	zellyn_U021.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	FORCE_UNIT
+AP214	dodgy	zellyn_Gp019.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected compatible reference in instance #22.
+AP214	dodgy	zellyn_Pmi067.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_A065.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Le035.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected ',' in instance #8997.
+AP214	dodgy	zellyn_Pmi061.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_N019.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected compatible reference in instance #15.
+AP214	dodgy	zellyn_Gn065.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Pmi004.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_M197.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Pmi123.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Gn002.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Tb012.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected compatible reference in instance #20.
+AP214	dodgy	zellyn_Pmi043.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	DATUM_REFERENCE_ELEMENT
+AP214	dodgy	zellyn_Gs053.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected ''' in instance #17.
+AP214	dodgy	zellyn_Ad094.stp	strict	ok	0	0	0	0	0	0	0	0	0	0	-
+AP214	dodgy	zellyn_Gp104.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected integer in instance #24.
+AP214	exports	steptools_ap214_d2-db-214.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected keyword in instance #9.
+AP214	exports	steptools_ap203e2_boxy_with_limitsandfits.stp	strict	ok	0	0	0	0	0	0	0	0	19	0	-
+AP214	exports	steptools_ap214_as1-ug-214.stp	strict	ok	0	0	0	0	0	0	0	0	60	0	-
+AP214	exports	steptools_ap214_io1-ac-214.stp	strict	ok	0	0	0	0	0	0	0	0	14	0	-
+AP214	exports	steptools_ap203e2_boxy_with_linearsize.stp	strict	ok	0	0	0	0	0	0	0	0	13	0	-
+AP214	exports	steptools_ap203e2_boxy_with_cylindricity.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	opencascade-dataset_trj5_d3-tc-214.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected keyword in instance #410.
+AP214	exports	opencascade-dataset_trj1_t4m-ac.stp	strict	ok	0	0	0	0	0	0	0	0	84	0	-
+AP214	exports	opencascade-dataset_trj4_s1-ai-214.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected keyword in instance #729.
+AP214	exports	opencascade-dataset_trj3_t2-db-214.stp	strict	ok	0	0	0	0	0	0	0	0	20	0	-
+AP214	exports	brlcad_ap214_csg.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	opencascade-dataset_trj12_gd1-id-214.stp	strict	ok	0	0	0	0	0	0	0	0	16	0	-
+AP214	exports	opencascade-dataset_trj8_c2-ac-214.stp	strict	ok	0	0	0	0	0	0	0	0	21	0	-
+AP214	exports	opencascade-dataset_tr9_3dt-ct.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected declared entity DESIGN_CONTEXT in instance #3.
+AP214	exports	conway_pcurve-basis-surfaces.stp	strict	ok	0	0	0	0	0	0	0	0	2	1	-
+AP214	exports	kicad-source-mirror_10164227-1001a1rlf.stp	strict	ok	0	0	0	0	0	0	0	0	9	0	-
+AP214	exports	cadmpeg_sketch_conics.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	opencascade-dataset_pr1sy.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected declared entity PRODUCT_TYPE in instance #280.
+AP214	exports	opencascade-dataset_bug24983_111FACE.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	CC_DESIGN_APPROVAL
+AP214	exports	brlcad_ap214_wireframe.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	brlcad_ap214_repair_policy.stp	strict	ok	0	0	0	0	0	0	0	0	9	0	-
+AP214	exports	brlcad_ap214_revolved_area.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	stress	brlcad_ap214_solid_replica_cycle.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	occt-import-js_Cube_10x10.stp	strict	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	brlcad_ap214_direct_manifold.stp	strict	ok	0	0	0	0	0	0	0	0	5	0	-
+AP214	exports	brlcad_ap214_faceted_brep.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	brlcad_ap214_swept_disk.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	conway_ap214-brep-with-voids-polygonal.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	opencascade-dataset_trj6_c1-ct-214.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	brlcad_ap214_extruded_face.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	brlcad_ap214_revolved_face.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	brlcad_ap214_surface_shells.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	opencascade-dataset_trj12_is1-oc-214.stp	strict	ok	0	0	0	0	0	0	0	0	13	0	-
+AP214	exports	conway_ap214-two-root-parts-featured-shape.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	opencascade-dataset_trj5_d3-pe-214.stp	strict	ok	0	0	0	0	0	0	0	0	108	0	-
+AP214	exports	opencascade-dataset_trj4_d2-pe-214.stp	strict	ok	0	0	0	0	0	0	0	0	104	0	-
+AP214	exports	opencascade-dataset_tr9_asd-db.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected declared entity MECHANICAL_CONTEXT in instance #13.
+AP214	exports	adafruit_Laser_Diode.stp	compatible	ok	0	0	0	0	0	0	0	0	15	0	-
+AP214	exports	adafruit_2000mAh_Battery.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_2278_RGB_Matrix_4mm.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_2719_OLED_2.4in.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_5128_MacroPad_RP2040-bottom-plate.stp	compatible	ok	0	0	0	0	0	0	0	0	11	0	-
+AP214	exports	adafruit_5413_Mag_Connector_5-pin_Straight_Pins_.stp	compatible	ok	0	0	0	0	0	0	0	0	15	0	-
+AP214	exports	kicad_BatteryHolder_Keystone_103_1x20mm.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_PinHeader_1x02_P1.27mm_Vertical_SMD_Pin1Right.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Crystal_HC52-6mm_Horizontal_1EP_style1.stp	compatible	ok	0	2	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Potentiometer_Bourns_3266W_Vertical.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	adafruit_2629_D-Ring_Tripod_Mount.stp	compatible	ok	0	0	0	0	0	0	0	0	27	0	-
+AP214	exports	adafruit_6118_USB-C_HDMI_Extension_Cable.stp	compatible	ok	0	0	0	0	0	0	0	0	67	0	-
+AP214	exports	stepcode_io1-cm-214.stp	compatible	ok	0	0	0	0	0	0	0	0	25	0	-
+AP214	exports	stepcode_dm1-id-214.stp	compatible	ok	0	0	0	0	0	0	0	0	80	0	-
+AP214	exports	stepcode_HEAD.stp	compatible	ok	0	0	0	0	0	0	0	0	11	0	-
+AP214	exports	stepcode_as1-oc-214.stp	compatible	ok	0	0	0	0	0	0	0	0	403	0	-
+AP214	exports	stepcode_sg1-c5-214.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	stepcode_HEAD_FRONT.stp	compatible	ok	0	0	0	0	0	0	0	0	5	0	-
+AP214	exports	stepcode_FOOT.stp	compatible	ok	0	0	0	0	0	0	0	0	11	0	-
+AP214	exports	stepcode_MAINBODY.stp	compatible	ok	0	0	0	0	0	0	0	0	11	0	-
+AP214	exports	stepcode_TAIL.stp	compatible	ok	0	0	0	0	0	0	0	0	12	0	-
+AP214	exports	stepcode_s1-c5-214.stp	compatible	ok	0	0	0	0	0	0	0	0	18	0	-
+AP214	exports	stepcode_FOOT_FRONT_000.stp	compatible	ok	0	0	0	0	0	0	0	0	5	0	-
+AP214	exports	stepcode_FOOT_BACK_000.stp	compatible	ok	0	0	0	0	0	0	0	0	5	0	-
+AP214	exports	stepcode_TAIL_TURBINE.stp	compatible	ok	0	0	0	0	0	0	0	0	5	0	-
+AP214	exports	stepcode_TAIL_MIDDLE_PART.stp	compatible	ok	0	0	0	0	0	0	0	0	5	0	-
+AP214	exports	stepcode_HEAD_BACK.stp	compatible	ok	0	0	0	0	0	0	0	0	5	0	-
+AP214	exports	stepcode_MAINBODY_FRONT.stp	compatible	ok	0	0	0	0	0	0	0	0	5	0	-
+AP214	exports	stepcode_MAINBODY_BACK.stp	compatible	ok	0	0	0	0	0	0	0	0	5	0	-
+AP214	exports	freecad_as1-ac-214.stp	compatible	ok	0	0	0	0	0	0	0	0	26	0	-
+AP214	exports	freecad_geometry_out.stp	compatible	ok	0	0	0	0	0	0	0	0	5	0	-
+AP214	exports	occt_screw.stp	compatible	ok	0	1	0	0	0	0	0	0	59	0	-
+AP214	exports	occt_linkrods.stp	compatible	ok	0	1	0	0	0	0	0	0	255	0	-
+AP214	exports	cadquery_red_cube_blue_cylinder.stp	compatible	ok	0	0	0	0	0	0	0	0	5	0	-
+AP214	exports	adafruit_2831_Photo_Transistor_Light_Sensor.stp	compatible	ok	0	0	0	2	0	0	0	0	11	0	-
+AP214	exports	adafruit_5360_Mag_Connector_3-pin_Right_Angle_Pads_.stp	compatible	ok	0	0	0	0	0	0	0	0	13	0	-
+AP214	exports	adafruit_328_2500mAh_battery.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_3104_3105_Mini_Illuminated_Momentary_Pushbutton_v7.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_1781_2200mAh_Battery.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_1501_Trinket_5V.stp	compatible	ok	0	0	0	0	0	0	0	0	13	0	-
+AP214	exports	adafruit_1680_5in_TFT_Display.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_1982_MPR121.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_67_9V_battery_holder.stp	compatible	ok	0	0	0	0	0	0	0	0	15	0	-
+AP214	exports	adafruit_1570_100mAh_Lipo_Battery.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_1578_500mAh_battery.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_353_6600mAh_Battery.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_1317_150mAh_Lipo_Battery.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_1608_perma-proto_quarter.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_610_DC_Jack.stp	compatible	ok	0	0	0	0	0	0	0	0	9	0	-
+AP214	exports	adafruit_5412_Mag_Connector_4-pin_.stp	compatible	ok	0	0	0	0	0	0	0	0	16	0	-
+AP214	exports	adafruit_805_slide_switch.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_5631_PB86_Breakout.stp	compatible	ok	0	0	0	0	0	0	0	0	9	0	-
+AP214	exports	adafruit_1739_Pizero_Large.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_3968_Speaker_40mm.stp	compatible	ok	0	0	0	0	0	0	0	0	9	0	-
+AP214	exports	adafruit_64_Halfsize_Breadboard.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_592_microUSB_B_Connector_Cable.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_413_Large_Solenoid.stp	compatible	ok	0	0	0	0	0	0	0	0	15	0	-
+AP214	exports	adafruit_878_7-segment_display_backpack.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_471_Arcade_Button_30mm.stp	compatible	ok	0	0	0	1	0	0	0	0	21	0	-
+AP214	exports	adafruit_875_8xAA_Battery_Holder.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_5358_Mag_Connector_4-pin_Right_Angle_Pads_.stp	compatible	ok	0	0	0	0	0	0	0	0	13	0	-
+AP214	exports	adafruit_3202_Spy_Camera.stp	compatible	ok	0	0	0	0	0	0	0	0	11	0	-
+AP214	exports	adafruit_258_1200mAh_lipo.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_931_OLED_128x32_I2C.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_354_4400mah_battery.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_3923_Mini_Oval_Speaker.stp	compatible	ok	0	0	0	0	0	0	0	0	9	0	-
+AP214	exports	adafruit_3898_400mAh_Battery.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_711_DC_Toy_Motor.stp	compatible	ok	0	0	0	0	0	0	0	0	9	0	-
+AP214	exports	adafruit_937_USB_Panel_Plug.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_2829_Adafruit_Feather_Bluefruit_32u4.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_3722_Snow_Globe.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_5413_Mag_Connector_5-pin_Straight_Pads_.stp	compatible	ok	0	0	0	0	0	0	0	0	13	0	-
+AP214	exports	adafruit_2230_Extruded_aluminum_box_94mm.stp	compatible	ok	0	0	0	0	0	0	0	0	13	0	-
+AP214	exports	adafruit_1752_MAX9744.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_3101_8mm_soft_button.stp	compatible	ok	0	0	0	0	0	0	0	0	15	0	-
+AP214	exports	adafruit_3577_PICO_Hat.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_4056-USB-C-to-micro-B.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_5359_Mag_Connector_5-pin_Right_Angle_Pads_.stp	compatible	ok	0	0	0	0	0	0	0	0	13	0	-
+AP214	exports	adafruit_3436_Adafruit_Music_Maker_Amp_Feather_Wing.stp	compatible	ok	0	0	0	0	0	0	0	0	10	0	-
+AP214	exports	adafruit_2218_HDMI_TPF401_Breakout.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	adafruit_2315_PiTFT_2.2.stp	compatible	ok	0	0	0	0	0	0	0	0	15	0	-
+AP214	exports	adafruit_5128_MacroPad_RP2040-Keyplate.stp	compatible	ok	0	0	0	0	0	0	0	0	11	0	-
+AP214	exports	adafruit_858_Stepper_Motor_5VDC.stp	compatible	ok	0	0	0	0	0	0	0	0	11	0	-
+AP214	exports	adafruit_4431_STEMMA_Buttons.stp	compatible	ok	0	0	0	1	0	0	0	0	13	0	-
+AP214	exports	adafruit_3351_Enclosed_Speaker_3W_4Ohm.stp	compatible	ok	0	0	0	0	0	0	0	0	15	0	-
+AP214	exports	adafruit_3010_Feather_M0_Wifi.stp	compatible	ok	0	0	0	0	0	0	0	0	5	0	-
+AP214	exports	kicad_C_Axial_L5.1mm_D3.1mm_P12.50mm_Horizontal.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_TerminalBlock_Phoenix_MPT-0_5-4-2.54_1x04_P2.54mm_Horizontal.stp	compatible	ok	0	0	0	0	0	0	0	0	714	0	-
+AP214	exports	kicad_TE_84952-5_1x05-1MP_P1.0mm_Horizontal.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSI-M3_H8mm_9774080360.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSR-M3_H4.1mm_9775041360.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_C_Axial_L17.0mm_D6.5mm_P20.00mm_Horizontal.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Mounting_Wuerth_WA-SMST-3.3mm_H6mm_9774060960.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSI-M3_H1.5mm_9774015360.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_C_Radial_D12.5mm_H20.0mm_P5.00mm.stp	compatible	ok	0	0	0	0	0	0	0	0	12	0	-
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSR-3.2mm_H3.1mm_9775031960.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSR-M3_H9.6mm_ReverseMount_9775096360.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSR-3.2mm_H7.6mm_ReverseMount_9775076960.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSI-4.5mm_H1mm_9774010482.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Mounting_Wuerth_WA-SMST-2.7mm_H8mm_9774080951.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Mounting_Wuerth_WA-SMST-2.25mm_H6mm_9774060943.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSE-ExternalM3_H7mm_9771070360.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSI-M1.6_H3.5mm_ThreadDepth2mm_97730356332.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSI-M1.6_H6mm_ThreadDepth2mm_97730606332.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_RV_Disc_D7mm_W4.9mm_P5mm.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Mounting_Wuerth_WA-SMSSR-snap_rivet-3.3mm_H4mm_9776040960.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_CP_Elec_4x5.7.stp	compatible	ok	0	0	0	0	0	0	0	0	12	0	-
+AP214	exports	kicad_CP_Elec_6.3x5.2.stp	compatible	ok	0	0	0	0	0	0	0	0	12	0	-
+AP214	exports	kicad_CP_Elec_10x12.6.stp	compatible	ok	0	0	0	0	0	0	0	0	12	0	-
+AP214	exports	kicad_CP_Elec_8x6.7.stp	compatible	ok	0	0	0	0	0	0	0	0	12	0	-
+AP214	exports	kicad_RV_Disc_D12mm_W6.7mm_P7.5mm.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Transformer_CHK_EI42-5VA_Neutral.stp	compatible	ok	0	0	0	0	0	0	0	0	14	0	-
+AP214	exports	kicad_Crystal_AT310_D3.0mm_L10.0mm_Horizontal.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_R_Box_L26.0mm_W5.0mm_P20.00mm.stp	compatible	ok	0	2	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_Transformer_37x44.stp	compatible	ok	0	0	0	0	0	0	0	0	14	0	-
+AP214	exports	kicad_Buzzer_TDK_PS1240P02BT.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_C_Trimmer_Murata_TZB4-A.stp	compatible	ok	0	0	0	0	0	0	0	0	16	0	-
+AP214	exports	kicad_R_Axial_Power_L60.0mm_W14.0mm_P10.16mm_Vertical.stp	compatible	ok	0	2	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_R_Axial_Power_L25.0mm_W6.4mm_P30.48mm.stp	compatible	ok	0	2	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_RV_Disc_D9mm_W4.4mm_P5mm.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_TerminalBlock_Phoenix_MKDS-1_5-5-5.08_1x05_P5.08mm_Horizontal.stp	compatible	ok	0	0	0	0	0	0	0	0	1009	0	-
+AP214	exports	kicad_RV_Disc_D15.5mm_W5.2mm_P7.5mm.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	kicad_CP_Axial_L42.5mm_D20.0mm_P49.00mm_Horizontal.stp	compatible	ok	0	2	0	0	0	0	0	0	8	0	-
+AP214	exports	kicad_R_Axial_DIN0309_L9.0mm_D3.2mm_P15.24mm_Horizontal.stp	compatible	ok	0	2	0	0	0	0	0	0	4	0	-
+AP214	exports	mfcad_0-8-8-8-13-23.stp	compatible	ok	0	0	0	0	0	0	0	0	58	0	-
+AP214	exports	mfcad_0-0-0-0-0-23.stp	compatible	ok	0	0	0	0	0	0	0	0	58	0	-
+AP214	exports	mfcad_0-1-8-19.stp	compatible	ok	0	0	0	0	0	0	0	0	64	0	-
+AP214	exports	mfcad_0-6-6-8-8-23.stp	compatible	ok	0	0	0	0	0	0	0	0	70	0	-
+AP214	exports	mfcad_8-9-13-19.stp	compatible	ok	0	0	0	0	0	0	0	0	70	0	-
+AP214	exports	mfcad_6-6-13-13-19.stp	compatible	ok	0	0	0	0	0	0	0	0	76	0	-
+AP214	exports	mfcad_2-8-8-8-8-23.stp	compatible	ok	0	0	0	0	0	0	0	0	76	0	-
+AP214	exports	mfcad_0-0-7-14-19.stp	compatible	ok	0	0	0	0	0	0	0	0	76	0	-
+AP214	exports	mfcad_4-6-6-12-13-23.stp	compatible	ok	0	0	0	0	0	0	0	0	82	0	-
+AP214	exports	mfcad_8-10-14-19.stp	compatible	ok	0	0	0	0	0	0	0	0	82	0	-
+AP214	exports	mfcad_0-0-5-14-19.stp	compatible	ok	0	0	0	0	0	0	0	0	82	0	-
+AP214	exports	mfcad_8-8-13-14-19.stp	compatible	ok	0	0	0	0	0	0	0	0	82	0	-
+AP214	exports	mfcad_0-5-6-6-13-23.stp	compatible	ok	0	0	0	0	0	0	0	0	82	0	-
+AP214	exports	mfcad_0-0-0-8-10-23.stp	compatible	ok	0	0	0	0	0	0	0	0	82	0	-
+AP214	exports	mfcad_6-6-8-12-14-23.stp	compatible	ok	0	0	0	0	0	0	0	0	88	0	-
+AP214	exports	mfcad_7-7-7-10-14-23.stp	compatible	ok	0	0	0	0	0	0	0	0	88	0	-
+AP214	dodgy	zellyn_Ad026.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '(' in instance #6.
+AP214	dodgy	zellyn_U020.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected derived_unit in instance #31.
+AP214	dodgy	zellyn_U042.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	dodgy	zellyn_Gn110.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_N048.stp	compatible	ok	0	0	0	1	0	0	0	0	5	0	-
+AP214	dodgy	zellyn_Gn021.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected bounded_surface in instance #10.
+AP214	dodgy	zellyn_Gn164.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected bounded_surface in instance #7.
+AP214	dodgy	zellyn_U026.stp	compatible	ok	1	0	0	0	0	0	0	0	8	0	-
+AP214	dodgy	zellyn_Gn176.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected bounded_surface in instance #11.
+AP214	dodgy	zellyn_Ad059.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected b_spline_curve in instance #7.
+AP214	dodgy	zellyn_A119.stp	compatible	ok	0	0	0	0	0	0	0	0	1	0	-
+AP214	dodgy	zellyn_Gn023.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected integer in instance #16.
+AP214	dodgy	zellyn_Gn117.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected bounded_surface in instance #7.
+AP214	dodgy	zellyn_Gn132.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected bounded_surface in instance #9.
+AP214	dodgy	zellyn_Gn099.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected bounded_curve in instance #10.
+AP214	dodgy	zellyn_Pmi010.stp	compatible	resolve	3	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Pmi019.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Le039.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected ',' in instance #8998.
+AP214	dodgy	zellyn_Lh030.stp	compatible	resolve	0	0	0	1	0	0	0	0	0	0	Expected '#' in instance #9.
+AP214	dodgy	zellyn_Pmi037.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Tsh257.stp	compatible	resolve	0	0	0	1	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Pmi058.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Pmi094.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Pmi012.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Pmi036.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Gs042.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Ad046.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected ')' in instance #42.
+AP214	dodgy	zellyn_A031.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Gp124.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_M055.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_A081.stp	compatible	resolve	1	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_A079.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Tsh256.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Ad004.stp	compatible	ok	0	0	0	4	0	0	0	0	1	0	-
+AP214	dodgy	zellyn_Pmi003.stp	compatible	resolve	3	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Pmi028.stp	compatible	resolve	3	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Ad052.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected keyword in instance #3.
+AP214	dodgy	zellyn_Pmi090.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Pmi045.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Pmi044.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Pmi127.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Gs177.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Pmi068.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Gs048.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Pmi014.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Pmi042.stp	compatible	resolve	3	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Pmi002.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Twi100.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '.' in instance #14.
+AP214	dodgy	zellyn_Tsh035.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected ',' in instance #16.
+AP214	dodgy	zellyn_Gn051.stp	compatible	resolve	2	0	0	2	0	0	0	0	0	0	Expected '.' in instance #18.
+AP214	dodgy	zellyn_Tfa263.stp	compatible	resolve	0	0	0	1	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Gp112.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '.' in instance #9011.
+AP214	dodgy	zellyn_Pmi065.stp	compatible	resolve	1	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_A104.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_A030.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Pmi017.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Tfa168.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected ''' in instance #12.
+AP214	dodgy	zellyn_Gp127.stp	compatible	resolve	0	0	0	1	0	0	0	0	0	0	Expected '#' in instance #30.
+AP214	dodgy	zellyn_A085.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Gs136.stp	compatible	ok	0	0	0	1	0	0	0	0	4	0	-
+AP214	dodgy	zellyn_Gn071.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Gn038.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_A100.stp	compatible	resolve	1	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Twi280.stp	compatible	resolve	1	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Pmi006.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Pmi009.stp	compatible	resolve	1	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_N028.stp	compatible	ok	0	0	0	1	0	0	0	0	3	0	-
+AP214	dodgy	zellyn_Pmi063.stp	compatible	resolve	1	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_U021.stp	compatible	ok	1	0	0	0	0	0	0	0	8	0	-
+AP214	dodgy	zellyn_Gp019.stp	compatible	resolve	0	0	0	1	0	0	0	0	0	0	Expected enumeration in instance #22.
+AP214	dodgy	zellyn_Pmi067.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_A065.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Le035.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected ',' in instance #8997.
+AP214	dodgy	zellyn_Pmi061.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_N019.stp	compatible	ok	0	0	0	1	0	0	0	0	4	0	-
+AP214	dodgy	zellyn_Gn065.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Pmi004.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_M197.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Pmi123.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Gn002.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Tb012.stp	compatible	ok	0	0	0	1	0	0	0	0	5	0	-
+AP214	dodgy	zellyn_Pmi043.stp	compatible	resolve	3	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP214	dodgy	zellyn_Gs053.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected ''' in instance #17.
+AP214	dodgy	zellyn_Ad094.stp	compatible	ok	0	0	0	0	0	0	0	0	0	0	-
+AP214	dodgy	zellyn_Gp104.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected integer in instance #24.
+AP214	exports	steptools_ap214_d2-db-214.stp	compatible	ok	0	0	0	0	16	0	0	56	79	0	-
+AP214	exports	steptools_ap203e2_boxy_with_limitsandfits.stp	compatible	ok	0	0	0	0	0	0	0	0	19	0	-
+AP214	exports	steptools_ap214_as1-ug-214.stp	compatible	ok	0	0	0	0	0	0	0	0	60	0	-
+AP214	exports	steptools_ap214_io1-ac-214.stp	compatible	ok	0	0	0	0	0	0	0	0	14	0	-
+AP214	exports	steptools_ap203e2_boxy_with_linearsize.stp	compatible	ok	0	0	0	0	0	0	0	0	13	0	-
+AP214	exports	steptools_ap203e2_boxy_with_cylindricity.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	opencascade-dataset_trj5_d3-tc-214.stp	compatible	ok	0	0	0	0	48	0	0	0	84	0	-
+AP214	exports	opencascade-dataset_trj1_t4m-ac.stp	compatible	ok	0	0	0	0	0	0	0	0	84	0	-
+AP214	exports	opencascade-dataset_trj4_s1-ai-214.stp	compatible	ok	0	0	0	0	0	0	34	0	47	0	-
+AP214	exports	opencascade-dataset_trj3_t2-db-214.stp	compatible	ok	0	0	0	0	0	0	0	0	20	0	-
+AP214	exports	brlcad_ap214_csg.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	opencascade-dataset_trj12_gd1-id-214.stp	compatible	ok	0	0	0	0	0	0	0	0	16	0	-
+AP214	exports	opencascade-dataset_trj8_c2-ac-214.stp	compatible	ok	0	0	0	0	0	0	0	0	21	0	-
+AP214	exports	opencascade-dataset_tr9_3dt-ct.stp	compatible	ok	0	3	0	0	2	0	0	0	7	0	-
+AP214	exports	conway_pcurve-basis-surfaces.stp	compatible	ok	0	0	0	0	0	0	0	0	2	1	-
+AP214	exports	kicad-source-mirror_10164227-1001a1rlf.stp	compatible	ok	0	0	0	0	0	0	0	0	9	0	-
+AP214	exports	cadmpeg_sketch_conics.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	opencascade-dataset_pr1sy.stp	compatible	ok	0	1	0	0	0	0	0	0	10	0	-
+AP214	exports	opencascade-dataset_bug24983_111FACE.stp	compatible	ok	10	2	0	0	0	0	0	0	5	0	-
+AP214	exports	brlcad_ap214_wireframe.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	brlcad_ap214_repair_policy.stp	compatible	ok	0	0	0	0	0	0	0	0	9	0	-
+AP214	exports	brlcad_ap214_revolved_area.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	stress	brlcad_ap214_solid_replica_cycle.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	occt-import-js_Cube_10x10.stp	compatible	ok	0	0	0	0	0	0	0	0	7	0	-
+AP214	exports	brlcad_ap214_direct_manifold.stp	compatible	ok	0	0	0	0	0	0	0	0	5	0	-
+AP214	exports	brlcad_ap214_faceted_brep.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	brlcad_ap214_swept_disk.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	conway_ap214-brep-with-voids-polygonal.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	opencascade-dataset_trj6_c1-ct-214.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	brlcad_ap214_extruded_face.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	brlcad_ap214_revolved_face.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	brlcad_ap214_surface_shells.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	opencascade-dataset_trj12_is1-oc-214.stp	compatible	ok	0	0	0	0	0	0	0	0	13	0	-
+AP214	exports	conway_ap214-two-root-parts-featured-shape.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP214	exports	opencascade-dataset_trj5_d3-pe-214.stp	compatible	ok	0	0	0	0	0	0	0	0	108	0	-
+AP214	exports	opencascade-dataset_trj4_d2-pe-214.stp	compatible	ok	0	0	0	0	0	0	0	0	104	0	-
+AP214	exports	opencascade-dataset_tr9_asd-db.stp	compatible	ok	4	2	0	5	2	0	0	16	28	0	-
+AP242	exports	nist_ctc_01_asme1_ap242-e1.stp	strict	ok	0	0	0	0	0	0	0	0	67	0	-
+AP242	exports	nist_ctc_02_asme1_ap242-e2.stp	strict	ok	0	0	0	0	0	0	0	0	105	0	-
+AP242	exports	nist_ctc_03_asme1_ap242-e2.stp	strict	ok	0	0	0	0	0	0	0	0	71	0	-
+AP242	exports	nist_ctc_04_asme1_ap242-e1.stp	strict	ok	0	0	0	0	0	0	0	0	28	0	-
+AP242	exports	nist_ctc_05_asme1_ap242-e1.stp	strict	ok	0	0	0	0	0	0	0	0	21	0	-
+AP242	exports	nist_ftc_06_asme1_ap242-e2.stp	strict	ok	0	0	0	0	0	0	0	0	165	0	-
+AP242	exports	nist_ftc_07_asme1_ap242-e2.stp	strict	ok	0	0	0	0	0	0	0	0	72	0	-
+AP242	exports	nist_ftc_08_asme1_ap242-e1-tg.stp	strict	ok	0	0	0	0	0	0	0	0	9	0	-
+AP242	exports	nist_ftc_08_asme1_ap242-e2.stp	strict	ok	0	0	0	0	0	0	0	0	142	0	-
+AP242	exports	nist_ftc_09_asme1_ap242-e1.stp	strict	ok	0	0	0	0	0	0	0	0	54	0	-
+AP242	exports	nist_ftc_10_asme1_ap242-e2.stp	strict	ok	0	0	0	0	0	0	0	0	90	0	-
+AP242	exports	nist_ftc_11_asme1_ap242-e2.stp	strict	ok	0	0	0	0	0	0	0	0	43	0	-
+AP242	exports	nist_stc_06_asme1_ap242-e3.stp	strict	ok	0	0	0	0	0	0	0	0	57	0	-
+AP242	exports	nist_stc_07_asme1_ap242-e3.stp	strict	ok	0	0	0	0	0	0	0	0	546	0	-
+AP242	exports	nist_stc_08_asme1_ap242-e3.stp	strict	ok	0	0	0	0	0	0	0	0	88	0	-
+AP242	exports	nist_stc_09_asme1_ap242-e3.stp	strict	ok	0	0	0	0	0	0	0	0	54	0	-
+AP242	exports	nist_stc_10_asme1_ap242-e2.stp	strict	ok	0	0	0	0	0	0	0	0	298	0	-
+AP242	exports	adafruit_6536_Metro_ESP32-P4_rev_A1.stp	strict	ok	0	0	0	0	0	0	0	0	260	0	-
+AP242	exports	stepcode_test_ap242_styled_item.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP242	exports	adafruit_5981_TRRS_Trinkey_Case.stp	strict	ok	0	0	0	0	0	0	0	0	157	0	-
+AP242	exports	adafruit_5628_Mini_Joycon_Thumbstick.stp	strict	ok	0	0	0	0	0	0	0	0	8	0	-
+AP242	exports	adafruit_4978_NeoKey_Breakout.stp	strict	ok	0	0	0	0	0	0	0	0	27	0	-
+AP242	exports	adafruit_6066_Pixel_Shifter.stp	strict	ok	0	0	0	0	0	0	0	0	45	0	-
+AP242	exports	adafruit_5708_CAN_Pal.stp	strict	ok	0	0	0	0	0	0	0	0	44	0	-
+AP242	exports	adafruit_6092_BQ25185_3V_Buck.stp	strict	ok	0	0	0	0	0	0	0	0	66	0	-
+AP242	exports	adafruit_6121_TMC2209_Driver.stp	strict	ok	0	0	0	0	0	0	0	0	64	0	-
+AP242	exports	adafruit_6280_TPS65131_Boost_Converter.stp	strict	ok	0	0	0	0	0	0	0	0	79	0	-
+AP242	dodgy	zellyn_Tsh250.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_P011.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	MECHANISM
+AP242	dodgy	zellyn_Pmi163.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_P012.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_M003.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected number in instance #2.
+AP242	dodgy	zellyn_Pmi090.input.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP242	dodgy	zellyn_N032.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	RUNOUT_TOLERANCE_WITH_VALUES
+AP242	dodgy	zellyn_M058.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected compatible reference in instance #9.
+AP242	dodgy	zellyn_M012.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected number in instance #7.
+AP242	dodgy	zellyn_Pmi082.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	CLIPPING_PLANE
+AP242	dodgy	zellyn_Pmi139.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_A008.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_Pmi072.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_Pmi069.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_M054.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected ''' in instance #8.
+AP242	dodgy	zellyn_M048.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '(' in instance #1.
+AP242	dodgy	zellyn_Pmi076.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_Pmi078.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_P009.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected compatible reference in instance #132.
+AP242	dodgy	zellyn_Pmi084.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_M025.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected integer in instance #610.
+AP242	dodgy	zellyn_P022.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_M045.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_Pmi143.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_Pmi162.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_Pmi049.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected keyword in instance #35.
+AP242	dodgy	zellyn_Pmi156.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_M060.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected ''' in instance #2.
+AP242	dodgy	zellyn_Pmi005.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_A032.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_P014.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_Pmi158.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_A038.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_N033.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_N044.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected compatible reference in instance #73.
+AP242	dodgy	zellyn_Pmi056.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	exports	opencascade-dataset_bug32049_test.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected derived_unit in instance #429.
+AP242	exports	brlcad_ap242_pmi_retained_families.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected keyword in instance #38.
+AP242	stress	stepq_placements.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected compatible reference in instance #67.
+AP242	exports	pmix_part_identity.stp	strict	ok	0	0	0	0	0	0	0	0	3	0	-
+AP242	exports	draftwright_plain_shaft_thread.stp	strict	ok	0	0	0	0	0	0	0	0	16	0	-
+AP242	stress	stepq_context.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected keyword in instance #20.
+AP242	stress	stepq_geometry.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected geometric_representation_item in instance #307.
+AP242	exports	brlcad_ap242_swept_solids.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP242	exports	pmix_tolerance_datum_basics.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected advanced_brep_shape_representation.items requires List<advanced_brep_shape_representation_items_select> in instance #36.
+AP242	exports	opencascade-dataset_bug28444_nist_ftc_06_asme1_ct5240_rd.stp	strict	ok	0	0	0	0	0	0	0	0	124	0	-
+AP242	exports	FreeCAD-MBDWorkbench_MBDTest01_BL.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected keyword in instance #1487.
+AP242	exports	opencascade-dataset_bug32087_part.stp	strict	ok	0	0	0	0	0	0	0	0	55	0	-
+AP242	exports	pmix_assembly_two_parts.stp	strict	ok	0	0	0	0	0	0	0	0	6	0	-
+AP242	exports	opencascade-dataset_bug29531_nist_ctc_02_asme1_ap242-2.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected keyword in instance #152801.
+AP242	exports	opencascade-dataset_bug31685_3.stp	strict	ok	0	0	0	0	0	0	0	0	92	0	-
+AP242	exports	opencascade-dataset_bug31685_2.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected annotation_occurrence in instance #3314.
+AP242	exports	brlcad_ap242_pmi.stp	strict	ok	0	0	0	0	0	0	0	0	5	0	-
+AP242	exports	SFA_nist_stc_09_asme1_ap242-e4.stp	strict	ok	0	0	0	0	0	0	0	0	61	0	-
+AP242	exports	brlcad_ap242_mapped_assembly.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP242	exports	brlcad_ap242_pmi_points.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP242	exports	opencascade-dataset_bug33569.stp	strict	resolve	0	0	0	0	0	0	0	0	0	0	Expected draughting_model.items requires List<draughting_model_item_select> in instance #54745.
+AP242	exports	brlcad_ap242_pmi_text.stp	strict	ok	0	0	0	0	0	0	0	0	4	0	-
+AP242	exports	draftwright_plain_shaft_knurl.stp	strict	ok	0	0	0	0	0	0	0	0	15	0	-
+AP242	exports	opencascade-dataset_nist_ctc_05_asme1_ap242-1.stp	strict	ok	0	0	0	0	0	0	0	0	17	0	-
+AP242	exports	Crossbow-Filament-Cutter_Dragon_Burner_v8_Standard_Cowl_for_Crossbow.stp	strict	ok	0	0	0	0	0	0	0	0	10	0	-
+AP242	exports	SFA_nist_ftc_08_asme1_ap242-e4-tg.stp	strict	ok	0	0	0	0	0	0	0	0	9	0	-
+AP242	exports	nist_ctc_01_asme1_ap242-e1.stp	compatible	ok	0	0	0	0	0	0	0	0	67	0	-
+AP242	exports	nist_ctc_02_asme1_ap242-e2.stp	compatible	ok	0	0	0	0	0	0	0	0	105	0	-
+AP242	exports	nist_ctc_03_asme1_ap242-e2.stp	compatible	ok	0	0	0	0	0	0	0	0	71	0	-
+AP242	exports	nist_ctc_04_asme1_ap242-e1.stp	compatible	ok	0	0	0	0	0	0	0	0	28	0	-
+AP242	exports	nist_ctc_05_asme1_ap242-e1.stp	compatible	ok	0	0	0	0	0	0	0	0	21	0	-
+AP242	exports	nist_ftc_06_asme1_ap242-e2.stp	compatible	ok	0	0	0	0	0	0	0	0	165	0	-
+AP242	exports	nist_ftc_07_asme1_ap242-e2.stp	compatible	ok	0	0	0	0	0	0	0	0	72	0	-
+AP242	exports	nist_ftc_08_asme1_ap242-e1-tg.stp	compatible	ok	0	0	0	0	0	0	0	0	9	0	-
+AP242	exports	nist_ftc_08_asme1_ap242-e2.stp	compatible	ok	0	0	0	0	0	0	0	0	142	0	-
+AP242	exports	nist_ftc_09_asme1_ap242-e1.stp	compatible	ok	0	0	0	0	0	0	0	0	54	0	-
+AP242	exports	nist_ftc_10_asme1_ap242-e2.stp	compatible	ok	0	0	0	0	0	0	0	0	90	0	-
+AP242	exports	nist_ftc_11_asme1_ap242-e2.stp	compatible	ok	0	0	0	0	0	0	0	0	43	0	-
+AP242	exports	nist_stc_06_asme1_ap242-e3.stp	compatible	ok	0	0	0	0	0	0	0	0	57	0	-
+AP242	exports	nist_stc_07_asme1_ap242-e3.stp	compatible	ok	0	0	0	0	0	0	0	0	546	0	-
+AP242	exports	nist_stc_08_asme1_ap242-e3.stp	compatible	ok	0	0	0	0	0	0	0	0	88	0	-
+AP242	exports	nist_stc_09_asme1_ap242-e3.stp	compatible	ok	0	0	0	0	0	0	0	0	54	0	-
+AP242	exports	nist_stc_10_asme1_ap242-e2.stp	compatible	ok	0	0	0	0	0	0	0	0	298	0	-
+AP242	exports	adafruit_6536_Metro_ESP32-P4_rev_A1.stp	compatible	ok	0	0	0	0	0	0	0	0	260	0	-
+AP242	exports	stepcode_test_ap242_styled_item.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP242	exports	adafruit_5981_TRRS_Trinkey_Case.stp	compatible	ok	0	0	0	0	0	0	0	0	157	0	-
+AP242	exports	adafruit_5628_Mini_Joycon_Thumbstick.stp	compatible	ok	0	0	0	0	0	0	0	0	8	0	-
+AP242	exports	adafruit_4978_NeoKey_Breakout.stp	compatible	ok	0	0	0	0	0	0	0	0	27	0	-
+AP242	exports	adafruit_6066_Pixel_Shifter.stp	compatible	ok	0	0	0	0	0	0	0	0	45	0	-
+AP242	exports	adafruit_5708_CAN_Pal.stp	compatible	ok	0	0	0	0	0	0	0	0	44	0	-
+AP242	exports	adafruit_6092_BQ25185_3V_Buck.stp	compatible	ok	0	0	0	0	0	0	0	0	66	0	-
+AP242	exports	adafruit_6121_TMC2209_Driver.stp	compatible	ok	0	0	0	0	0	0	0	0	64	0	-
+AP242	exports	adafruit_6280_TPS65131_Boost_Converter.stp	compatible	ok	0	0	0	0	0	0	0	0	79	0	-
+AP242	dodgy	zellyn_Tsh250.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_P011.stp	compatible	resolve	1	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_Pmi163.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_P012.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_M003.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected number in instance #2.
+AP242	dodgy	zellyn_Pmi090.input.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP242	dodgy	zellyn_N032.stp	compatible	resolve	1	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_M058.stp	compatible	resolve	0	0	0	3	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_M012.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected number in instance #7.
+AP242	dodgy	zellyn_Pmi082.stp	compatible	resolve	1	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_Pmi139.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_A008.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_Pmi072.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_Pmi069.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_M054.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected ''' in instance #8.
+AP242	dodgy	zellyn_M048.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '(' in instance #1.
+AP242	dodgy	zellyn_Pmi076.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_Pmi078.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_P009.stp	compatible	resolve	0	0	0	1	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_Pmi084.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_M025.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected integer in instance #610.
+AP242	dodgy	zellyn_P022.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_M045.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_Pmi143.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_Pmi162.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_Pmi049.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected keyword in instance #35.
+AP242	dodgy	zellyn_Pmi156.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_M060.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected ''' in instance #2.
+AP242	dodgy	zellyn_Pmi005.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_A032.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_P014.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_Pmi158.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_A038.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_N033.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_N044.stp	compatible	resolve	0	0	0	2	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	dodgy	zellyn_Pmi056.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected '#' in instance #9054.
+AP242	exports	opencascade-dataset_bug32049_test.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected derived_unit in instance #429.
+AP242	exports	brlcad_ap242_pmi_retained_families.stp	compatible	ok	0	0	0	0	1	0	0	0	5	0	-
+AP242	stress	stepq_placements.stp	compatible	ok	0	0	0	1	0	0	0	0	11	0	-
+AP242	exports	pmix_part_identity.stp	compatible	ok	0	0	0	0	0	0	0	0	3	0	-
+AP242	exports	draftwright_plain_shaft_thread.stp	compatible	ok	0	0	0	0	0	0	0	0	16	0	-
+AP242	stress	stepq_context.stp	compatible	ok	0	0	0	2	2	0	1	0	14	0	-
+AP242	stress	stepq_geometry.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected geometric_representation_item in instance #307.
+AP242	exports	brlcad_ap242_swept_solids.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP242	exports	pmix_tolerance_datum_basics.stp	compatible	ok	0	0	0	0	0	1	0	0	11	0	-
+AP242	exports	opencascade-dataset_bug28444_nist_ftc_06_asme1_ct5240_rd.stp	compatible	ok	0	0	0	0	0	0	0	0	124	0	-
+AP242	exports	FreeCAD-MBDWorkbench_MBDTest01_BL.stp	compatible	resolve	0	0	0	0	8	0	0	0	0	0	Expected ',' in instance #1541.
+AP242	exports	opencascade-dataset_bug32087_part.stp	compatible	ok	0	0	0	0	0	0	0	0	55	0	-
+AP242	exports	pmix_assembly_two_parts.stp	compatible	ok	0	0	0	0	0	0	0	0	6	0	-
+AP242	exports	opencascade-dataset_bug29531_nist_ctc_02_asme1_ap242-2.stp	compatible	ok	0	0	0	0	2	44	0	0	244	0	-
+AP242	exports	opencascade-dataset_bug31685_3.stp	compatible	ok	0	0	0	0	0	0	0	0	92	0	-
+AP242	exports	opencascade-dataset_bug31685_2.stp	compatible	resolve	0	0	0	0	0	0	0	0	0	0	Expected annotation_occurrence in instance #3314.
+AP242	exports	brlcad_ap242_pmi.stp	compatible	ok	0	0	0	0	0	0	0	0	5	0	-
+AP242	exports	SFA_nist_stc_09_asme1_ap242-e4.stp	compatible	ok	0	0	0	0	0	0	0	0	61	0	-
+AP242	exports	brlcad_ap242_mapped_assembly.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP242	exports	brlcad_ap242_pmi_points.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP242	exports	opencascade-dataset_bug33569.stp	compatible	ok	0	0	0	0	0	1	0	0	31	0	-
+AP242	exports	brlcad_ap242_pmi_text.stp	compatible	ok	0	0	0	0	0	0	0	0	4	0	-
+AP242	exports	draftwright_plain_shaft_knurl.stp	compatible	ok	0	0	0	0	0	0	0	0	15	0	-
+AP242	exports	opencascade-dataset_nist_ctc_05_asme1_ap242-1.stp	compatible	ok	0	0	0	0	0	0	0	0	17	0	-
+AP242	exports	Crossbow-Filament-Cutter_Dragon_Burner_v8_Standard_Cowl_for_Crossbow.stp	compatible	ok	0	0	0	0	0	0	0	0	10	0	-
+AP242	exports	SFA_nist_ftc_08_asme1_ap242-e4-tg.stp	compatible	ok	0	0	0	0	0	0	0	0	9	0	-
