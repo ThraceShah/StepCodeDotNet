@@ -28,3 +28,14 @@ the first ENDSEC. DATA feature counts in summaries count files. Use
 `--external DIR` for a recursive .step/.stp inventory independent of the
 manifest. Unreadable or unsupported files are listed in errors and cause a
 nonzero exit. No external file is copied into the repository.
+
+## Ranking an authorized candidate directory
+
+```sh
+python3 tests/Corpus/audit/audit.py --external /path/to/candidates --out /tmp/ext.json
+python3 tests/Corpus/audit/greedy.py /tmp/coverage.json /tmp/ext.json --limit 40 --bytes 6000000
+```
+
+The command prints digest, bytes and path for manual license review and regression
+testing. The ranker ignores failed rows, deduplicates by digest, and checks that
+the declaration snapshots agree. See [external sources](external/README.md).
