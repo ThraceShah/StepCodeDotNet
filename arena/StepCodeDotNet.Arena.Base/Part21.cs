@@ -8,6 +8,7 @@ public interface ISchema
     static abstract Redeclaration[] Redeclarations { get; }
     static abstract string Check(StepEntityRef e, ushort kind, bool combination);
     static abstract InverseAttribute[] Inverses { get; }
+    static abstract bool IsExtension(ushort kind);
     static abstract ushort Id { get; }
     static abstract ReadOnlySpan<byte> Name { get; }
     static abstract StepEntityRef Allocate(StepArena arena, int id, ReadOnlySpan<byte> name, bool local);
@@ -115,6 +116,7 @@ public static unsafe partial class Part21<S> where S : ISchema
 
     private static void WritePart(ref StepWriter w, StepEntityRef p, bool local)
     {
+        if (!w.Compatible && S.IsExtension(p.Kind)) throw new InvalidOperationException("CAD extension in strict output");
         if (!p.IsOpaque) { S.Write(ref w, p, local); return; }
         if (!w.Compatible) throw new InvalidOperationException("Opaque record in strict output");
         var record = (OpaqueRecord*)p.Raw;

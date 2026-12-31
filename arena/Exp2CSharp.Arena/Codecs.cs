@@ -13,6 +13,8 @@ internal sealed partial class Emitter
     {
         Line("public sealed unsafe class Model : ISchema {");
         Constraints();
+        string extensions = s.Extensions.Count == 0 ? "false" : "kind is " + string.Join(" or ", s.Extensions.Select(x => kinds[x]));
+        Line($"public static bool IsExtension(ushort kind) => {extensions};");
         Line("public static InverseAttribute[] Inverses { get; } = [");
         foreach (var x in s.Inverses)
             Line($"new(\"{x.Owner}\",\"{x.Name}\",\"{x.Source}\",\"{x.Attribute}\",{Visitor(x.Owner)}.Matches,{Visitor(x.Source)}.Matches),");

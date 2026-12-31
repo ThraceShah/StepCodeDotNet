@@ -7,6 +7,7 @@ internal record EntityDef(string[] Parents, AttributeDef[] Attributes);
 internal sealed class Schema
 {
     public Dictionary<string, string> CollectionKinds { get; } = [];
+    public HashSet<string> Extensions { get; } = [];
     public HashSet<string> Abstract { get; } = [];
     public List<(string Owner, string Expression, bool Required)> Constraints { get; } = [];
     public Dictionary<string, string> Aliases { get; } = [];
