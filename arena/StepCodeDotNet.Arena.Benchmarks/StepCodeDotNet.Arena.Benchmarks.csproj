@@ -9,4 +9,15 @@
     <ProjectReference Include="../StepCodeDotNet.Arena.Base/StepCodeDotNet.Arena.Base.csproj" />
     <ProjectReference Include="../Exp2CSharp.Arena/Exp2CSharp.Arena.csproj" ReferenceOutputAssembly="false" />
   </ItemGroup>
+  <Import Project="../Generate.targets" />
+  <ItemGroup>
+    <ProjectReference Include="../../src/StepCodeDotNet.Base/StepCodeDotNet.Base.csproj" />
+    <ProjectReference Include="../../src/Exp2CSharp/Exp2CSharp.csproj" ReferenceOutputAssembly="false" />
+    <Compile Include="$(IntermediateOutputPath)managed/Schema.g.cs" />
+  </ItemGroup>
+  <Target Name="GenerateManaged" BeforeTargets="CoreCompile" DependsOnTargets="ResolveProjectReferences"
+          Inputs="schema.exp;../../src/Exp2CSharp/bin/$(Configuration)/net10.0/Exp2CSharp.dll"
+          Outputs="$(IntermediateOutputPath)managed/Schema.g.cs">
+    <Exec Command="dotnet &quot;../../src/Exp2CSharp/bin/$(Configuration)/net10.0/Exp2CSharp.dll&quot; schema.exp &quot;$(IntermediateOutputPath)managed&quot;" />
+  </Target>
 </Project>
