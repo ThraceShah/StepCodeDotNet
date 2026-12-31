@@ -69,6 +69,45 @@ public sealed class GeneratedSchemaTests
         var dir = Directory.CreateTempSubdirectory("step-cad-");
         try
         {
+            var (name, parsed) = ExpressParser.Parse("""
+                SCHEMA Collision;
+                (* ENTITY fake; (* nested *) END_ENTITY; *)
+                TYPE distance = length; END_TYPE;
+                TYPE length = REAL; END_TYPE;
+                TYPE inner = SELECT (distance, root); END_TYPE;
+                TYPE choice = SELECT (inner); END_TYPE;
+                ENTITY root; id : INTEGER; END_ENTITY;
+                ENTITY left SUBTYPE OF (root); name : STRING; END_ENTITY;
+                ENTITY right SUBTYPE OF (root); name : INTEGER; END_ENTITY;
+                ENTITY class SUBTYPE OF (left, right);
+                  SELF\left.name : STRING(10);
+                  event : OPTIONAL LIST OF choice;
+                DERIVE calculated : INTEGER := 1;
+                END_ENTITY;
+                FUNCTION f : INTEGER;
+                  FUNCTION g : INTEGER; RETURN(1); END_FUNCTION;
+                  RETURN(g());
+                END_FUNCTION;
+                END_SCHEMA;
+                """);
+            using (var writer = File.CreateText(Path.Combine(dir.FullName, "Collision.g.cs")))
+                new SchemaEmitter(parsed, writer).Write(name);
+            File.WriteAllText(Path.Combine(dir.FullName, "Check.cs"), """
+                using StepCodeDotNet.Base;
+                using StepCodeDotNet.Gen.collision;
+                public static class Check
+                {
+                    public static void Run()
+                    {
+                        var graph = StepMaterializer<StepObjCreator>.Resolve(
+                            "DATA;#1=CLASS(7,'a',2,(DISTANCE(1.5),#1));ENDSEC;"u8);
+                        var item = (IClass)graph.Single();
+                        if (item.id.Value != 7 || ((ILeft)item).name.Value != "a" ||
+                            ((IRight)item).name.Value != 2 || item.@event[0].As_distance.Value != 1.5 ||
+                            !ReferenceEquals(item, item.@event[1].Reference)) throw new Exception();
+                    }
+                }
+                """);
             CadSchema().WriteProject("cad", dir.FullName);
             File.Copy(Path.Combine(AppContext.BaseDirectory, "Consumer.cs"), Path.Combine(dir.FullName, "Consumer.cs"));
             var start = new ProcessStartInfo("dotnet", "build cad.csproj -c Release --nologo -warnaserror")
@@ -87,6 +126,7 @@ public sealed class GeneratedSchemaTests
                 File.ReadAllBytes(Path.Combine(dir.FullName, "bin/Release/net10.0/cad.dll"))));
             var run = assembly.GetType("Consumer", true).GetMethod("Verify").CreateDelegate<Action<string>>();
             run(dir.FullName);
+            assembly.GetType("Check", true).GetMethod("Run").CreateDelegate<Action>()();
         }
         finally
         {

@@ -11,8 +11,8 @@ try
     new ExpResolver(Path.GetFullPath(args[0]), Path.GetFullPath(args[1])).Resolve();
     return 0;
 }
-catch (TypeInitializationException ex) when (ex.InnerException is DllNotFoundException or BadImageFormatException)
+catch (Exception ex) when (ex is FormatException or IOException or ArgumentException)
 {
-    Console.Error.WriteLine($"Cannot initialize native EXPRESS on {System.Runtime.InteropServices.RuntimeInformation.RuntimeIdentifier}. {ex.InnerException.Message}");
+    Console.Error.WriteLine($"{args[0]}: {ex.Message}");
     return 1;
 }

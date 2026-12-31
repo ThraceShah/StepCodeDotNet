@@ -39,7 +39,7 @@ internal sealed class SchemaEmitter(Schema schema, TextWriter output)
         foreach (var (type, values) in schema.Enums)
             output.WriteLine($"public enum {type} {{ {string.Join(", ", values)} }}");
         foreach (var (type, element) in schema.Aggregates)
-            output.WriteLine($"public sealed class {type}({TypeName(element)}[] items){Interfaces(type)} {{ public {TypeName(element)}[] Items {{ get; }} = items; }}");
+            output.WriteLine($"public sealed class {type}({TypeName(element)}[] items) {{ public {TypeName(element)}[] Items {{ get; }} = items; }}");
         foreach (var (type, primitive) in schema.Scalars)
         {
             string storage = primitive switch
@@ -86,14 +86,20 @@ internal sealed class SchemaEmitter(Schema schema, TextWriter output)
         output.WriteLine($"    protected override Type Contract => typeof({Contract(name)});");
         var slots = Hierarchy(name).Distinct()
             .SelectMany(owner => schema.Entities[owner].Attributes.Select(attr => (owner, attr))).ToArray();
+        // Independent parents can declare identically named, unrelated slots.
+        var ambiguous = slots.GroupBy(s => s.attr.Name).Where(g => g.Count() > 1).Select(g => g.Key).ToHashSet();
+        string Access(int i) => ambiguous.Contains(slots[i].attr.Name)
+            ? $"(({Contract(slots[i].owner)})this).{slots[i].attr.Name}" : $"this.{slots[i].attr.Name}";
         for (int slot = 0; slot < slots.Length; slot++)
         {
             var (owner, attr) = slots[slot];
-            output.Write($"    public {PropertyType(attr)} {attr.Name}");
+            output.Write(ambiguous.Contains(attr.Name)
+                ? $"    {PropertyType(attr)} {Contract(owner)}.{attr.Name}"
+                : $"    public {PropertyType(attr)} {attr.Name}");
             if (owner == name) output.WriteLine($" {{ get; set {{ ClearMissing({slot}); field = value; }} }}");
             else
             {
-                var forward = $"Owner.GetPart<{owner}_imp>().{attr.Name}";
+                var forward = $"Owner.GetPart<{Contract(owner)}>().{attr.Name}";
                 output.WriteLine();
                 output.WriteLine("    {");
                 output.WriteLine($"        get => Owner is null ? field : {forward};");
@@ -120,7 +126,7 @@ internal sealed class SchemaEmitter(Schema schema, TextWriter output)
             string indent = i < inherited ? "            " : "        ";
             if (i != 0 && i != inherited) output.WriteLine($"{indent}r.Require(',');");
             output.WriteLine($"{indent}if (r.Missing(out char token{i})) MarkMissing({i}, {slots.Length}, token{i});");
-            output.WriteLine($"{indent}else this.{attr.Name} = {Read(attr.Type)};");
+            output.WriteLine($"{indent}else {Access(i)} = {Read(attr.Type)};");
             if (i + 1 == inherited)
             {
                 if (i + 1 < slots.Length) output.WriteLine("            r.Require(',');");
@@ -143,7 +149,7 @@ internal sealed class SchemaEmitter(Schema schema, TextWriter output)
             var attr = slots[i].attr;
             string indent = i < inherited ? "            " : "        ";
             if (i != 0 && i != inherited) output.WriteLine($"{indent}w.Raw(\",\"u8);");
-            string field = $"this.{attr.Name}";
+            string field = Access(i);
             output.WriteLine($"{indent}if (!WriteMissing(ref w, {i}))");
             if (PropertyType(attr).EndsWith('?'))
             {
