@@ -2,7 +2,7 @@ using System.Text;
 
 namespace StepCodeDotNet.Arena;
 
-public enum ResolutionKind { ShortName, Extension, Unknown, RelaxedReference, InferredSelect, Narrowing }
+public enum ResolutionKind { ShortName, Extension, Unknown, RelaxedReference, InferredSelect, Narrowing, Alias, MissingElement }
 public readonly record struct ResolutionNotice(int LineId, ResolutionKind Kind, string Detail);
 public sealed record StepResolveOptions(bool Compatible = false, Action<ResolutionNotice> Report = null,
     bool ValidateCombinations = false);
@@ -28,7 +28,7 @@ public unsafe ref partial struct StepReader
 
         if (Compatible && ShortNames.TryGetValue(StepReader.Key(name), out var pair) && Ascii.EqualsIgnoreCase(name, pair.Short))
         {
-            Notice(ResolutionKind.ShortName, Encoding.ASCII.GetString(name));
+            Notice(ResolutionKind.ShortName, Encoding.ASCII.GetString(pair.Full));
             name = pair.Full;
         }
         try

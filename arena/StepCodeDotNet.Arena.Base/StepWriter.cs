@@ -102,6 +102,7 @@ public ref partial struct StepWriter
     public void Marker(byte marker) => Byte(marker);
     public void Binary(ArenaString value)
     {
+        if (!StepReader.ValidBinary(value.Bytes)) throw new InvalidOperationException("Invalid binary literal");
         Byte(34);
         Raw(value.Bytes);
         Byte(34);
@@ -109,8 +110,23 @@ public ref partial struct StepWriter
     public void Text(ArenaString value)
     {
         Byte(39);
-        foreach (byte b in value.Bytes)
+        var bytes = value.Bytes;
+        while (!bytes.IsEmpty)
         {
+            byte b = bytes[0];
+            if (b >= 128)
+            {
+                if (Rune.DecodeFromUtf8(bytes, out var rune, out int count) != OperationStatus.Done)
+                    throw new InvalidOperationException("Invalid UTF-8");
+                byte digits = rune.IsBmp ? (byte)4 : (byte)8;
+                Raw(rune.IsBmp ? @"\X2\"u8 : @"\X4\"u8);
+                Utf8Formatter.TryFormat(rune.Value, Reserve(digits), out _, new StandardFormat('X', digits));
+                used += digits;
+                Raw(@"\X0\"u8);
+                bytes = bytes[count..];
+                continue;
+            }
+            bytes = bytes[1..];
             if (b is 39 or 92) Byte(b);
             if (b < 32 || b == 127)
             {

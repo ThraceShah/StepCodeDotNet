@@ -10,6 +10,21 @@ public unsafe ref partial struct StepReader
     internal StepResolveOptions Options;
     internal StepReader(ReadOnlySpan<byte> input, int number = 0) { id = number; rest = input; }
 
+    public static StepReader OpenData(StepArena arena, ReadOnlySpan<byte> input)
+    {
+        var reader = new StepReader(input) { Arena = arena };
+        StepHeader.Parse(ref reader);
+        reader.Data();
+        return reader;
+    }
+
+    public bool FollowedByUnit<T>() where T : unmanaged, IVisitor<T>
+    {
+        var scan = this;
+        scan.Real();
+        return scan.Take(',') && scan.Peek() == '#' && Index.TryGetValue(scan.Reference(), out var unit) && unit.Is<T>();
+    }
+
     public readonly FormatException Expected(string what) => new($"Expected {what} in instance #{id}.");
 
     internal static void Skip(ref ReadOnlySpan<byte> input)
@@ -279,12 +294,20 @@ public unsafe ref partial struct StepReader
         }
     }
 
+    internal static bool ValidBinary(ReadOnlySpan<byte> value)
+    {
+        if (value.IsEmpty || value[0] is < 48 or > 51) return false;
+        if (value.Length == 1) return value[0] == 48;
+        foreach (byte b in value[1..]) if (!char.IsAsciiHexDigit((char)b)) return false;
+        Utf8Parser.TryParse(value[1..2], out byte first, out _, 'X');
+        return first < (16 >> (value[0] - 48));
+    }
+
     public ArenaString Binary()
     {
         Require('"');
         int n = rest.IndexOf((byte)'"');
-        if (n < 1 || rest[0] is < 48 or > 51) throw Expected("binary");
-        foreach (byte b in rest[..n]) if (!char.IsAsciiHexDigit((char)b)) throw Expected("hex");
+        if (n < 1 || !ValidBinary(rest[..n])) throw Expected("binary");
         var value = Arena.Copy(rest[..n]);
         rest = rest[(n+1)..];
         return value;
@@ -296,6 +319,9 @@ public unsafe ref partial struct StepReader
         if (s.IndexOfAny((byte)'\'', (byte)'\\') < 0) return Arena.Copy(s);
         var buf = Arena.Array<byte>(s.Length);
         int n = 0;
+        Encoding page = Encoding.Latin1;
+        Span<byte> shifted = stackalloc byte[1];
+        Span<char> character = stackalloc char[1];
         while (!s.IsEmpty)
         {
             if (s.StartsWith("''"u8) || s.StartsWith(@"\\"u8))
@@ -306,10 +332,17 @@ public unsafe ref partial struct StepReader
             else if (s.StartsWith(@"\S\"u8))
             {
                 if (s.Length < 4 || s[3] is < 32 or > 126) throw Expected("shift character");
-                n += new Rune(128 + s[3]).EncodeToUtf8(buf.Span[n..]);
+                shifted[0] = (byte)(128 + s[3]);
+                page.GetChars(shifted, character);
+                n += new Rune(character[0]).EncodeToUtf8(buf.Span[n..]);
                 s = s[4..];
             }
-            else if (s.StartsWith(@"\PA\"u8)) s = s[4..];
+            else if (s.Length >= 4 && s.StartsWith(@"\P"u8) && s[2] is >= 65 and <= 73 && s[3] == 92)
+            {
+                page = s[2] == 65 ? Encoding.Latin1 :
+                    CodePagesEncodingProvider.Instance.GetEncoding(28591 + s[2] - 65) ?? throw Expected("ISO 8859 page");
+                s = s[4..];
+            }
             else if (s[0] != '\\') { buf[n++] = s[0]; s = s[1..]; }
             else if (s.StartsWith(@"\N\"u8) || s.StartsWith(@"\F\"u8)) s = s[3..];
             else if (s.StartsWith(@"\X\"u8) || s.StartsWith(@"\X2\"u8) || s.StartsWith(@"\X4\"u8))

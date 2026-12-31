@@ -19,7 +19,7 @@ public unsafe class IndustrialTests
             ENDSEC; DATA;
             #1=PAYLOAD("0AB",
             /* ; */ -0.,9223372036854775807);
-            #2=PAYLOAD("18",1.2345678901234567E-120,-9223372036854775808);
+            #2=PAYLOAD("17",1.2345678901234567E-120,-9223372036854775808);
             ENDSEC; END-ISO-10303-21;
             """;
         var graph = Part21<Model>.Resolve(a, Encoding.UTF8.GetBytes(input), out var h);
@@ -29,6 +29,7 @@ public unsafe class IndustrialTests
         h.Name = "D'Artagnan\\🙂";
         var b = new ArrayBufferWriter<byte>();
         Part21<Model>.Write(b, graph, h);
+        Assert.Contains(@"\X4\0001F642\X0\", Encoding.ASCII.GetString(b.WrittenSpan));
         a.Reset();
         var copy = Part21<Model>.Resolve(a, b.WrittenSpan, out var second);
         Assert.Equal(h.Name, second.Name);
@@ -156,5 +157,15 @@ public unsafe class IndustrialTests
             Assert.Equal(0, arena.UsedBytes);
         }
         finally { File.Delete(path); }
+    }
+
+    [Fact]
+    public void RejectInvalidBinaryAndEscapes()
+    {
+        using var a = new StepArena();
+        Assert.Throws<FormatException>(() => Part21<Model>.Resolve(a, "DATA;#1=PAYLOAD(\"3F\",0.,1);ENDSEC;"u8));
+        Assert.Throws<FormatException>(() => Part21<Model>.Resolve(a, @"DATA;#1=LEFT(1,'\X4\00110000\X0\');ENDSEC;"u8));
+        var graph = Part21<Model>.Resolve(a, @"DATA;#1=LEFT(1,'\S\'');ENDSEC;"u8);
+        Assert.Equal("§", graph[0].As<LeftVisitor>().text.ToString());
     }
 }

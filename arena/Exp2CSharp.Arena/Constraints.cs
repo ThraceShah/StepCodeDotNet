@@ -22,7 +22,7 @@ internal sealed partial class Emitter
                     Line($"if(kind=={kinds[owner]} || !e.IsComplex) {{ var error=Check_{owner}(e,combination); if(error!=null) return error; }}");
             Line("break;");
         }
-        Line("} return null; }");
+        Line("default: break; } return null; }");
         foreach (var t in s.Entities.Keys)
         {
             var narrow = s.Narrow.Where(x => x.Key.Child == t).ToArray();
