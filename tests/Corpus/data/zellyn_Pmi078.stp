@@ -1,0 +1,28 @@
+ISO-10303-21;
+/* Pmi078: Part AXIS2_PLACEMENT_3D has origin at (100,0,0); ANNOTATION_TEXT_OCCURRENCE 'label' carries text position CARTESIAN_POINT (5,0,0) emitted relative to the part frame; a reader that treats this as a world-frame coordinate places the PMI text at (5,0,0) instead of the correct (105,0,0); receivers must add the part's AXIS2_PLACEMENT_3D origin offset when resolving annotation text positions; silently placing text at the raw coordinate without frame transformation is forbidden; GEOMETRIC_CURVE_SET IS model entity — OCC yields empty */
+HEADER;
+FILE_DESCRIPTION(('Pmi078'),'2;1');
+FILE_NAME('Pmi078.stp','2026-06-17T00:00:00',(''),(''),'cad-research-suite','','');
+FILE_SCHEMA(('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 1 1 4 }'));
+ENDSEC;
+DATA;
+#9000=APPLICATION_CONTEXT('mechanical design');
+#1=CARTESIAN_POINT('',(0.0,0.0,0.0));
+#2=GEOMETRIC_CURVE_SET('',(#1));
+#9050=PRODUCT_CONTEXT('',#9000,'mechanical');
+#9051=PRODUCT('Pmi078','Pmi078','',(#9050));
+#9052=PRODUCT_DEFINITION_FORMATION('','',#9051);
+#9053=PRODUCT_DEFINITION_CONTEXT('part definition',#9000,'design');
+#9054=PRODUCT_DEFINITION('','','',#9052,#9053);
+#9055=PRODUCT_DEFINITION_SHAPE('','','',#9054);
+#9056=(LENGTH_UNIT()NAMED_UNIT(*)SI_UNIT(.MILLI.,.METRE.));
+#9057=(NAMED_UNIT(*)PLANE_ANGLE_UNIT()SI_UNIT($,.RADIAN.));
+#9058=(NAMED_UNIT(*)SI_UNIT($,.STERADIAN.)SOLID_ANGLE_UNIT());
+#9059=UNCERTAINTY_MEASURE_WITH_UNIT(LENGTH_MEASURE(1.0E-7),#9056,'distance_accuracy_value','');
+#9060=(GEOMETRIC_REPRESENTATION_CONTEXT(3)GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT((#9059))GLOBAL_UNIT_ASSIGNED_CONTEXT((#9056,#9057,#9058))REPRESENTATION_CONTEXT('','3D'));
+#9061=MANIFOLD_SURFACE_SHAPE_REPRESENTATION('',(#2),#9060);
+#9062=SHAPE_DEFINITION_REPRESENTATION(#9055,#9061);
+#9063=CARTESIAN_POINT('text_pos_local',(5.0,0.0,0.0));
+#9064=ANNOTATION_TEXT_OCCURRENCE('label','annotation in part frame',(),#9063);
+ENDSEC;
+END-ISO-10303-21;

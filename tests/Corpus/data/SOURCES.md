@@ -39,3 +39,28 @@ The DATA markers counted for `assembly`, `rational_curves` and `rational_surface
 are respectively `NEXT_ASSEMBLY_USAGE_OCCURRENCE(`, `RATIONAL_B_SPLINE_CURVE(`
 and `RATIONAL_B_SPLINE_SURFACE(`. These are literal matches, not resolved topology.
 Only rows with `smoke: true` are in the fast subset.
+
+## Four-schema expansion (271 more files)
+
+The first 46 rows above describe the baseline at `3d49133`. For every addition
+[manifest.json](manifest.json) records the exact source path (immutable raw Git
+URL or ZIP member), SHA-256 of the **unmodified** bytes, contributor and terms.
+The per-file notices remain in place. Relative references in multi-file exports
+such as S1 are preserved as strings. Restore original paths from the URLs for
+assembly software. The test reads one physical file at a time.
+
+| Added | Upstream and scope | Terms shipped here |
+|---:|---|---|
+| 60 | Adafruit Industries, same revision as above | [MIT](Adafruit-LICENSE.txt) |
+| 38 | KiCad library, same revision as above, with individual attributions | [CC BY-SA 4.0 with exception](KiCad-LICENSE.md) |
+| 4 | [NIST D2MI](https://www.nist.gov/system/files/documents/el/msid/infotest/NIST-D2MI-Models.zip), 905–908, archive SHA-256 `f20e36fb68633129dfedadf209ba4836bb0e42e18f12e7a2c28140ecdfb26cf3` | [NIST unrestricted use, Disclaimers](https://www.nist.gov/ctl/smart-connected-systems-division/smart-connected-manufacturing-systems-group/mbe-pmi-0) |
+| 18 | [STEPcode](https://github.com/stepcode/stepcode/tree/24783b448511b8f6bce2829286a3f00015430236), [CAx-IF AP214 cases](https://github.com/stepcode/stepcode/wiki/Sample-step-files) and AP242 styled item test | [BSD-3-Clause, collective work](STEPcode-COPYING.txt) |
+| 2 | [Open CASCADE Technology](https://github.com/Open-Cascade-SAS/OCCT/tree/bac8398664193b20ae1c9d19f9fa7807b725ce0f/data/step), linkrods and screw | [LGPL 2.1](OCCT-LICENSE.txt) with [exception](OCCT-EXCEPTION.txt) |
+| 3 | [FreeCAD test data](https://github.com/FreeCAD/FreeCAD/tree/1a873a40628015bbe432133480b8b63f060e6f46/data/tests/Step) including AP203 assembly | [LGPL 2.1](FreeCAD-LICENSE.txt) |
+| 1 | [CadQuery](https://github.com/CadQuery/cadquery/tree/5d71e5f8fefd399a12443bba4a87f6506992d7a0/tests/testdata) | [Apache 2.0](CadQuery-LICENSE.txt) |
+| 16 | [hducg MFCAD](https://github.com/hducg/MFCAD/tree/ef6d58a40164d5192666821ce98d0cc90e379fac), machining feature labels | [MIT](MFCAD-LICENSE.txt) |
+| 129 | [Zellyn Hunter, dodgy-step-files](https://github.com/zellyn/dodgy-step-files/tree/2a27aed219fbf930218aac5f24b07c131411b3de/step-examples), deliberately pathological, original small fixtures | [MIT](Dodgy-STEP-LICENSE.txt) |
+
+The STEPcode terms apply to the pinned collection. They are not asserted
+for other CAx-IF rounds. No independent grants are inferred from the ability
+to download a file. See [coverage](../COVERAGE.md) for cohort definitions.
