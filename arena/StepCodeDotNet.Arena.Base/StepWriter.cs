@@ -44,9 +44,9 @@ public ref partial struct StepWriter
         used++;
     }
 
-    public void Integer(int value)
+    public void Integer(long value)
     {
-        Utf8Formatter.TryFormat(value, Reserve(11), out int length);
+        Utf8Formatter.TryFormat(value, Reserve(20), out int length);
         used += length;
     }
 

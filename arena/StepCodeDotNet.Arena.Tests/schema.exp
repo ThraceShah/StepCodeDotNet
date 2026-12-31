@@ -43,4 +43,5 @@ ENTITY diamond SUBTYPE OF (left,right);
  next:root; grid:LIST OF LIST OF REAL;
 END_ENTITY;
 ENTITY sample; choices:LIST OF mixed; END_ENTITY;
+ENTITY payload; data:BINARY; scale:REAL; count:INTEGER; END_ENTITY;
 END_SCHEMA;

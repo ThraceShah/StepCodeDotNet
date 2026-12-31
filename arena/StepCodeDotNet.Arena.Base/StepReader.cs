@@ -143,10 +143,10 @@ public unsafe ref struct StepReader
         throw Expected("logical");
     }
 
-    public int Integer()
+    public long Integer()
     {
         Peek();
-        if (!Utf8Parser.TryParse(rest, out int n, out int length)) throw Expected("integer");
+        if (!Utf8Parser.TryParse(rest, out long n, out int length)) throw Expected("integer");
         rest = rest[length..];
         return n;
     }
@@ -161,10 +161,10 @@ public unsafe ref struct StepReader
         while (i < rest.Length && char.IsAsciiDigit((char)rest[i])) i++;
         if (i == start) throw Expected("number");
         real = i < rest.Length && rest[i] == '.';
-        if (!real) return Integer();
+        if (!real && i - start <= 9) return Integer();
         // The writer emits integral REALs with a trailing dot. At a parameter
         // delimiter up to nine digits fit exactly, including signed zero.
-        if (i - start <= 9 && i + 1 < rest.Length && (char)rest[i + 1] is ',' or ')')
+        if (real && i - start <= 9 && i + 1 < rest.Length && (char)rest[i + 1] is ',' or ')')
         {
             int magnitude = 0;
             for (int j = start; j < i; j++) magnitude = magnitude * 10 + (rest[j] - '0');
@@ -206,9 +206,19 @@ public unsafe ref struct StepReader
         int i = 0;
         while (true)
         {
-            int end = rest[i..].IndexOf((byte)'\'');
+            int end = rest[i..].IndexOfAny((byte)'\'', (byte)'\\');
             if (end < 0) throw Expected("closing apostrophe");
-            i += end + 1;
+            i += end;
+            if (rest[i] == '\\')
+            {
+                int skip = rest[i..].StartsWith(@"\S\"u8) ? 4 :
+                    rest[i..].StartsWith(@"\\"u8) ? 2 :
+                    rest.Length - i >= 3 && rest[i+2] == '\\' ? 3 : 4;
+                if (i > rest.Length - skip) throw Expected("escape");
+                i += skip;
+                continue;
+            }
+            i++;
             if (i == rest.Length || rest[i] != '\'') break;
             i++;
         }
@@ -275,6 +285,13 @@ public unsafe ref struct StepReader
                 buf[n++] = s[0];
                 s = s[2..];
             }
+            else if (s.StartsWith(@"\S\"u8))
+            {
+                if (s.Length < 4 || s[3] is < 32 or > 126) throw Expected("shift character");
+                n += new Rune(128 + s[3]).EncodeToUtf8(buf.Span[n..]);
+                s = s[4..];
+            }
+            else if (s.StartsWith(@"\PA\"u8)) s = s[4..];
             else if (s[0] != '\\') { buf[n++] = s[0]; s = s[1..]; }
             else if (s.StartsWith(@"\N\"u8) || s.StartsWith(@"\F\"u8)) s = s[3..];
             else if (s.StartsWith(@"\X\"u8) || s.StartsWith(@"\X2\"u8) || s.StartsWith(@"\X4\"u8))
@@ -295,14 +312,20 @@ public unsafe ref struct StepReader
         return new(buf.Ptr, n);
     }
 
+    internal void ExpectSection(ReadOnlySpan<byte> name)
+    {
+        Peek();
+        if (!rest.StartsWith(name)) throw Expected(Encoding.ASCII.GetString(name));
+        rest = rest[name.Length..];
+        Require(';');
+    }
+
     internal void Data()
     {
-        while (Peek() != '\0')
-        {
-            if (rest.StartsWith("DATA"u8) && Section("DATA"u8)) return;
-            if (Peek() == '\'') Quoted();
-            else rest = rest[1..];
-        }
-        throw Expected("DATA;");
+        Peek();
+        if (!rest.StartsWith("DATA"u8)) throw Expected("DATA");
+        rest = rest[4..];
+        if (Peek() == '(') SkipGroup();
+        Require(';');
     }
 }

@@ -13,25 +13,40 @@ public interface ISchema
 
 public static unsafe class Part21<S> where S : ISchema
 {
-    public static StepEntityRef[] Resolve(StepArena arena, string path)
+    public static StepEntityRef[] Resolve(StepArena arena, string path) => Resolve(arena, path, out _);
+
+    public static StepEntityRef[] Resolve(StepArena arena, string path, out StepHeader header)
     {
-        using var file = File.OpenRead(path);
-        int n = checked((int)file.Length);
-        var buffer = ArrayPool<byte>.Shared.Rent(n);
-        try
-        {
-            file.ReadExactly(buffer.AsSpan(0, n));
-            return Resolve(arena, buffer.AsSpan(0, n));
-        }
-        finally { ArrayPool<byte>.Shared.Return(buffer); }
+        using var file = new MappedInput(path);
+        return Resolve(arena, file.Address, file.Length, out header);
     }
 
-    public static StepEntityRef[] Resolve(StepArena arena, ReadOnlySpan<byte> input)
+    public static StepEntityRef[] Resolve(StepArena arena, ReadOnlySpan<byte> input) => Resolve(arena, input, out _);
+
+    public static StepEntityRef[] Resolve(StepArena arena, ReadOnlySpan<byte> input, out StepHeader header)
     {
-        using var index = new EntityIndex(input.Length / 32);
-        var r = new StepReader(input) { Index = index, Arena = arena };
+        fixed (byte* start = input) return Resolve(arena, start, input.Length, out header);
+    }
+
+    // Advance a span window at record boundaries. Offsets remain 64 bit on both passes.
+    private static void Window(ref StepReader r, byte* start, long length, ref long end)
+    {
+        if (end == length || r.rest.Length > int.MaxValue / 2) return;
+        long offset = end - r.rest.Length;
+        end = Math.Min(length, offset + int.MaxValue);
+        r.rest = new(start + offset, (int)(end - offset));
+    }
+
+    private static StepEntityRef[] Resolve(StepArena arena, byte* start, long length, out StepHeader header)
+    {
+        using var index = new EntityIndex((int)Math.Min(length / 32, 4_194_304));
+        long end = 0;
+        var r = new StepReader { Index = index, Arena = arena };
+        Window(ref r, start, length, ref end);
+        header = StepHeader.Parse(ref r);
         r.Data();
         var data = r.rest;
+        var dataEnd = end;
         List<StepEntityRef> rows = [];
         List<StepEntityRef> parts = [];
         while (r.Peek() == '#')
@@ -59,11 +74,14 @@ public static unsafe class Part21<S> where S : ISchema
             }
             if (id <= 0 || !r.Index.TryAdd(id, root)) throw r.Expected("unique positive id");
             rows.Add(root);
+            Window(ref r, start, length, ref end);
         }
         if (!r.Section("ENDSEC"u8)) throw r.Expected("ENDSEC;");
         r.rest = data;
+        end = dataEnd;
         foreach (var root in rows)
         {
+            Window(ref r, start, length, ref end);
             r.Header();
             if (root.IsComplex)
             {
@@ -77,16 +95,20 @@ public static unsafe class Part21<S> where S : ISchema
         return rows.ToArray();
     }
 
-    public static void Write(IBufferWriter<byte> output, ReadOnlySpan<StepEntityRef> graph)
+    public static void Write(IBufferWriter<byte> output, ReadOnlySpan<StepEntityRef> graph, StepHeader header = null)
     {
         using var index = new EntityIndex(Math.Min(graph.Length, 4_194_303) + 1);
         var w = new StepWriter(output) { Index = index };
         foreach (var root in graph)
             if (root.SchemaId != S.Id || root.LineId <= 0 || !w.Index.TryAdd(root.LineId, root))
                 throw new InvalidOperationException("Expected distinct positive ids in this schema");
-        w.Raw("ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION((''),'2;1');\nFILE_NAME('','1970-01-01T00:00:00',(''),(''),'','','');\nFILE_SCHEMA(('"u8);
-        w.Raw(S.Name);
-        w.Raw("'));\nENDSEC;\nDATA;\n"u8);
+        if (header != null) header.Write(ref w);
+        else
+        {
+            w.Raw("ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION((''),'2;1');\nFILE_NAME('','1970-01-01T00:00:00',(''),(''),'','','');\nFILE_SCHEMA(('"u8);
+            w.Raw(S.Name);
+            w.Raw("'));\nENDSEC;\nDATA;\n"u8);
+        }
         foreach (var root in graph)
         {
             w.Raw("#"u8);

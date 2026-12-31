@@ -1,0 +1,42 @@
+using System.Buffers;
+using System.Text;
+using Generated.cad;
+using Xunit;
+
+namespace StepCodeDotNet.Arena.Tests;
+
+public unsafe class IndustrialTests
+{
+    [Fact]
+    public void HeaderAndLiterals()
+    {
+        using var a = new StepArena();
+        var input = """
+            ISO-10303-21;
+            HEADER; FILE_DESCRIPTION(('a','b'),'2;1');
+            FILE_NAME('O''Neil\\','now',('A','\S\D'),('org'),'pre','sys','\X2\4E2D\X0\');
+            FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 2 }'));
+            ENDSEC; DATA;
+            #1=PAYLOAD("0AB",
+            /* ; */ -0.,9223372036854775807);
+            #2=PAYLOAD("18",1.2345678901234567E-120,-9223372036854775808);
+            ENDSEC; END-ISO-10303-21;
+            """;
+        var graph = Part21<Model>.Resolve(a, Encoding.UTF8.GetBytes(input), out var h);
+        Assert.Equal("AP214", h.ApplicationProtocol);
+        Assert.Equal("Ä", h.Authors[1]);
+        Assert.Equal("中", h.Authorization);
+        h.Name = "D'Artagnan\\🙂";
+        var b = new ArrayBufferWriter<byte>();
+        Part21<Model>.Write(b, graph, h);
+        a.Reset();
+        var copy = Part21<Model>.Resolve(a, b.WrittenSpan, out var second);
+        Assert.Equal(h.Name, second.Name);
+        Assert.Equal(h.Description, second.Description);
+        Assert.Equal(long.MaxValue, copy[0].As<PayloadVisitor>().count);
+        Assert.Equal(long.MinValue, copy[1].As<PayloadVisitor>().count);
+        Assert.Equal(long.MinValue, BitConverter.DoubleToInt64Bits(copy[0].As<PayloadVisitor>().scale));
+        Assert.Equal(1.2345678901234567E-120, copy[1].As<PayloadVisitor>().scale);
+        Assert.Equal("0AB", copy[0].As<PayloadVisitor>().data.ToString());
+    }
+}

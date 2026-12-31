@@ -32,7 +32,7 @@ internal sealed partial class Emitter(Schema s, TextWriter output)
         if (s.Enums.ContainsKey(t)) return Pascal(t);
         return s.Scalars.GetValueOrDefault(t, t) switch
         {
-            "INTEGER" => "int",
+            "INTEGER" => "long",
             "REAL" or "NUMBER" => "double",
             "BOOLEAN" => "bool",
             "LOGICAL" => "LOGICAL",

@@ -54,7 +54,7 @@ if (route == "managed")
     // Reuse output storage, count actual encoded bytes. Input preparation and
     // reparsing are outside the write-only timings.
     var output = new System.Buffers.ArrayBufferWriter<byte>();
-    var header = new StepHeader { Schemas = ["PERF"] };
+    var header = new StepCodeDotNet.Base.StepHeader { Schemas = ["PERF"] };
     long WriteGraph()
     {
         output.ResetWrittenCount();
@@ -95,7 +95,7 @@ else
     var managed = StepMaterializer<StepObjCreator>.Resolve(output.WrittenSpan);
     ManagedWalk(managed);
     var reencoded = new ArrayBufferWriter<byte>();
-    StepObjCreator.Write(reencoded, managed, new StepHeader { Schemas = ["PERF"] });
+    StepObjCreator.Write(reencoded, managed, new StepCodeDotNet.Base.StepHeader { Schemas = ["PERF"] });
     if (!DataSection(output.WrittenSpan).SequenceEqual(DataSection(reencoded.WrittenSpan)))
         throw new Exception("Managed re-encoding changed Arena DATA");
 }
