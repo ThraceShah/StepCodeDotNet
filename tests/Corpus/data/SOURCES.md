@@ -85,12 +85,12 @@ interoperability testing. The project license does not replace individual origin
 rights. The manifest records the original name via a pinned URL or archive member,
 attribution, terms, digest and bytes. Keep notices and embedded FILE_NAME records.
 The STEP Tools pass initially selected 15 files. The second selection made teampart
-and f1-db-214 redundant, leaving 13 STEP Tools samples plus the 71 below.
+and f1-db-214 redundant, leaving 13 STEP Tools samples plus the 74 below.
 
 | Files | Collection | Origin and terms |
 |---:|---|---|
 | 26 | [BRL-CAD](https://github.com/BRL-CAD/brlcad/tree/ec5f390918a26a3b0db73e1b8d28cad7f7c69a17/src/conv/step) | [COPYING](notices/brlcad.txt) applies [LGPL](notices/br-lgpl.txt) to unmarked files. |
-| 22 | [Public OCCT test dataset](https://github.com/a-betenev/opencascade-dataset/blob/d78a7a9e6de57699261fa03641ec1b5bafac39a1/Readme.md) | Release data and public issue attachments. The dataset states no blanket license. Original rights retained, redistribution rights unverified. Do not infer OCCT's library license. |
+| 25 | [Public OCCT test dataset](https://github.com/a-betenev/opencascade-dataset/blob/d78a7a9e6de57699261fa03641ec1b5bafac39a1/Readme.md) | Release data and public issue attachments. The dataset states no blanket license. Original rights retained, redistribution rights unverified. Do not infer OCCT's library license. |
 | 4 | [occt-import-js](https://github.com/kovacsv/occt-import-js/tree/41e470890ae0f9dc69ac50ffd5fc73e03576f4eb/test/testfiles) | [Repository LGPL 2.1](notices/occt-import-js.txt). Includes Theorem Solutions CAx-IF AS1, IO1 and S1. No separate grant inferred for third-party examples. |
 | 3 | [conway](https://github.com/bldrs-ai/conway/tree/1c4fde0f27050851496bc123effbf64fc985da6c/data) | [AGPL 3.0](notices/conway.txt) |
 | 3 | [stepq](https://github.com/jchultarsky/stepq/tree/78e46e87f55e8aafc7e50e8b80f87519dd329b6f/fuzz/seeds/read) | [MIT](notices/stepq.txt) |

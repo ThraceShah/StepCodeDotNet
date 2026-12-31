@@ -223,7 +223,14 @@ def version(row, definitions):
         if row["schema"] == spec["schema"] or (
             ap == "AP214"
             and row["schema"]
-            in ("AUTOMOTIVE_DESIGN_CC1", "AUTOMOTIVE_DESIGN_CC2", "AP214IS")
+            in (
+                "AUTOMOTIVE_DESIGN_CC1",
+                "AUTOMOTIVE_DESIGN_CC2",
+                "AUTOMOTIVE_DESIGN_CC02",
+                "AUTOMOTIVE_DESIGN_CC04",
+                "AUTOMOTIVE_DESIGN_CC6",
+                "AP214IS",
+            )
         ):
             return ap
     raise ValueError("unknown FILE_SCHEMA " + row["schema"])
