@@ -71,3 +71,20 @@ class SelectionTests(unittest.TestCase):
         ]
         result = greedy({"A": {"entities": ["X", "Y"]}}, [initial], rows, 10, 500)
         self.assertEqual(["c", "d"], [r["sha256"] for r in result])
+
+    def test_remove_redundancy_after_later_selections(self):
+        from greedy import unique_gains
+
+        def row(name, size, *names):
+            return dict(
+                file=name, ap="A", bytes=size, names=names, combos=[], features={}
+            )
+
+        rows = [
+            row("large", 100, "X", "Y"),
+            row("left", 10, "X", "Z"),
+            row("right", 20, "Y", "W"),
+        ]
+        kept = unique_gains({"A": {"entities": list("XYZW")}}, [], rows)
+        self.assertEqual(["left", "right"], [r["file"] for r, _ in kept])
+        self.assertTrue(all(len(facts) == 2 for _, facts in kept))

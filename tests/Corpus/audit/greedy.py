@@ -3,27 +3,44 @@
 from collections import Counter
 
 
+def features(row, declared):
+    ap = row["ap"]
+    valid = declared[ap]
+    return (
+        {(ap, "entity", k) for k in valid.intersection(row["names"])}
+        | {(ap, "complex", k) for k in row["combos"]}
+        | {(ap, "syntax", k) for k, v in row["features"].items() if v}
+    )
+
+
+def unique_gains(definitions, baseline, candidates):
+    """Prune expensive redundant witnesses, then list facts unique to each survivor."""
+    declared = {ap: set(d["entities"]) for ap, d in definitions.items()}
+    counts = Counter(k for r in baseline for k in features(r, declared))
+    pool = [(r, features(r, declared)) for r in candidates]
+    for _, facts in pool:
+        counts.update(facts)
+    for _, facts in sorted(pool, key=lambda item: -item[0]["bytes"]):
+        if all(counts[k] > 1 for k in facts):
+            counts.subtract(facts)
+            facts.clear()
+    return [
+        (r, sorted(k for k in facts if counts[k] == 1)) for r, facts in pool if facts
+    ]
+
+
 def greedy(definitions, baseline, candidates, limit, byte_limit):
     declared = {ap: set(d["entities"]) for ap, d in definitions.items()}
-
-    def keys(row):
-        ap = row["ap"]
-        return (
-            {(ap, "entity", k) for k in declared[ap].intersection(row["names"])}
-            | {(ap, "complex", k) for k in row["combos"]}
-            | {(ap, "syntax", k) for k, v in row["features"].items() if v}
-        )
-
     frequencies = Counter()
     seen = set()
 
     def include(row):
         seen.add(row["sha256"])
-        frequencies.update(keys(row))
+        frequencies.update(features(row, declared))
 
     for row in baseline:
         include(row)
-    pool = [(row, keys(row)) for row in candidates]
+    pool = [(row, features(row, declared)) for row in candidates]
     weights = {"entity": 1, "complex": 5, "syntax": 4}
     chosen = []
     while pool and len(chosen) < limit:
@@ -49,7 +66,7 @@ def greedy(definitions, baseline, candidates, limit, byte_limit):
         chosen.append(best)
         include(best)
         byte_limit -= best["bytes"]
-    return chosen
+    return [r for r, _ in unique_gains(definitions, baseline, chosen)]
 
 
 if __name__ == "__main__":

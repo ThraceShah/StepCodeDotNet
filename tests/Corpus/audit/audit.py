@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from greedy import unique_gains
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -215,10 +216,14 @@ def version(row, definitions):
     # in FILE_NAME. Preserve that exact identifier in the report.
     if row["schema"] == "CONFIGURATION_CONTROL_3D_DESIGN_ED2_MIM_LF":
         return "AP203e2"
+    # OCCT labels AP242 with a literal dot before the ISO 10303-442 OID.
+    if row["schema"] == "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF.":
+        return "AP242"
     for ap, spec in definitions.items():
         if row["schema"] == spec["schema"] or (
             ap == "AP214"
-            and row["schema"] in ("AUTOMOTIVE_DESIGN_CC1", "AUTOMOTIVE_DESIGN_CC2")
+            and row["schema"]
+            in ("AUTOMOTIVE_DESIGN_CC1", "AUTOMOTIVE_DESIGN_CC2", "AP214IS")
         ):
             return ap
     raise ValueError("unknown FILE_SCHEMA " + row["schema"])
@@ -287,6 +292,7 @@ def audit(directory, definitions):
                             f"{name} {key}: {row[key]} != {manifest[i][key]}"
                         )
                 row["cohort"] = manifest[i].get("cohort", "baseline")
+                row["stress_case"] = manifest[i].get("stress_case", False)
             row.update(file=name, ap=version(row, definitions))
             rows.append(row)
         except (ValueError, IndexError, StopIteration, OSError) as e:
@@ -298,7 +304,15 @@ def audit(directory, definitions):
     if pinned:
         groups["baseline"] = [r for r in rows if r["cohort"] == "baseline"]
         groups["9511de5"] = [r for r in rows if r["cohort"] != "expansion"]
-        groups["exports"] = [r for r in rows if r["cohort"] != "pathology"]
+        groups["exports"] = [
+            r for r in rows if r["cohort"] != "pathology" and not r.get("stress_case")
+        ]
+        gains = unique_gains(
+            definitions,
+            groups["9511de5"],
+            [r for r in rows if r["cohort"] == "expansion"],
+        )
+        report["unique_gains"] = {r["file"]: facts for r, facts in gains}
     for group, subset in groups.items():
         report[group] = {}
         for ap, spec in definitions.items():

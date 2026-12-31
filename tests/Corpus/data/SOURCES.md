@@ -67,7 +67,7 @@ to download a file. See [coverage](../COVERAGE.md) for cohort definitions.
 
 ## STEP Tools selection after 9511de5
 
-15 unchanged samples from the STEP Tools [AP203](https://www.steptools.com/docs/stpfiles/ap203/index.html),
+13 unchanged samples retained from the STEP Tools [AP203](https://www.steptools.com/docs/stpfiles/ap203/index.html),
 [AP203e2](https://www.steptools.com/docs/stpfiles/ap203e2/index.html) and
 [AP214](https://www.steptools.com/docs/stpfiles/ap214/index.html) indexes.
 **Keep [the copyright notice](STEPTools-NOTICE.txt) with these files.**
@@ -77,3 +77,33 @@ relicense these models. Retain embedded author and organization records.
 The exact URLs are in the manifest. The full input list is pinned in
 [steptools.sha256](../audit/external/steptools.sha256). Three selected Boxy
 samples listed under AP203e2 declare AUTOMOTIVE_DESIGN and count toward AP214.
+
+## Additional collections after 9511de5
+
+Every entry with `cohort: expansion` is byte-for-byte upstream data for non-commercial
+interoperability testing. The project license does not replace individual original
+rights. The manifest records the original name via a pinned URL or archive member,
+attribution, terms, digest and bytes. Keep notices and embedded FILE_NAME records.
+The STEP Tools pass initially selected 15 files. The second selection made teampart
+and f1-db-214 redundant, leaving 13 STEP Tools samples plus the 71 below.
+
+| Files | Collection | Origin and terms |
+|---:|---|---|
+| 26 | [BRL-CAD](https://github.com/BRL-CAD/brlcad/tree/ec5f390918a26a3b0db73e1b8d28cad7f7c69a17/src/conv/step) | [COPYING](notices/brlcad.txt) applies [LGPL](notices/br-lgpl.txt) to unmarked files. |
+| 22 | [Public OCCT test dataset](https://github.com/a-betenev/opencascade-dataset/blob/d78a7a9e6de57699261fa03641ec1b5bafac39a1/Readme.md) | Release data and public issue attachments. The dataset states no blanket license. Original rights retained, redistribution rights unverified. Do not infer OCCT's library license. |
+| 4 | [occt-import-js](https://github.com/kovacsv/occt-import-js/tree/41e470890ae0f9dc69ac50ffd5fc73e03576f4eb/test/testfiles) | [Repository LGPL 2.1](notices/occt-import-js.txt). Includes Theorem Solutions CAx-IF AS1, IO1 and S1. No separate grant inferred for third-party examples. |
+| 3 | [conway](https://github.com/bldrs-ai/conway/tree/1c4fde0f27050851496bc123effbf64fc985da6c/data) | [AGPL 3.0](notices/conway.txt) |
+| 3 | [stepq](https://github.com/jchultarsky/stepq/tree/78e46e87f55e8aafc7e50e8b80f87519dd329b6f/fuzz/seeds/read) | [MIT](notices/stepq.txt) |
+| 3 | [pmix](https://github.com/jchultarsky101/pmix/tree/7fdaed5404678bdda689aa879c27b36441b1fc55/tests/fixtures/synthetic) | [MIT](notices/pmix.txt) |
+| 2 | [draftwright](https://github.com/pzfreo/draftwright/tree/e47d4d87a72ca3ef670d089bba63360c67cb8828/tests/fixtures/turned_knurl) | [AGPL 3.0](notices/draftwright.txt) |
+| 2 | [NIST SFA release data](https://github.com/usnistgov/SFA/tree/67d4a82ead56166f0e5a8de6dadafc1c2e5b9111/Release) | [NIST terms](https://www.nist.gov/ctl/smart-connected-systems-division/smart-connected-manufacturing-systems-group/mbe-pmi-0). The edition 4 STC-09 and FTC-08 tessellated exports come from ZIP SHA-256 `1fb91bb8ff0fe02032b948fda0775bc74591cd0bebc0988347d32574e5884f90`. |
+| 1 | FreeCAD-MBDWorkbench | [LGPL 2.1](notices/FreeCAD-MBDWorkbench.txt) |
+| 1 | KiCad cm5_minima demo | [CERN OHL S 2.0](notices/cm5_minima.txt) for this demo |
+| 1 | cadmpeg | [Apache 2.0](notices/cadmpeg.txt) |
+| 1 | cadtokens | [Apache 2.0](notices/cadtokens.txt), [NOTICE](notices/ctnotice.txt) |
+| 1 | oxideav-step | [MIT](notices/oxideav-step.txt) |
+| 1 | DW-Tas Crossbow | [CC BY-NC-SA 4.0](notices/cross.txt), non-commercial, unchanged |
+
+The public OCCT dataset is distinct from the two named OCCT distribution files
+above. No private bug tracker files were accessed. S1 is a single exchange file
+with external references. This test does not resolve its companion assembly files.
